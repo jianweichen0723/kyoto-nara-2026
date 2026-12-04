@@ -23,13 +23,6 @@
 .main-wrap { max-width: 1336px; padding: 26px 30px 55px; }
 .view-panel:focus, .next-title:focus { outline: none; }
 
-.overview-spread {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 22%);
-  gap: clamp(20px, 2.6vw, 36px);
-  align-items: start;
-}
-.overview-content { min-width: 0; }
 .trip-masthead {
   display: flex;
   justify-content: space-between;
@@ -128,17 +121,34 @@
 .overview-index a span { color: var(--accent); }
 .overview-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.trip-photo-rail { border-top: 2px solid var(--rule-dark); padding-top: 8px; }
-.trip-cover-photo, .day-photo { margin: 0; min-width: 0; }
-.trip-cover-photo img { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 4 / 5; object-position: 50% 32%; }
-.trip-cover-photo figcaption, .day-photo figcaption { padding-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
-.trip-photo-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
-.day-photo img { width: 100%; height: auto; aspect-ratio: 1.22; object-fit: cover; display: block; }
-.day-photo:nth-child(1) img { object-position: 50% 43%; }
-.day-photo:nth-child(2) img { object-position: 50% 64%; }
-.day-photo:nth-child(3) img { object-position: 45% 28%; }
-.overview-map-3col { margin-top: 21px; padding-top: 17px; border-top: 1px solid var(--rule); }
-.overview-map-3col > * { min-width: 0; }
+.overview-map-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 12px 27px;
+  margin-top: 21px;
+  padding-top: 17px;
+  border-top: 1px solid var(--rule);
+}
+.overview-map-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.overview-map-body { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
+.overview-map-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#map-overview { height: 460px; min-height: 0; }
+#overview-region-list .region-row { width: 100%; text-align: left; color: var(--ink); }
+#overview-region-list .region-row.nara { color: var(--accent); }
+#overview-region-list .gm-strip { margin: 3px 0 0; }
+#map-overview .overview-place-label {
+  padding: 2px 4px;
+  border-color: #b1ada0;
+  border-radius: 2px;
+  background: #fffdf7;
+  color: var(--ink);
+  font: 700 12px/1.3 var(--font-sans);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+  cursor: pointer;
+}
+#map-overview .overview-place-label:hover { border-color: var(--accent); color: var(--accent); }
 
 .today-topbar { align-items: end; padding-bottom: 11px; border-bottom-width: 2px; }
 .today-topbar .view-title { margin-bottom: 10px; }
@@ -229,8 +239,7 @@ body:has(.show-overlay[open]) { overflow: hidden; }
 .mobile-map-toggle[aria-expanded="true"] span:last-child { transform: rotate(180deg); }
 
 @media (max-width: 1050px) {
-  .overview-spread { grid-template-columns: minmax(0, 1fr) 175px; gap: 19px; }
-  .ov-cost { gap: 1px 6px; }
+    .ov-cost { gap: 1px 6px; }
   .upnext-row { grid-template-columns: 72px minmax(0, 1fr); }
 }
 
@@ -254,8 +263,7 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .trip-edition { margin-bottom: 2px; font-size: 12px; }
   .trip-countdown { margin-left: 1px; font-size: 11px; }
   .cover-button { padding: 5px 8px; gap: 4px; min-height: 41px; font-size: 12px; }
-  .overview-spread { display: block; }
-  .trip-facts { margin-bottom: 10px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .trip-facts { margin-bottom: 10px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .trip-facts > div { padding: 7px 6px 6px 0; }
   .trip-facts > div + div { padding-left: 9px; }
   .trip-facts dt { font-size: 11px; }
@@ -268,11 +276,10 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .ov-day-col { padding: 8px 10px 6px 0 !important; border-bottom: 0; }
   .ov-day-col:not(:first-child) { padding-left: 10px !important; }
   .ov-date { font-size: 24px; }
-  .trip-photo-rail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; border-top: 1px solid var(--rule); margin-top: 7px; }
-  .trip-cover-photo img { aspect-ratio: 1.7; object-position: 50% 22%; }
-  .trip-photo-strip { margin: 0; }
-  .day-photo img { aspect-ratio: 1 / 1.22; }
-  .overview-map-3col { margin-top: 12px; padding-top: 12px; }
+  .overview-map-layout { grid-template-columns: 1fr; grid-template-rows: none; gap: 10px; margin-top: 12px; padding-top: 12px; }
+  .overview-map-body { grid-area: auto; }
+  #map-overview { height: 365px; }
+  #map-overview .overview-place-label { font-size: 11px; }
   .today-3col { grid-template-columns: 1fr; gap: 15px; margin-top: 12px; }
   .today-c1 { padding: 0 0 4px 9px !important; }
   .today-c2, .today-c3 { padding: 8px 0 0 !important; border: 0; border-top: 1px solid var(--rule); }

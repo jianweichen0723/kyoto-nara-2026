@@ -222,10 +222,6 @@
   }
   .ov-key { color: var(--accent); font-weight: 700; }
 
-  .overview-map-3col {
-    display: grid; grid-template-columns: 260px 300px 1fr; gap: 28px;
-    margin-top: 28px; align-items: start;
-  }
   .region-list { border-top: 1px solid var(--rule-dark); }
   .region-row { padding: 9px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: padding-left 0.12s ease; }
   .region-row:hover { padding-left: 5px; }
@@ -555,7 +551,7 @@
     .col-left { position: static; max-height: none; padding-right: 0; grid-column: 1; }
     .col-mid { grid-column: 1; padding: 0; border: none; }
     .col-right { grid-column: 2; grid-row: 1 / span 2; padding-left: 0; }
-    .today-3col, .overview-map-3col, .transit-3col, .prep-3col, .spread-3col { grid-template-columns: 1fr; gap: 22px; }
+    .today-3col, .transit-3col, .prep-3col, .spread-3col { grid-template-columns: 1fr; gap: 22px; }
     .today-c1, .today-c2, .today-c3, .tr-col1, .tr-col2, .tr-col3, .prep-c1, .prep-c2, .prep-c3, .spread-col { padding: 0 !important; border-right: none; border-left: none; }
   }
   @media (max-width: 860px) {
@@ -639,70 +635,46 @@
 
   <!-- ==================== VIEW: OVERVIEW ==================== -->
   <section id="view-overview" class="view-panel active">
-    <div class="overview-spread">
-      <div class="overview-content">
-        <div class="trip-masthead">
-          <div>
-            <p class="trip-edition"><time datetime="2026-12-18">2026.12.18</time><span aria-hidden="true">—</span><time datetime="2026-12-20">12.20</time><span class="trip-countdown" id="trip-countdown"></span></p>
-            <h1 class="trip-title">京都・奈良<span>三日行程</span></h1>
-          </div>
-          <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="trip-facts">
-          <div class="trip-hotel"><dt>住宿</dt><dd><button type="button" onclick="openBackToHotelCard()">Tabist Kiki Hotel Kyoto Sanjo Takakura <span aria-hidden="true">↗</span></button><span class="fact-note">三條高倉・入住前可寄放行李</span></dd></div>
-          <div class="trip-fare"><dt>交通</dt><dd><a href="#transit">11 段・¥3,820／人 <span aria-hidden="true">↗</span></a><span class="fact-note">阪急指定席另加 ¥500</span></dd></div>
-        </dl>
-        <div class="section-head">
-          <h2>三日路線</h2>
-          <span id="wx-status-line" class="overview-weather">讀取天氣預報…</span>
-        </div>
-        <div id="overview-days" class="overview-3col"></div>
-        <nav class="overview-index" aria-label="行程資料">
-          <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
-          <a href="#transit">交通總表 <span aria-hidden="true">↗</span></a>
-          <a href="#guide">指南・工具 <span aria-hidden="true">↗</span></a>
-          <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
-        </nav>
+    <div class="trip-masthead">
+      <div>
+        <p class="trip-edition"><time datetime="2026-12-18">2026.12.18</time><span aria-hidden="true">—</span><time datetime="2026-12-20">12.20</time><span class="trip-countdown" id="trip-countdown"></span></p>
+        <h1 class="trip-title">京都・奈良<span>三日行程</span></h1>
       </div>
-      <div class="trip-photo-rail">
-        <figure class="trip-cover-photo">
-          <img src="./kyoto-higashiyama.webp" alt="從京都東山街道望向八坂塔" width="853" height="1280" decoding="async">
-          <figcaption>八坂塔，東山</figcaption>
-        </figure>
-        <div class="trip-photo-strip">
-          <figure class="day-photo">
-            <img src="./kyoto-kamogawa.webp" alt="" width="473" height="580" decoding="async" loading="lazy">
-            <figcaption>鴨川</figcaption>
-          </figure>
-          <figure class="day-photo">
-            <img src="./kyoto-arashiyama.webp" alt="" width="402" height="580" decoding="async" loading="lazy">
-            <figcaption>嵐山竹林</figcaption>
-          </figure>
-          <figure class="day-photo">
-            <img src="./kyoto-station.webp" alt="" width="560" height="373" decoding="async" loading="lazy">
-            <figcaption>京都塔</figcaption>
-          </figure>
-        </div>
-      </div>
+      <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
     </div>
+    <dl class="trip-facts">
+      <div class="trip-hotel"><dt>住宿</dt><dd><button type="button" onclick="openBackToHotelCard()">Tabist Kiki Hotel Kyoto Sanjo Takakura <span aria-hidden="true">↗</span></button><span class="fact-note">三條高倉・入住前可寄放行李</span></dd></div>
+      <div class="trip-fare"><dt>交通</dt><dd><a href="#transit">11 段・¥3,820／人 <span aria-hidden="true">↗</span></a><span class="fact-note">阪急指定席另加 ¥500</span></dd></div>
+    </dl>
+    <div class="section-head">
+      <h2>三日路線</h2>
+      <span id="wx-status-line" class="overview-weather">讀取天氣預報…</span>
+    </div>
+    <div id="overview-days" class="overview-3col"></div>
+    <nav class="overview-index" aria-label="行程資料">
+      <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
+      <a href="#transit">交通總表 <span aria-hidden="true">↗</span></a>
+      <a href="#guide">指南・工具 <span aria-hidden="true">↗</span></a>
+      <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
+    </nav>
 
-    <div class="overview-map-3col">
-      <div>
-        <div class="kicker">分區・以京都車站為中心</div>
-        <h2 class="display-h2" style="margin-bottom:12px;">市內景點都在 9 公里內，只有奈良要另外算</h2>
-        <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">
-          遠近和車程不成正比。嵐山最遠（8 公里），但搭阪急只要 21 分，比市區搭公車去金閣寺還快又準點。
-        </p>
+    <div class="overview-map-layout">
+      <div class="overview-map-heading">
+        <h2 class="display-h2">從飯店出發</h2>
+        <p>同心圓以三條高倉飯店為中心。距離按標記位置計算，點地名可看交通與導航。</p>
       </div>
-      <div id="overview-region-list" class="region-list"></div>
-      <div>
+      <div class="overview-map-body">
         <div class="map-toolbar">
-          <span>京都・奈良分區距離（3 / 6 / 9 公里同心圓）</span>
-          <button class="map-reset-btn" onclick="resetOverviewMap()">重設全覽</button>
+          <span>直線距離 3／6／9 公里</span>
+          <div class="overview-map-actions">
+            <button type="button" class="map-reset-btn" id="overview-nara">看奈良</button>
+            <button type="button" class="map-reset-btn" onclick="resetOverviewMap()">回到飯店全覽</button>
+          </div>
         </div>
-        <div id="map-overview" class="map-box" style="height:460px;"></div>
+        <div id="map-overview" class="map-box"></div>
         <div id="offline-overview" class="offline-map-fallback"></div>
       </div>
+      <div id="overview-region-list" class="region-list"></div>
     </div>
   </section>
 
@@ -1077,26 +1049,26 @@ const HOTEL = {
   luggage: "入住前櫃檯可免費寄放行李；大廳附自助茶水、咖啡與綠茶",
   access: "地鐵烏丸御池 3-2 出口（電梯）走 5 分／阪急烏丸 15 號出口走 9 分（大行李請走西改札 20–24 號電梯）",
   url: "https://tabist.co.jp/h/N26HKST",
-  lat: 35.0094, lon: 135.7625
+  lat: 35.00946988, lon: 135.762733396
 };
 function guideSearch(kw) {
   return `https://www.google.com/search?q=${encodeURIComponent(kw + ' 自由行 攻略 介紹')}`;
 }
 
 const OVERVIEW_REGIONS = [
-  { name: "市中心（飯店・錦市場）", dist: "北 2 公里", lat: 35.0050, lon: 135.7655,
+  { name: "市中心（飯店・錦市場）", label: "錦市場", labelDirection: "right", lat: 35.0050, lon: 135.7655,
     tokens: [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 6分', pillBg:'#1E8E3E' }] },
-  { name: "伏見稻荷", dist: "南 2 公里", lat: 34.9671, lon: 135.7727,
+  { name: "伏見稻荷", label: "伏見稻荷", labelDirection: "right", lat: 34.9671, lon: 135.7727,
     tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線 6分', pillBg:'#9C6B30' }] },
-  { name: "東山（三十三間堂・清水寺）", dist: "東北 3 公里", lat: 34.9949, lon: 135.7850,
+  { name: "東山（三十三間堂・清水寺）", label: "東山・清水寺", labelDirection: "right", lat: 34.9949, lon: 135.7850,
     tokens: [{ type:'bus', label:'市公車 206（15–20分）' }] },
-  { name: "下鴨神社", dist: "北 6 公里", lat: 35.0392, lon: 135.7730,
+  { name: "下鴨神社", label: "下鴨神社", labelDirection: "top", lat: 35.0392, lon: 135.7730,
     tokens: [{ type:'bus', label:'市公車 205（20–30分）' }] },
-  { name: "金閣寺・龍安寺", dist: "西北 7 公里", lat: 35.0394, lon: 135.7292,
+  { name: "金閣寺・龍安寺", label: "金閣寺・龍安寺", labelDirection: "left", lat: 35.0394, lon: 135.7292,
     tokens: [{ type:'bus', label:'市公車 205・59' }] },
-  { name: "嵐山", dist: "西 8 公里", lat: 35.0157, lon: 135.6738,
+  { name: "嵐山", label: "嵐山", labelDirection: "top", lat: 35.0157, lon: 135.6738,
     tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分（桂換車）', pillBg:'#7A1C3A' }] },
-  { name: "奈良", dist: "南 34 公里", lat: 34.6858, lon: 135.8398, nara: true,
+  { name: "奈良", label: "奈良", labelDirection: "top", lat: 34.6858, lon: 135.8398, nara: true,
     tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
 ];
 
@@ -1595,17 +1567,16 @@ function wmoText(code) {
   return '雨勢較大';
 }
 
-function outfitAdvice(state, tmin, tmax, rain) {
-  if (state !== 'live') {
-    return '冬季穿搭提醒：12 月中旬京都・奈良清晨約 1–5°C、白天 9–12°C，建議洋蔥式＋防風外套＋圍巾手套＋厚襪（本堂脫鞋用）';
+function outfitAdvice(tmin, tmax, rain) {
+  let layers = '冬季穿搭提醒：洋蔥式穿搭＋防風外套＋圍巾手套＋厚襪';
+  if (Number.isFinite(tmax) && tmax <= 8) {
+    layers = '白天偏冷（8°C 以下）｜發熱衣＋刷毛＋防風大衣＋圍巾手套';
+  } else if (Number.isFinite(tmin) && tmin <= 4) {
+    layers = '早晚偏冷（4°C 以下）｜洋蔥式穿搭＋防風外套＋圍巾手套';
   }
-  const tips = [];
-  if (tmax <= 8) tips.push('白天偏冷（低於 8°C）— 發熱衣＋刷毛＋厚防風大衣＋圍巾手套＋暖暖包');
-  else if (tmin <= 4) tips.push('早晚冷（1–4°C）— 洋蔥式穿搭＋防風外套＋圍巾手套');
-  else tips.push('洋蔥式穿搭＋防風外套＋厚襪子');
-  if (rain !== null && rain >= 40) tips.push('降雨機率偏高，必帶摺疊傘並參考雨天備案');
-  else if (rain !== null && rain >= 20) tips.push('偶有飄雨可能，包裡備一把輕量摺疊傘');
-  return tips.join('；');
+  if (rain >= 40) return `${layers}；備摺疊傘，可參考雨天備案`;
+  if (rain >= 20) return `${layers}；包裡可放一把輕量摺疊傘`;
+  return layers;
 }
 
 const weatherState = {
@@ -1615,34 +1586,49 @@ const weatherState = {
 };
 
 function formatDayWeather(w) {
-  if (w.state === 'live') {
+  if (w.state === 'live' || w.state === 'partial') {
     const desc = wmoText(w.code);
-    const tStr = `${Math.round(w.tmin)}° – ${Math.round(w.tmax)}°C`;
-    const rStr = (w.rain !== null && w.rain !== undefined) ? `降雨 ${w.rain}%` : '降雨未提供';
+    const low = Number.isFinite(w.tmin) ? Math.round(w.tmin) : null;
+    const high = Number.isFinite(w.tmax) ? Math.round(w.tmax) : null;
+    const temp = low !== null && high !== null ? `${low}–${high}°C`
+      : low !== null ? `最低 ${low}°C`
+      : high !== null ? `最高 ${high}°C` : '';
+    const rain = Number.isFinite(w.rain) ? `降雨機率 ${w.rain}%` : '';
+    const missing = [];
+    if (!temp) missing.push('氣溫');
+    else if (low === null) missing.push('最低溫');
+    else if (high === null) missing.push('最高溫');
+    if (!desc) missing.push('天氣型態');
+    if (!rain) missing.push('降雨機率');
+    const partial = w.state === 'partial';
+    const details = [desc, temp, rain, missing.length ? `${missing.join('、')}待更新` : '', w.coverageNote];
     return {
-      statusTag: `預報更新 ${w.updatedAt}`, statusCls: 'live',
-      headline: `${desc} ${tStr} · ${rStr} · 日落 ${w.sunset}`,
-      tempShort: `${Math.round(w.tmin)}–${Math.round(w.tmax)}°C`,
-      metaShort: `${w.city} · ${desc} · ${rStr}`,
-      advice: outfitAdvice('live', w.tmin, w.tmax, w.rain)
+      statusTag: partial ? `部分預報 · ${w.updatedAt} 更新` : `預報更新 ${w.updatedAt}`,
+      statusCls: partial ? 'warn' : 'live',
+      headline: [...details, `日落 ${w.sunset}`].filter(Boolean).join(' · '),
+      tempShort: temp || rain || '氣溫待更新',
+      metaShort: [w.city, desc, temp ? rain : '', missing.length ? `${missing.join('、')}待更新` : '', w.coverageNote].filter(Boolean).join(' · '),
+      advice: outfitAdvice(w.tmin, w.tmax, w.rain)
     };
   }
   if (w.state === 'pending') {
+    const reason = w.forecastThrough ? `預報目前只到 ${w.forecastThrough}` : '當日預報待發布';
     return {
-      statusTag: '尚無預報（待接近日期發布）', statusCls: 'warn',
-      headline: `尚無有效預報 · 日落 ${w.sunset}`,
+      statusTag: reason, statusCls: 'warn',
+      headline: `${reason} · 日落 ${w.sunset}`,
       tempShort: '尚無預報',
-      metaShort: `${w.city} · 尚無當日氣溫預報`,
-      advice: outfitAdvice('pending', null, null, null)
+      metaShort: `${w.city} · ${reason}`,
+      advice: outfitAdvice(null, null, null)
     };
   }
-  if (w.state === 'offline') {
+  if (w.state === 'offline' || w.state === 'unavailable') {
+    const status = w.state === 'offline' ? '離線，無法取得預報' : '預報服務暫不可用';
     return {
-      statusTag: '離線狀態', statusCls: 'warn',
-      headline: `離線無法取得預報 · 日落 ${w.sunset}`,
-      tempShort: '離線狀態',
-      metaShort: `${w.city} · 連線後自動更新`,
-      advice: outfitAdvice('offline', null, null, null)
+      statusTag: status, statusCls: 'warn',
+      headline: `${status} · 日落 ${w.sunset}`,
+      tempShort: '無法取得預報',
+      metaShort: w.city,
+      advice: outfitAdvice(null, null, null)
     };
   }
   return {
@@ -1650,20 +1636,28 @@ function formatDayWeather(w) {
     headline: `讀取天氣預報中… · 日落 ${w.sunset}`,
     tempShort: '讀取中',
     metaShort: `${w.city}`,
-    advice: outfitAdvice('offline', null, null, null)
+    advice: outfitAdvice(null, null, null)
   };
 }
 
 function renderWeatherAll() {
-  const states = ['day1','day2','day3'].map(k => weatherState[k].state);
-  const liveCount = states.filter(s => s === 'live').length;
+  const forecasts = Object.values(weatherState);
+  const completeCount = forecasts.filter(w => w.state === 'live').length;
+  const partialCount = forecasts.filter(w => w.state === 'partial').length;
   const statusEl = document.getElementById('wx-status-line');
   if (statusEl) {
-    const firstForecast = Object.values(weatherState).find(w => w.state === 'live');
-    if (liveCount === 3) statusEl.textContent = `天氣預報 · ${firstForecast.updatedAt} 更新`;
-    else if (liveCount > 0) statusEl.textContent = `${liveCount}/3 天有預報 · ${firstForecast.updatedAt} 更新`;
-    else if (states.every(s => s === 'offline')) statusEl.textContent = `離線 · 顯示冬季穿搭提醒`;
-    else statusEl.textContent = `旅遊日期尚無有效預報`;
+    if (partialCount > 0) {
+      const complete = completeCount ? `${completeCount} 天有完整預報 · ` : '';
+      statusEl.textContent = `${complete}${partialCount} 天有部分預報`;
+    } else if (completeCount === forecasts.length) {
+      statusEl.textContent = `天氣預報 · ${forecasts[0].updatedAt} 更新`;
+    } else if (completeCount > 0) {
+      statusEl.textContent = `${completeCount}/${forecasts.length} 天有預報`;
+    } else if (forecasts.every(w => w.state === 'offline' || w.state === 'unavailable')) {
+      statusEl.textContent = '連線或預報服務暫不可用';
+    } else {
+      statusEl.textContent = '旅遊日期尚無可用預報';
+    }
   }
 
   ['day1','day2','day3'].forEach(k => {
@@ -1687,50 +1681,72 @@ function renderWeatherAll() {
   renderTodayView();
 }
 
-async function fetchLiveWeather() {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-    ['day1','day2','day3'].forEach(k => weatherState[k].state = 'offline');
-    renderWeatherAll();
-    return;
-  }
-  try {
-    const [rKy, rNr] = await Promise.all([
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Asia%2FTokyo&forecast_days=16'),
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=34.6851&longitude=135.8048&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Asia%2FTokyo&forecast_days=16')
-    ]);
-    if (!rKy.ok || !rNr.ok) throw new Error('HTTP error');
-    const dKy = (await rKy.json()).daily;
-    const dNr = (await rNr.json()).daily;
-    const nowStr = new Date().toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit' });
+function describeHourlyCoverage(hourly, date, missingTemperature, missingCode) {
+  if (!hourly?.time || (!missingTemperature && !missingCode)) return '';
+  const hours = hourly.time.flatMap((time, index) => time.startsWith(`${date}T`) ? [{ time, index }] : []);
+  if (!hours.length) return '';
+  const available = hours.filter(({index}) =>
+    (!missingTemperature || Number.isFinite(hourly.temperature_2m?.[index]))
+    && (!missingCode || Number.isFinite(hourly.weather_code?.[index]))
+  );
+  if (available.length === 24) return '';
+  const contiguousFromMidnight = available.length > 0 && hours[0].time.endsWith('T00:00')
+    && available.every((hour, index) => hour === hours[index]);
+  return contiguousFromMidnight
+    ? `逐時資料只到 ${available.at(-1).time.slice(11, 16)}（日本時間）`
+    : `逐時資料只有 ${available.length}/24 小時`;
+}
 
-    function apply(daily, targetDate, slot) {
-      const idx = daily.time.indexOf(targetDate);
-      if (idx === -1) { slot.state = 'pending'; return; }
-      const tmin = daily.temperature_2m_min[idx];
-      const tmax = daily.temperature_2m_max[idx];
-      const code = daily.weathercode[idx];
-      if (daily.sunset && daily.sunset[idx]) slot.sunset = daily.sunset[idx].slice(-5);
-      // Only mark as "live" if core temperature & weathercode actually exist (never fake null!)
-      if (tmin !== null && tmin !== undefined && tmax !== null && tmax !== undefined && code !== null && code !== undefined) {
-        slot.state = 'live';
-        slot.updatedAt = nowStr;
-        slot.code = code;
-        slot.tmin = tmin;
-        slot.tmax = tmax;
-        slot.rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : null;
-      } else {
-        slot.state = 'pending';
-        slot.updatedAt = nowStr;
+async function fetchLiveWeather() {
+  const forecastVariables = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset';
+  const locations = [
+    { latitude: 35.0116, longitude: 135.7681, days: { day1: '2026-12-18', day2: '2026-12-19' } },
+    { latitude: 34.6851, longitude: 135.8048, days: { day3: '2026-12-20' } }
+  ];
+  const updatedAt = new Intl.DateTimeFormat('zh-TW', {
+    timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(new Date());
+
+  await Promise.all(locations.map(async ({ latitude, longitude, days }) => {
+    let daily;
+    let hourly;
+    if (navigator.onLine) {
+      try {
+        const url = new URL('https://api.open-meteo.com/v1/forecast');
+        url.search = new URLSearchParams({ latitude, longitude, daily: forecastVariables, hourly: 'temperature_2m,weather_code', timezone: 'Asia/Tokyo', forecast_days: 16 });
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Forecast request failed');
+        ({ daily, hourly } = await response.json());
+      } catch {
+        daily = null;
       }
     }
-    apply(dKy, '2026-12-18', weatherState.day1);
-    apply(dKy, '2026-12-19', weatherState.day2);
-    apply(dNr, '2026-12-20', weatherState.day3);
-    renderWeatherAll();
-  } catch (e) {
-    ['day1','day2','day3'].forEach(k => weatherState[k].state = 'offline');
-    renderWeatherAll();
-  }
+
+    for (const [day, date] of Object.entries(days)) {
+      const slot = weatherState[day];
+      if (!Array.isArray(daily?.time)) {
+        slot.state = navigator.onLine ? 'unavailable' : 'offline';
+        continue;
+      }
+      const index = daily.time.indexOf(date);
+      const lastDate = daily.time.at(-1);
+      const code = daily.weather_code?.[index] ?? null;
+      const tmin = daily.temperature_2m_min?.[index] ?? null;
+      const tmax = daily.temperature_2m_max?.[index] ?? null;
+      const rain = daily.precipitation_probability_max?.[index] ?? null;
+      const fields = [code, tmin, tmax, rain];
+      const hasAny = fields.some(Number.isFinite);
+      const hasAll = fields.every(Number.isFinite);
+      Object.assign(slot, {
+        code, tmin, tmax, rain, updatedAt,
+        state: hasAll ? 'live' : hasAny ? 'partial' : 'pending',
+        coverageNote: hasAny && !hasAll ? describeHourlyCoverage(hourly, date, tmin === null || tmax === null, code === null) : '',
+        sunset: daily.sunset?.[index]?.slice(-5) || slot.sunset,
+        forecastThrough: lastDate && lastDate < date ? lastDate.slice(5).replace('-', '/') : ''
+      });
+    }
+  }));
+  renderWeatherAll();
 }
 
 // ============================================================================
@@ -1761,7 +1777,7 @@ function renderTodayView(animateNext = false) {
   const cur = d.items[nextIdx];
   const upcoming = d.items.slice(nextIdx + 1, nextIdx + 4);
 
-  const weatherLabel = wx.statusCls === 'live' ? `${wx.tempShort} · ${wx.statusTag}` : wx.statusTag;
+  const weatherLabel = ['live', 'partial'].includes(weatherState[activeTodayKey].state) ? `${wx.tempShort} · ${wx.statusTag}` : wx.statusTag;
   document.getElementById('today-status-right').innerHTML =
     `已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''} · ${weatherLabel}`;
 
@@ -1927,14 +1943,24 @@ document.getElementById('overview-days').innerHTML = Object.entries(overviewDays
     </article>`;
 }).join('');
 
-document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map((r, i) => `
-  <div class="region-row ${r.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${i})">
-    <div class="region-row-top">
-      <span>${r.name}</span>
-      <span class="region-dist">${r.dist}</span>
-    </div>
-    <div class="gm-strip" style="margin:4px 0 0;">${renderStrip(r.tokens, 'none')}</div>
-  </div>
+function distanceFromHotel(lat, lon) {
+  const toRadians = Math.PI / 180;
+  const latDifference = (lat - HOTEL.lat) * toRadians;
+  const lonDifference = (lon - HOTEL.lon) * toRadians;
+  const haversine = Math.sin(latDifference / 2) ** 2
+    + Math.cos(HOTEL.lat * toRadians) * Math.cos(lat * toRadians) * Math.sin(lonDifference / 2) ** 2;
+  const kilometers = 12742 * Math.asin(Math.sqrt(haversine));
+  return `${kilometers.toFixed(1)} 公里`;
+}
+
+document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map((region, index) => `
+  <button type="button" class="region-row ${region.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${index})">
+    <span class="region-row-top">
+      <span>${region.name}</span>
+      <span class="region-dist">${distanceFromHotel(region.lat, region.lon)}</span>
+    </span>
+    <span class="gm-strip">${renderStrip(region.tokens, 'none')}</span>
+  </button>
 `).join('');
 
 function buildOfflineDaySchematic(dayKey) {
@@ -2254,49 +2280,86 @@ window.toggleMobileMap = function(dayKey) {
 };
 
 // ===== Overview Map =====
+const overviewCenter = [HOTEL.lat, HOTEL.lon];
 let overviewMap = null;
+let overviewRings = [];
 let overviewMarkers = [];
 
+function addOverviewMarker(lat, lon, { pin, label, direction, color, popup }) {
+  const marker = L.marker([lat, lon], { icon: makePinIcon(pin, color), title: label, alt: label })
+    .addTo(overviewMap)
+    .bindPopup(popup)
+    .bindTooltip(label, {
+      permanent: true, direction, opacity: 1, interactive: true, className: 'overview-place-label',
+      offset: direction === 'top' ? [0, -30] : [direction === 'right' ? 12 : -12, -17]
+    });
+  marker.getTooltip().on('click', () => marker.openPopup());
+  return marker;
+}
+
+function showHotelOverview() {
+  const bounds = overviewRings.at(-1).getBounds();
+  const zoom = overviewMap.getBoundsZoom(bounds, false, L.point(34, 40));
+  overviewMap.closePopup();
+  overviewMap.setView(overviewCenter, zoom, { animate: false });
+}
+
 function initOverviewMap() {
-  const fb = document.getElementById('offline-overview');
-  const mb = document.getElementById('map-overview');
-  if (fb && !fb.innerHTML) {
-    fb.innerHTML = `<div class="kicker">離線分區距離速查（京都車站為中心）</div><ul class="offline-stop-list">${
-      OVERVIEW_REGIONS.map(r => `<li><span><strong>${r.name}</strong></span><span>${r.dist}</span></li>`).join('')
-    }</ul><div style="margin-top:10px;font-size:12px;color:var(--muted);">飯店：${HOTEL.jpAddr}</div>`;
+  const fallback = document.getElementById('offline-overview');
+  const mapBox = document.getElementById('map-overview');
+  if (!fallback.innerHTML) {
+    fallback.innerHTML = `<div class="kicker">離線分區距離（以飯店為中心）</div><ul class="offline-stop-list">${OVERVIEW_REGIONS.map(region =>
+      `<li><strong>${region.name}</strong><span>${distanceFromHotel(region.lat, region.lon)}</span></li>`
+    ).join('')}</ul><p>飯店：${HOTEL.jpAddr}</p>`;
   }
-  if (typeof L === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-    if (mb) mb.style.display = 'none';
-    if (fb) fb.classList.add('show');
+  if (typeof L === 'undefined' || !navigator.onLine) {
+    mapBox.style.display = 'none';
+    fallback.classList.add('show');
     return;
   }
   if (overviewMap) return;
-  overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView([34.996, 135.755], 12);
+  overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView(overviewCenter, 11);
   addGsiBasemap(overviewMap, 'offline-overview', 'map-overview');
 
-  const kyotoSt = [34.9858, 135.7588];
-  [3000, 6000, 9000].forEach(rad => {
-    L.circle(kyotoSt, { radius: rad, color: '#3C4043', weight: 1.2, dashArray: '5, 5', fill: false, opacity: 0.75 }).addTo(overviewMap);
+  overviewRings = [3000, 6000, 9000].map(radius =>
+    L.circle(overviewCenter, { radius, color: '#514249', weight: 1.6, dashArray: '6, 5', fill: false, opacity: 0.9 }).addTo(overviewMap)
+  );
+  const station = [34.9858, 135.7588];
+  addOverviewMarker(...station, {
+    pin: 'S', label: '京都車站', direction: 'left',
+    popup: `<div class="pop-meta">距飯店 ${distanceFromHotel(...station)}</div><div class="pop-title">京都車站</div>
+      <a class="pop-link" href="${gmapsDir(HOTEL.name, 'Kyoto Station')}" target="_blank" rel="noopener">從飯店查路線 ↗</a>`
   });
-  L.marker(kyotoSt, { icon: makePinIcon('S') }).addTo(overviewMap).bindPopup('<div class="pop-title">京都車站</div><p class="pop-desc">3 / 6 / 9 公里同心圓中心點</p>');
-  L.marker([HOTEL.lat, HOTEL.lon], { icon: makePinIcon('H', '#1C1B19') }).addTo(overviewMap)
-    .bindPopup(`<div class="pop-title">飯店（三條高倉）</div><p class="pop-desc">${HOTEL.name}（入住前可寄放行李）</p>`);
+  addOverviewMarker(...overviewCenter, {
+    pin: 'H', label: '飯店・三條高倉', direction: 'left', color: '#1C1B19',
+    popup: `<div class="pop-meta">同心圓圓心</div><div class="pop-title">${HOTEL.name}</div><p class="pop-desc">${HOTEL.jpAddr}</p>
+      <a class="pop-link" href="${HOTEL.url}" target="_blank" rel="noopener">飯店官網 ↗</a>`
+  });
 
-  overviewMarkers = OVERVIEW_REGIONS.map((r, i) => {
-    const m = L.marker([r.lat, r.lon], { icon: makePinIcon(r.nara ? '奈' : String(i + 1), '#D93025') }).addTo(overviewMap);
-    m.bindPopup(`<div class="pop-meta">${r.dist}</div><div class="pop-title">${r.name}</div><div class="gm-strip">${renderStrip(r.tokens,'none')}</div>`);
-    return m;
-  });
+  overviewMarkers = OVERVIEW_REGIONS.map((region, index) => addOverviewMarker(region.lat, region.lon, {
+    pin: region.nara ? '奈' : String(index + 1),
+    label: region.label,
+    direction: region.labelDirection,
+    popup: `<div class="pop-meta">距飯店 ${distanceFromHotel(region.lat, region.lon)}</div><div class="pop-title">${region.name}</div>
+      <div class="gm-strip">${renderStrip(region.tokens, 'none')}</div>
+      <a class="pop-link" href="${gmapsDir(HOTEL.name, `${region.lat},${region.lon}`)}" target="_blank" rel="noopener">從飯店查路線 ↗</a>`
+  }));
+  showHotelOverview();
 }
 
-window.focusOverviewRegion = function(idx) {
+window.focusOverviewRegion = function(index, openDetails = true) {
   if (!overviewMap) return;
-  const r = OVERVIEW_REGIONS[idx];
-  overviewMap.flyTo([r.lat, r.lon], r.nara ? 14 : 13, { animate: !reduceMotion.matches, duration: 0.5 });
-  if (overviewMarkers[idx]) overviewMarkers[idx].openPopup();
+  const region = OVERVIEW_REGIONS[index];
+  const marker = overviewMarkers[index];
+  overviewMap.closePopup();
+  overviewMap.setView(marker.getLatLng(), region.nara ? 13 : 12, { animate: !reduceMotion.matches });
+  if (openDetails) marker.openPopup();
 };
+document.getElementById('overview-nara').addEventListener('click', () => {
+  focusOverviewRegion(OVERVIEW_REGIONS.findIndex(region => region.nara), false);
+});
 window.resetOverviewMap = function() {
-  if (overviewMap) overviewMap.setView([34.996, 135.755], 12);
+  if (overviewMap) showHotelOverview();
 };
 
 // ===== Guide Sub-tabs =====

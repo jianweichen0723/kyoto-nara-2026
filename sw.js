@@ -1,14 +1,10 @@
-const CACHE_NAME = 'kyoto-nara-2026-v5';
+const CACHE_NAME = 'kyoto-nara-2026-v6';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './travel-ui.css',
-  './kyoto-higashiyama.webp',
-  './kyoto-kamogawa.webp',
-  './kyoto-arashiyama.webp',
-  './kyoto-station.webp',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
