@@ -2300,13 +2300,17 @@ window.resetOverviewMap = function() {
 };
 
 // ===== Guide Sub-tabs =====
-document.querySelectorAll('#guide-sub-tabs .inline-tab').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#guide-sub-tabs .inline-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const target = btn.dataset.sub;
-    document.getElementById('sub-tools-sub').style.display = (target === 'tools-sub') ? '' : 'none';
-    document.getElementById('sub-luggage-sub').style.display = (target === 'luggage-sub') ? '' : 'none';
+const guideTabs = document.querySelectorAll('#guide-sub-tabs .inline-tab');
+guideTabs.forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.classList.contains('active')) return;
+    guideTabs.forEach(tab => {
+      const active = tab === button;
+      const pane = document.getElementById(`sub-${tab.dataset.sub}`);
+      tab.classList.toggle('active', active);
+      pane.style.display = active ? '' : 'none';
+      pane.classList.toggle('guide-pane-enter', active);
+    });
   });
 });
 

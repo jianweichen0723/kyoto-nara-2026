@@ -205,9 +205,21 @@ body:has(.show-overlay[open]) { overflow: hidden; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .view-panel.active, .show-overlay[open] .show-content, .detail-panel.open, .log-editor.open,
-  .next-updated .next-time-big, .next-updated .next-title { animation: fade-in 150ms ease-out; }
+  .view-panel.active, .guide-pane-enter {
+    animation: view-enter 260ms cubic-bezier(.2, .65, .28, 1);
+  }
+  .next-updated .next-time-big, .next-updated .next-title {
+    animation: view-enter 200ms ease-out;
+  }
+  .show-overlay[open] .show-content, .detail-panel.open, .log-editor.open {
+    animation: fade-in 150ms ease-out;
+  }
   .mobile-map-toggle span:last-child { transition: transform 150ms ease-out; }
+}
+
+@keyframes view-enter {
+  from { opacity: .22; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-in { from { opacity: .65; } }
