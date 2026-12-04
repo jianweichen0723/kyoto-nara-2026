@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>京都・奈良 三日行前手冊｜2026/12/18–12/20</title>
+<meta name="theme-color" content="#F6F3EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="京奈三日">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root {
+    --bg: #F6F3EC;
+    --ink: #1C1B19;
+    --muted: #5E5A52;
+    --faint: #8A8479;
+    --accent: #B83B2A;
+    --ok: #1E6B3A;
+    --rule: #D4CDBF;
+    --rule-dark: #2B2926;
+
+    /* Functional Google Maps official transit colors */
+    --gm-hankyu: #7A1C3A;
+    --gm-kh-code: #1E3A8A;
+    --gm-kh-pill: #E03C31;
+    --gm-bus-bd: #C4C0B6;
+    --gm-randen: #6B2D8B;
+    --gm-subway: #1E8E3E;
+    --gm-jr: #9C6B30;
+    --gm-kint-cd: #C8102E;
+    --gm-kint-pl: #F5A623;
+    --gm-walk: #1A73E8;
+    --gm-bus-line: #E67C13;
+
+    --font-serif: "Noto Serif TC", "PMingLiU", "MingLiU", Georgia, serif;
+    --font-sans: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); font-size: 14.5px; line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; background: none; border: none; padding: 0; color: inherit; }
+
+  /* ===== Top Editorial Navigation Bar ===== */
+  .site-header {
+    position: sticky; top: 0; z-index: 900;
+    background: rgba(246, 243, 236, 0.97);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .header-inner {
+    max-width: 1560px; margin: 0 auto; padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 54px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; letter-spacing: 0.04em; }
+  .brand-date { font-size: 12px; color: var(--muted); }
+  .nav-tabs { display: flex; align-items: center; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    position: relative; padding: 16px 2px 14px;
+    font-size: 13.5px; font-weight: 500; color: var(--muted);
+    white-space: nowrap; transition: color 0.15s ease;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--ink); font-weight: 700; }
+  .nav-tab.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 2px; background: var(--accent);
+  }
+
+  /* ===== Main Container ===== */
+  .main-wrap { max-width: 1560px; margin: 0 auto; padding: 26px 28px 64px; }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* ===== Editorial Typography & Rules ===== */
+  .kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .display-h1 { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 40px); font-weight: 700; line-height: 1.16; margin: 0; }
+  .display-h2 { font-family: var(--font-serif); font-size: clamp(20px, 1.9vw, 25px); font-weight: 700; line-height: 1.26; margin: 0; }
+  .rule-dark { border: 0; border-top: 1px solid var(--rule-dark); margin: 18px 0; }
+  .rule-hair { border: 0; border-top: 1px solid var(--rule); margin: 14px 0; }
+  .link-ul {
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    border-bottom: 1px solid var(--rule-dark); padding-bottom: 1px; white-space: nowrap;
+  }
+  .link-ul:hover { color: var(--accent); border-color: var(--accent); }
+  .link-ul.accent { color: var(--accent); border-color: var(--accent); }
+
+  /* ===== Functional Google Maps Transit Strip ===== */
+  .gm-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 5px; margin: 7px 0 5px; }
+  .gm-item { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; line-height: 1; }
+  .gm-walk { font-weight: 700; color: var(--ink); }
+  .gm-code {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 19px; height: 19px; padding: 0 4px; border-radius: 3px;
+    color: #fff; font-size: 10.5px; font-weight: 700;
+  }
+  .gm-pill {
+    display: inline-flex; align-items: center; height: 19px; padding: 0 7px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap;
+  }
+  .gm-pill.bus { background: #fff; color: var(--ink); border: 1px solid var(--gm-bus-bd); }
+  .gm-pill.kintetsu { background: var(--gm-kint-pl); color: var(--ink); }
+  .gm-chev { color: #6B6760; display: inline-flex; align-items: center; }
+  .gm-or { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px; }
+  .gm-dot { color: var(--faint); font-weight: 700; padding: 0 2px; }
+  .gm-svg { width: 13px; height: 13px; flex-shrink: 0; display: block; }
+
+  /* ===== TODAY HERO VIEW (First Screen for On-the-Go Mobile & Desktop) ===== */
+  .today-topbar {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-dark);
+  }
+  .today-day-switch { display: flex; align-items: center; gap: 18px; }
+  .tday-btn {
+    font-size: 15px; font-weight: 500; color: var(--muted);
+    padding-bottom: 4px; border-bottom: 2px solid transparent;
+  }
+  .tday-btn.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+  .today-3col {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 300px;
+    gap: 0; align-items: start; margin-top: 22px;
+  }
+  .today-c1 { padding-right: 32px; }
+  .today-c2 { padding: 0 28px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .today-c3 { padding-left: 28px; }
+
+  .next-time-big {
+    font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.04;
+    color: var(--accent); letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+    margin: 4px 0 6px;
+  }
+  .next-title { font-family: var(--font-serif); font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; margin: 0 0 8px; line-height: 1.24; }
+  .next-deadline {
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+    padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+    margin: 10px 0;
+  }
+  .next-deadline strong { color: var(--accent); }
+  .next-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+    margin: 14px 0 18px;
+  }
+  .btn-primary-line {
+    font-size: 14px; font-weight: 700; color: #fff; background: var(--ink);
+    padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary-line:hover { background: var(--accent); }
+  .btn-outline-line {
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+    border: 1px solid var(--rule-dark); padding: 7px 14px;
+  }
+  .btn-outline-line:hover { border-color: var(--accent); color: var(--accent); }
+
+  .next-backup {
+    padding-top: 12px; border-top: 1px solid var(--rule-dark);
+    font-size: 13.2px; color: var(--ink);
+  }
+  .next-backup-lbl { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
+
+  .upnext-row {
+    padding: 12px 0; border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .upnext-row:hover { opacity: 0.8; }
+  .upnext-time { font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .upnext-title { font-size: 14px; font-weight: 700; margin: 2px 0; }
+  .upnext-meta { font-size: 12px; color: var(--muted); }
+
+  .offline-pocket {
+    font-size: 12.6px; color: var(--muted); line-height: 1.6;
+  }
+  .offline-pocket strong { color: var(--ink); }
+  .offline-jp-addr {
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+    margin: 4px 0 8px; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  }
+
+  /* ===== Live Weather Strip (Explicit Status: Live / Pending / Offline) ===== */
+  .wx-inline { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--rule); font-size: 12.2px; color: var(--muted); line-height: 1.5; }
+  .wx-inline strong { color: var(--ink); }
+  .wx-status-tag { font-size: 11px; font-weight: 700; color: var(--faint); margin-left: 6px; }
+  .wx-status-tag.live { color: var(--ok); }
+  .wx-status-tag.warn { color: var(--accent); }
+  .wx-rail { margin: 12px 0; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 12.3px; line-height: 1.55; }
+  .wx-rail-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; gap: 8px; }
+  .wx-rail-temp { font-size: 16.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .wx-rail-meta { font-size: 11.5px; color: var(--muted); }
+  .wx-rail-state { font-size: 11px; color: var(--faint); margin-bottom: 3px; }
+  .wx-rail-advice { font-size: 12px; color: var(--accent); font-weight: 500; margin-top: 3px; }
+
+  /* ===== OVERVIEW: 3-Column Day Spread + Regional Map ===== */
+  .cover-top {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: end;
+    padding-bottom: 22px; border-bottom: 1px solid var(--rule-dark);
+  }
+  .cover-meta { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  .cover-meta strong { color: var(--ink); }
+  .countdown-tag { color: var(--accent); font-weight: 700; margin-left: 8px; }
+
+  .overview-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule-dark); }
+  .ov-day-col {
+    padding: 22px 24px 24px 0; border-right: 1px solid var(--rule);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ov-day-col:not(:first-child) { padding-left: 24px; }
+  .ov-day-col:last-child { border-right: none; padding-right: 0; }
+  .ov-date-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .ov-date { font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+  .ov-sub { font-size: 12px; color: var(--muted); }
+  .ov-route { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .ov-spots { font-size: 12.8px; color: var(--muted); margin: 0 0 10px; }
+  .ov-foot {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule);
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px;
+  }
+  .ov-key { color: var(--accent); font-weight: 700; }
+
+  .overview-map-3col {
+    display: grid; grid-template-columns: 260px 300px 1fr; gap: 28px;
+    margin-top: 28px; align-items: start;
+  }
+  .region-list { border-top: 1px solid var(--rule-dark); }
+  .region-row { padding: 9px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: padding-left 0.12s ease; }
+  .region-row:hover { padding-left: 5px; }
+  .region-row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+  .region-row.nara .region-row-top { color: var(--accent); }
+  .region-dist { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+  /* ===== DECISION ONE-PAGER (Printable / Screenshot-Friendly) ===== */
+  .decision-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px; padding-bottom: 16px; border-bottom: 1.5px solid var(--rule-dark);
+    margin-bottom: 22px;
+  }
+  .decision-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+  .dec-cell { padding: 18px 28px 20px 0; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .dec-cell:nth-child(even) { padding-left: 28px; padding-right: 0; border-right: none; }
+  .dec-num { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .dec-q { font-family: var(--font-serif); font-size: 19px; font-weight: 700; margin: 0 0 10px; line-height: 1.3; }
+  .dec-opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .dec-opt {
+    display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start;
+    padding: 7px 4px; text-align: left; font-size: 13px; color: var(--muted);
+    border-bottom: 1px dashed var(--rule);
+  }
+  .dec-opt:hover { color: var(--ink); }
+  .dec-opt.picked { color: var(--ink); font-weight: 700; }
+  .dec-radio {
+    width: 15px; height: 15px; margin-top: 3px; border: 1.5px solid var(--rule-dark);
+    border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .dec-opt.picked .dec-radio { border-color: var(--accent); }
+  .dec-opt.picked .dec-radio::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .dec-note { font-size: 12.4px; color: var(--muted); margin: 0; }
+  .dec-cut-list { margin: 6px 0 0; padding-left: 16px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .dec-cut-list strong { color: var(--ink); }
+
+  /* ===== DAY VIEW: True 3-Column Editorial Workspace ===== */
+  .day-3col {
+    display: grid; grid-template-columns: 268px minmax(360px, 470px) minmax(0, 1fr);
+    gap: 0; align-items: start;
+  }
+  .col-left {
+    position: sticky; top: 74px; padding-right: 24px;
+    max-height: calc(100vh - 94px); overflow-y: auto; scrollbar-width: thin;
+  }
+  .focal-clock {
+    font-size: 42px; font-weight: 700; line-height: 1.02; color: var(--accent);
+    letter-spacing: -0.02em; margin: 10px 0 4px; font-variant-numeric: tabular-nums;
+  }
+  .focal-sub { font-size: 12.2px; color: var(--ink); font-weight: 700; margin-bottom: 6px; }
+  .day-facts {
+    margin: 10px 0 0; padding: 9px 0;
+    border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule);
+    font-size: 12.5px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .day-facts .fact-row { display: flex; justify-content: space-between; gap: 8px; }
+  .day-facts .fact-k { color: var(--muted); }
+  .day-facts .fact-v { font-weight: 700; color: var(--ink); text-align: right; }
+  .day-facts .fact-v.accent { color: var(--accent); }
+
+  .zone-nav-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin: 12px 0 5px; }
+  .zone-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+  .zone-btn {
+    text-align: left; padding: 7px 0; font-size: 12.6px; color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .zone-btn:hover { color: var(--ink); }
+  .zone-btn.active { color: var(--accent); font-weight: 700; }
+
+  .field-notes { margin-top: 14px; }
+  .field-notes-label { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 7px; }
+  .note-item { font-size: 12.3px; color: var(--muted); margin: 0 0 8px; padding-left: 13px; position: relative; line-height: 1.54; }
+  .note-item::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+  /* Column 2: Center Scrollable Editorial Timeline + Trip Log Controls */
+  .col-mid { padding: 0 24px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .col-mid-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule-dark); font-size: 12px; color: var(--muted);
+  }
+  .col-mid-head strong { color: var(--ink); font-size: 13px; }
+  .tl-row {
+    display: grid; grid-template-columns: 82px 1fr; gap: 12px;
+    padding: 14px 4px; border-bottom: 1px solid var(--rule);
+    cursor: pointer; transition: background 0.15s ease;
+    scroll-margin-top: 76px;
+  }
+  .tl-row:hover { background: rgba(28, 27, 25, 0.03); }
+  .tl-row.is-active { background: rgba(184, 59, 42, 0.055); }
+  .tl-row.is-active .tl-time { color: var(--accent); }
+  .tl-row.st-done .tl-title { color: var(--faint); text-decoration: line-through; }
+  .tl-row.st-skip { opacity: 0.58; }
+  .tl-row.st-skip .tl-title { text-decoration: line-through; }
+  .tl-time { font-size: 12.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .tl-title { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .tl-num { color: var(--accent); margin-right: 4px; }
+  .tl-desc { font-size: 12.6px; color: var(--muted); margin: 4px 0 0; line-height: 1.55; }
+  .tl-meta-line {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 7px; font-size: 11.8px; color: var(--faint);
+  }
+  .tl-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .nav-ext {
+    font-size: 11.8px; font-weight: 700; color: var(--ink);
+    border-bottom: 1px solid var(--rule-dark); padding-bottom: 1px; white-space: nowrap;
+  }
+  .nav-ext:hover { color: var(--accent); border-color: var(--accent); }
+  .detail-toggle { font-size: 11.8px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .detail-toggle:hover { text-decoration: underline; }
+
+  /* Per-Stop Status & Real-Trip Note Controls */
+  .log-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-top: 7px; font-size: 11.8px; color: var(--faint);
+  }
+  .st-btn { font-size: 11.8px; color: var(--muted); padding: 1px 0; border-bottom: 1px solid transparent; }
+  .st-btn:hover { color: var(--ink); }
+  .st-btn.on-done { color: var(--ok); font-weight: 700; border-bottom-color: var(--ok); }
+  .st-btn.on-skip { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+  .log-saved-note {
+    margin-top: 6px; padding-left: 10px; border-left: 1.5px solid var(--ok);
+    font-size: 12.2px; color: var(--ink);
+  }
+  .log-editor {
+    display: none; margin-top: 7px; gap: 8px; align-items: center;
+  }
+  .log-editor.open { display: flex; }
+  .log-input {
+    flex: 1; background: transparent; border: 0; border-bottom: 1px solid var(--rule-dark);
+    padding: 4px 2px; font-family: inherit; font-size: 12.5px; color: var(--ink); outline: none;
+  }
+  .log-save { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  .detail-panel {
+    display: none; margin-top: 9px; padding: 9px 0 2px 12px;
+    border-top: 1px dashed var(--rule); border-left: 1.5px solid var(--accent);
+    font-size: 12.3px; color: var(--ink); line-height: 1.6;
+  }
+  .detail-panel.open { display: block; }
+  .detail-panel ul { margin: 0; padding-left: 16px; }
+  .detail-panel li { margin-bottom: 4px; color: var(--muted); }
+  .detail-panel li strong { color: var(--ink); }
+
+  /* Column 3: Sticky Map + Offline Schematic Fallback */
+  .col-right { position: sticky; top: 74px; padding-left: 24px; }
+  .map-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding-bottom: 8px; font-size: 12px; color: var(--muted);
+  }
+  .map-legend-inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .lg-key { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-line { width: 18px; height: 0; display: inline-block; }
+  .lg-walk { border-top: 3px dotted var(--gm-walk); }
+  .lg-rail { border-top: 3px solid var(--gm-hankyu); }
+  .lg-bus  { border-top: 3px solid var(--gm-bus-line); }
+  .map-reset-btn {
+    font-size: 12px; font-weight: 700; color: var(--ink);
+    border-bottom: 1px solid var(--rule-dark); padding-bottom: 1px; white-space: nowrap;
+  }
+  .map-reset-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .map-box {
+    width: 100%; height: calc(100vh - 142px); min-height: 460px; max-height: 750px;
+    border: 1px solid var(--rule); background: #EAE6DC; position: relative;
+  }
+  .map-box .leaflet-tile-pane { filter: contrast(1.02); }
+  .map-hint { margin-top: 8px; font-size: 11.5px; color: var(--faint); display: flex; justify-content: space-between; gap: 12px; }
+
+  /* Offline Fallback Schematic Box (Rendered cleanly when offline or Leaflet unavailable) */
+  .offline-map-fallback {
+    display: none; padding: 18px 20px; border: 1px solid var(--rule-dark);
+    background: var(--bg); font-size: 12.6px;
+  }
+  .offline-map-fallback.show { display: block; }
+  .offline-svg { width: 100%; height: 200px; display: block; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+  .offline-stop-list { margin: 0; padding: 0; list-style: none; }
+  .offline-stop-list li {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding: 5px 0; border-bottom: 1px dashed var(--rule); font-size: 12.2px;
+  }
+  .offline-stop-list li strong { color: var(--ink); }
+
+  .mobile-map-toggle {
+    display: none; width: 100%; text-align: left; padding: 10px 0; margin: 10px 0 4px;
+    border-top: 1px solid var(--rule-dark); border-bottom: 1px solid var(--rule-dark);
+    font-size: 13px; font-weight: 700;
+  }
+
+  /* Editorial Leaflet Popup */
+  .leaflet-popup-content-wrapper {
+    background: var(--bg); color: var(--ink);
+    border: 1px solid var(--rule-dark); border-radius: 2px;
+    box-shadow: 0 4px 14px rgba(28, 27, 25, 0.14);
+  }
+  .leaflet-popup-tip { background: var(--bg); }
+  .pop-title { font-family: var(--font-serif); font-size: 14.5px; font-weight: 700; margin: 0 0 4px; }
+  .pop-meta { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  .pop-desc { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; line-height: 1.5; }
+  .pop-link { font-size: 12px; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--ink); }
+
+  /* ===== TRANSIT TABLE & SPREADS ===== */
+  .transit-3col { display: grid; grid-template-columns: 240px 230px 1fr; gap: 0; align-items: start; }
+  .tr-col1 { padding-right: 24px; }
+  .tr-col2 { padding: 0 24px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .tr-col3 { padding-left: 24px; }
+  .fare-big { font-size: 48px; font-weight: 700; line-height: 1.04; margin: 10px 0 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .fare-unit { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .fare-toggle { display: flex; flex-direction: column; gap: 6px; margin: 14px 0 16px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .fare-btn { text-align: left; font-size: 12.8px; color: var(--muted); padding: 4px 0; }
+  .fare-btn.active { color: var(--accent); font-weight: 700; }
+  .inline-tabs { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 16px; }
+  .inline-tab { font-size: 13.5px; color: var(--muted); padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .inline-tab.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+  .ed-table { width: 100%; border-collapse: collapse; font-size: 13px; border-top: 1.5px solid var(--rule-dark); border-bottom: 1.5px solid var(--rule-dark); }
+  .ed-table th { text-align: left; padding: 9px 7px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--rule-dark); }
+  .ed-table td { padding: 11px 7px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  .ed-table tr.day-start td { border-top: 1px solid var(--rule-dark); }
+  .ed-table .num-col { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ed-table .day-cell { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+  .spread-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: start; border-top: 1.5px solid var(--rule-dark); }
+  .spread-col { padding: 22px 26px 12px 0; border-right: 1px solid var(--rule); }
+  .spread-col:not(:first-child) { padding-left: 26px; }
+  .spread-col:last-child { border-right: none; padding-right: 0; }
+  .spread-kicker { font-size: 11.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 4px; }
+  .spread-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule-dark); }
+  .ed-block { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .ed-block:last-child { border-bottom: none; }
+  .ed-h { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 5px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ed-tag { font-size: 11.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+  .ed-p { font-size: 12.8px; color: var(--muted); margin: 0 0 6px; line-height: 1.62; }
+  .ed-p strong { color: var(--ink); }
+  .ed-list { margin: 4px 0 0; padding-left: 16px; font-size: 12.6px; color: var(--muted); line-height: 1.6; }
+  .ed-list li { margin-bottom: 4px; }
+  .ed-list strong { color: var(--ink); }
+
+  /* ===== POCKET TOOLS ===== */
+  .party-bar { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+  .party-btn { padding: 2px 7px; font-size: 12.5px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .party-btn.active { color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+  .phrase-row { padding: 13px 4px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .phrase-row:hover { background: rgba(28, 27, 25, 0.03); }
+  .phrase-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .phrase-label { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .phrase-open-hint { font-size: 11.5px; color: var(--faint); }
+  .phrase-jp { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+  .phrase-zh { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .show-overlay {
+    display: none; position: fixed; inset: 0; z-index: 2000;
+    background: var(--bg); color: var(--ink); padding: 36px 24px;
+    flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  }
+  .show-overlay.open { display: flex; }
+  .show-close { position: fixed; top: 18px; right: 22px; font-size: 14px; font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+  .show-ctx { font-size: 13.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 16px; }
+  .show-jp { font-family: var(--font-serif); font-size: clamp(26px, 6vw, 52px); font-weight: 700; line-height: 1.4; max-width: 900px; margin: 0 0 18px; }
+  .show-zh { font-size: 15px; color: var(--muted); max-width: 660px; margin-bottom: 22px; }
+  .show-extra { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+  .conv-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; margin: 8px 0 12px; }
+  .conv-label { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .conv-input {
+    width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid var(--rule-dark);
+    padding: 6px 2px; font-family: inherit; font-size: 22px; font-weight: 700;
+    color: var(--ink); outline: none; font-variant-numeric: tabular-nums;
+  }
+  .conv-rate-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .conv-rate-input { width: 66px; background: transparent; border: 0; border-bottom: 1px solid var(--rule-dark); text-align: right; font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--ink); outline: none; }
+  .quick-jpy { display: flex; flex-wrap: wrap; gap: 12px; }
+  .quick-btn { font-size: 12px; color: var(--muted); padding: 2px 0; border-bottom: 1px solid var(--rule); }
+  .quick-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .tax-note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--rule); font-size: 12.2px; color: var(--muted); line-height: 1.58; }
+  .tax-note strong { color: var(--ink); }
+
+  .food-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 12.8px; }
+  .food-day { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  .food-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .emerg-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 12.8px; }
+  .emerg-num { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  /* ===== PREP & NOTES: 3-Column ===== */
+  .prep-3col { display: grid; grid-template-columns: 240px 1fr 1fr; gap: 0; align-items: start; }
+  .prep-c1 { padding-right: 24px; }
+  .prep-c2 { padding: 0 28px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+  .prep-c3 { padding-left: 28px; }
+  .prep-col-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid var(--rule-dark); margin-bottom: 4px; }
+  .prep-col-title { font-size: 14.5px; font-weight: 700; }
+  .prep-progress-big { font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1.05; margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
+  .check-row { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); cursor: pointer; align-items: start; }
+  .check-box { width: 17px; height: 17px; margin-top: 3px; border: 1.5px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+  .check-row.done .check-box { background: var(--accent); border-color: var(--accent); }
+  .check-row.done .check-title { text-decoration: line-through; color: var(--faint); }
+  .check-title { font-size: 14px; font-weight: 700; }
+  .check-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .add-check-form { display: flex; gap: 10px; margin-top: 14px; }
+  .add-check-input { flex: 1; background: transparent; border: 0; border-bottom: 1px solid var(--rule-dark); padding: 6px 2px; font-family: inherit; font-size: 13px; color: var(--ink); outline: none; }
+  .add-check-btn { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .tip-row { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .tip-head { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .tip-day { color: var(--accent); margin-right: 7px; font-variant-numeric: tabular-nums; }
+  .tip-body { font-size: 12.6px; color: var(--muted); margin: 0; }
+
+  /* ===== Mobile Sticky Bottom Quick Bar (390px ergonomic) ===== */
+  .mobile-bottom-bar {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 950;
+    background: rgba(246, 243, 236, 0.98);
+    border-top: 1px solid var(--rule-dark);
+    padding: 0 8px env(safe-area-inset-bottom, 0px);
+    height: 52px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mb-btn {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13.5px; font-weight: 700; color: var(--ink);
+    border-right: 1px solid var(--rule);
+  }
+  .mb-btn:last-child { border-right: none; }
+  .mb-btn.accent { color: var(--accent); }
+
+  /* ===== Responsive Breakpoints ===== */
+  @media (max-width: 1180px) {
+    .day-3col { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 24px; }
+    .col-left { position: static; max-height: none; padding-right: 0; grid-column: 1; }
+    .col-mid { grid-column: 1; padding: 0; border: none; }
+    .col-right { grid-column: 2; grid-row: 1 / span 2; padding-left: 0; }
+    .today-3col, .overview-map-3col, .transit-3col, .prep-3col, .spread-3col { grid-template-columns: 1fr; gap: 22px; }
+    .today-c1, .today-c2, .today-c3, .tr-col1, .tr-col2, .tr-col3, .prep-c1, .prep-c2, .prep-c3, .spread-col { padding: 0 !important; border-right: none; border-left: none; }
+  }
+  @media (max-width: 860px) {
+    body { padding-bottom: 64px; }
+    .mobile-bottom-bar { display: grid; }
+    .header-inner { padding: 8px 14px 0; flex-direction: column; align-items: flex-start; gap: 0; }
+    .nav-tabs { width: 100%; gap: 15px; }
+    .nav-tab { padding: 9px 2px; font-size: 13px; }
+    .main-wrap { padding: 16px 14px 72px; }
+    .cover-top, .overview-3col, .decision-grid { grid-template-columns: 1fr; gap: 16px; }
+    .ov-day-col, .dec-cell { padding: 14px 0 !important; border-right: none; border-bottom: 1px solid var(--rule); }
+    /* Mobile Day View: Compact header -> Map toggle (default collapsed) -> Timeline FIRST -> Notes below! */
+    .day-3col { display: flex; flex-direction: column; gap: 10px; }
+    .col-left { order: 1; }
+    .col-left .field-notes { display: none; }
+    .col-right { order: 2; position: static; padding-left: 0; }
+    .col-mid { order: 3; }
+    .mobile-notes-tail { display: block !important; order: 4; margin-top: 12px; }
+    .mobile-map-toggle { display: flex; justify-content: space-between; align-items: center; }
+    .col-right.mobile-collapsed .map-box,
+    .col-right.mobile-collapsed .map-toolbar,
+    .col-right.mobile-collapsed .map-hint,
+    .col-right.mobile-collapsed .offline-map-fallback { display: none !important; }
+    .map-box { height: 300px; min-height: 280px; }
+    .tl-row { grid-template-columns: 74px 1fr; gap: 10px; }
+    .ed-table { display: block; overflow-x: auto; white-space: nowrap; }
+  }
+
+  /* Print-friendly One-Page Decision Sheet */
+  @media print {
+    .site-header, .mobile-bottom-bar, .no-print { display: none !important; }
+    body { background: #fff; font-size: 12px; padding: 0; }
+    .main-wrap { padding: 0; max-width: none; }
+    .decision-grid { grid-template-columns: 1fr 1fr; }
+    .dec-cell { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-title">京都・奈良 三日行程</span>
+      <span class="brand-date">2026/12/18–20</span>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="today">今日行程</button>
+      <button class="nav-tab" data-view="overview">總覽</button>
+      <button class="nav-tab" data-view="decision">行前決策</button>
+      <button class="nav-tab" data-view="day1">12/18</button>
+      <button class="nav-tab" data-view="day2">12/19</button>
+      <button class="nav-tab" data-view="day3">12/20</button>
+      <button class="nav-tab" data-view="transit">交通總表</button>
+      <button class="nav-tab" data-view="guide">指南・工具</button>
+      <button class="nav-tab" data-view="prep">清單・實走</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- ==================== VIEW: TODAY (On-the-Go First Screen) ==================== -->
+  <section id="view-today" class="view-panel active">
+    <div class="today-topbar">
+      <div>
+        <div class="kicker">行中模式・首屏看下一步</div>
+        <div class="today-day-switch" id="today-day-switch">
+          <button class="tday-btn active" data-tkey="day1">12/18（五）東山</button>
+          <button class="tday-btn" data-tkey="day2">12/19（六）嵐山・北區</button>
+          <button class="tday-btn" data-tkey="day3">12/20（日）稻荷・奈良</button>
+        </div>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);" id="today-status-right"></div>
+    </div>
+    <div id="today-body" class="today-3col"></div>
+  </section>
+
+  <!-- ==================== VIEW: OVERVIEW ==================== -->
+  <section id="view-overview" class="view-panel">
+    <div class="cover-top">
+      <div>
+        <div class="kicker">行前簡報 ＆ 互動式旅行筆記</div>
+        <h1 class="display-h1">一天一個方向：東、西北、南，不走回頭路</h1>
+        <div id="cover-transit-strip" class="gm-strip" style="margin-top:14px;"></div>
+      </div>
+      <div class="cover-meta">
+        <div><strong>日期</strong>　2026/12/18（五）– 12/20（日）<span id="trip-countdown" class="countdown-tag"></span></div>
+        <div><strong>住宿</strong>　Tabist Kiki Hotel Kyoto Sanjo Takakura（三條高倉，入住前可免費寄放行李）</div>
+        <div><strong>交通</strong>　三天共 11 段車・合計 <strong>3,820 日圓</strong>（阪急可選加 ¥500 訂 PRiVACE 指定席）</div>
+        <div><strong>天氣</strong>　<span id="wx-status-line">正在確認天氣預報狀態…</span></div>
+      </div>
+    </div>
+
+    <div id="overview-days" class="overview-3col"></div>
+
+    <div class="overview-map-3col">
+      <div>
+        <div class="kicker">分區・以京都車站為中心</div>
+        <h2 class="display-h2" style="margin-bottom:12px;">市內景點都在 9 公里內，只有奈良要另外算</h2>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">
+          遠近和車程不成正比。嵐山最遠（8 公里），但搭阪急只要 21 分，比市區搭公車去金閣寺還快又準點。
+        </p>
+        <hr class="rule-hair">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <button class="link-ul accent" onclick="switchView('decision')">出發前先跟旅伴對齊 4 件事 →</button>
+          <button class="link-ul" onclick="switchView('guide')">27 吋行李・訂位與日文指差卡 →</button>
+        </div>
+      </div>
+      <div id="overview-region-list" class="region-list"></div>
+      <div>
+        <div class="map-toolbar">
+          <span>京都・奈良分區距離（3 / 6 / 9 公里同心圓）</span>
+          <button class="map-reset-btn" onclick="resetOverviewMap()">重設全覽</button>
+        </div>
+        <div id="map-overview" class="map-box" style="height:460px;"></div>
+        <div id="offline-overview" class="offline-map-fallback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: PRE-TRIP DECISIONS (Printable 1-Pager) ==================== -->
+  <section id="view-decision" class="view-panel">
+    <div class="decision-head">
+      <div>
+        <div class="kicker">出發前要決定的事・旅伴對齊一頁版</div>
+        <h1 class="display-h1">行前先講好這四件事，現場零爭執</h1>
+      </div>
+      <div class="no-print" style="display:flex;gap:14px;align-items:center;">
+        <button class="btn-outline-line" onclick="window.print()">列印／存成一頁 PDF</button>
+      </div>
+    </div>
+    <div id="decision-grid" class="decision-grid"></div>
+    <div style="margin-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>選項會自動儲存於本機；可直接截圖或點右上角列印一頁轉傳給旅伴。</span>
+      <span>住宿：Tabist Kiki Hotel Kyoto Sanjo Takakura（中京区東片町618）｜2026/12/18–12/20</span>
+    </div>
+  </section>
+
+  <!-- ==================== DAY 1 / 2 / 3 (3-Column Workspaces) ==================== -->
+  <section id="view-day1" class="view-panel"></section>
+  <section id="view-day2" class="view-panel"></section>
+  <section id="view-day3" class="view-panel"></section>
+
+  <!-- ==================== VIEW: TRANSIT TABLE ==================== -->
+  <section id="view-transit" class="view-panel">
+    <div class="kicker">交通總表</div>
+    <h1 class="display-h1" style="margin-bottom:22px;">三天共搭 11 段車</h1>
+    <div class="transit-3col">
+      <div class="tr-col1">
+        <div style="font-size:12px;color:var(--muted);">三天交通費合計試算</div>
+        <div class="fare-big"><span id="fare-total-val">3,820</span><span class="fare-unit">日圓</span></div>
+        <div class="fare-toggle">
+          <button class="fare-btn active" data-fare="3820">● 基本方案（近鐵急行 ¥760）</button>
+          <button class="fare-btn" data-fare="4320">○ 含阪急 PRiVACE 指定席（+¥500）</button>
+          <button class="fare-btn" data-fare="4340">○ 回程搭近鐵直達特急（+¥520）</button>
+          <button class="fare-btn" data-fare="4840">○ 阪急 PRiVACE ＋ 近鐵特急</button>
+        </div>
+        <p style="font-size:12.8px;color:var(--muted);margin:0;">
+          全部 11 段基本車資皆可刷 ICOCA / Suica（含公車與嵐電）；PRiVACE 與近鐵特急則需另外預約指定席券。
+        </p>
+      </div>
+      <div class="tr-col2">
+        <div style="font-size:12.5px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--rule-dark);margin-bottom:12px;">路線色標對照</div>
+        <div id="transit-legend"></div>
+      </div>
+      <div class="tr-col3">
+        <div class="inline-tabs" id="transit-day-filters">
+          <button class="inline-tab active" data-tday="all">全部（11 段）</button>
+          <button class="inline-tab" data-tday="12/18">12/18（3 段）</button>
+          <button class="inline-tab" data-tday="12/19">12/19（5 段）</button>
+          <button class="inline-tab" data-tday="12/20">12/20（3 段）</button>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>區間（建議發車）</th>
+              <th>路線</th>
+              <th>車程</th>
+              <th>班距</th>
+              <th class="num-col">票價</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: GUIDE & TOOLS (Sub-tabs: 隨身工具 / 行李乘車指南) ==================== -->
+  <section id="view-guide" class="view-panel">
+    <div class="kicker">現場助手 ＆ 實戰指南</div>
+    <h1 class="display-h1" style="margin-bottom:14px;">指差大字卡、匯率、雨備與 27 吋行李乘車攻略</h1>
+    <div class="inline-tabs" id="guide-sub-tabs">
+      <button class="inline-tab active" data-sub="tools-sub">隨身工具（日文大字卡・匯率・美食・雨備）</button>
+      <button class="inline-tab" data-sub="luggage-sub">27 吋行李・訂位・京都乘車指南</button>
+    </div>
+
+    <!-- Sub-panel A: Pocket Tools -->
+    <div id="sub-tools-sub" class="spread-3col">
+      <div class="spread-col">
+        <div class="spread-kicker">01｜日文指差大字卡</div>
+        <h2 class="spread-title">點一下全螢幕放大，直接給司機／店員看</h2>
+        <div class="party-bar">
+          <span>同行人數：</span>
+          <button class="party-btn" data-pax="1">1 位</button>
+          <button class="party-btn active" data-pax="2">2 位</button>
+          <button class="party-btn" data-pax="3">3 位</button>
+          <button class="party-btn" data-pax="4">4 位</button>
+        </div>
+        <div id="phrase-list"></div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">02｜日圓速算 ＆ 2026 免稅新制</div>
+        <h2 class="spread-title">買東西算台幣，吃飯一鍵查附近</h2>
+        <div class="ed-block">
+          <div class="conv-rate-row">
+            <span><strong>日圓 ⇄ 台幣換算</strong>（隨時可改匯率）</span>
+            <span>1 JPY = <input id="fx-rate" class="conv-rate-input" type="number" step="0.001" value="0.215"> TWD</span>
+          </div>
+          <div class="conv-grid">
+            <div>
+              <label class="conv-label" for="jpy-in">日圓（JPY ¥）</label>
+              <input id="jpy-in" class="conv-input" type="number" value="5500" inputmode="numeric">
+            </div>
+            <div style="padding-bottom:10px;color:var(--muted);font-weight:700;">⇄</div>
+            <div>
+              <label class="conv-label" for="twd-in">台幣（TWD NT$）</label>
+              <input id="twd-in" class="conv-input" type="number" value="1183" inputmode="numeric">
+            </div>
+          </div>
+          <div class="quick-jpy">
+            <button class="quick-btn" onclick="setJpy(500)">¥500</button>
+            <button class="quick-btn" onclick="setJpy(1000)">¥1,000</button>
+            <button class="quick-btn" onclick="setJpy(2500)">¥2,500</button>
+            <button class="quick-btn" onclick="setJpy(5500)">¥5,500</button>
+            <button class="quick-btn" onclick="setJpy(10000)">¥10,000</button>
+          </div>
+          <div class="tax-note">
+            <strong>2026/11/1 起日本免稅新制（先付含稅、出境退稅）</strong><br>
+            同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅約 ¥5,500）即可適用；新制改為<strong>店內先付含稅價</strong>，出境時於機場經海關確認後再退稅。購物務必隨身帶<strong>護照正本</strong>，離境當日預留海關確認時間。
+          </div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>各餐段附近高分餐廳快搜</span><span class="ed-tag">不指定餐廳</span></div>
+          <div id="food-shortcuts"></div>
+        </div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">03｜雨天備案 ＆ 緊急備忘</div>
+        <h2 class="spread-title">遇冬雨這樣調最輕鬆</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/18（五）東山雨備</span><span class="ed-tag">善用拱廊</span></div>
+          <p class="ed-p">錦市場全遮雨拱廊、三十三間堂全室內、清水寺本堂有寬大屋簷。雨大石板路濕滑就略過二年坂，搭 206 回四條逛<strong>大丸／高島屋百貨</strong>與<strong>新京極遮雨商店街</strong>。</p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/19（六）嵐山・北區雨備</span><span class="ed-tag">簷下賞雨</span></div>
+          <p class="ed-p">天龍寺迴廊與龍安寺方丈簷下賞雨極美；下午雨大風寒可省略鴨川三角洲，逛完河合神社直接搭京阪回河原町喝咖啡逛街。</p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/20（日）稻荷・奈良雨備</span><span class="ed-tag">室內收尾</span></div>
+          <p class="ed-p">稻荷走到千本鳥居入口段即折返；奈良縮短二月堂與春日大社戶外段，提早回京都站逛<strong>伊勢丹、拉麵小路（10F）、Porta 地下街</strong>或早場 <strong>teamLab</strong>。</p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>口袋備忘 ＆ 緊急聯絡</span><span class="ed-tag">離線可看</span></div>
+          <p class="ed-p" style="margin-bottom:8px;">隨身帶 1–2 個小垃圾袋（日本街頭少垃圾桶）；免費廁所優先找車站改札內、百貨與大寺社入口；低溫掉電快必帶行動電源。</p>
+          <div class="emerg-row"><span>日本警察（報案）</span><span class="emerg-num">110</span></div>
+          <div class="emerg-row"><span>救護車／火警</span><span class="emerg-num">119</span></div>
+          <div class="emerg-row"><span>JNTO 24H 中文熱線</span><span class="emerg-num">050-3816-2787</span></div>
+          <div class="emerg-row" style="border-bottom:none;"><span>駐大阪辦事處急難救助</span><span class="emerg-num">+81-90-8794-4568</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-panel B: Luggage & Transit Guide -->
+    <div id="sub-luggage-sub" class="spread-3col" style="display:none;">
+      <div class="spread-col">
+        <div class="spread-kicker">01｜27 吋行李箱 ＆ 指定席</div>
+        <h2 class="spread-title">大阪出發要訂位嗎？怎麼推箱最省力</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>住宿檔案：Tabist Kiki Hotel 三條高倉</span><span class="ed-tag">住 3 晚</span></div>
+          <ul class="ed-list">
+            <li><strong>地址</strong>：〒604-8183 京都府京都市中京区東片町618</li>
+            <li><strong>電話</strong>：<a class="link-ul" href="tel:+81752122800">+81 75-212-2800</a></li>
+            <li><strong>入住／退房</strong>：入住 16:00–24:00（最晚午夜）／退房 10:00 前</li>
+            <li><strong>行李與設施</strong>：入住前櫃檯<strong>免費寄放行李</strong>；大廳有自助茶水、咖啡與綠茶。</li>
+            <li><strong>最近出口</strong>：地鐵烏丸御池 3-2（有電梯）走 5 分／阪急烏丸走 9 分。</li>
+          </ul>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="link-ul accent" href="https://tabist.co.jp/h/N26HKST" target="_blank" rel="noopener">飯店官網 ↗</a>
+            <button class="link-ul" onclick="openBackToHotelCard()">司機大字卡 ↗</button>
+            <a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Tabist+Kiki+Hotel+Kyoto+Sanjo+Takakura" target="_blank" rel="noopener">地圖位置 ↗</a>
+          </div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>阪急京都線：一般車廂 vs PRiVACE</span><span class="ed-tag">推薦 +¥500</span></div>
+          <ul class="ed-list">
+            <li><strong>基本車資 ¥410</strong>（免劃位，27 吋箱免費帶）；第 4 節 <strong>PRiVACE</strong> 付費指定席加價 <strong>¥500</strong>（共 ¥910）。</li>
+            <li><strong>行李區</strong>：PRiVACE 設有<strong>專屬大型行李置放角</strong>與插座，14 天前官網可訂、手機 QR 驗票。</li>
+          </ul>
+          <div style="margin-top:6px;"><a class="link-ul accent" href="https://www.hankyu.co.jp/privace/en/" target="_blank" rel="noopener">阪急 PRiVACE 預約官網 ↗</a></div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>烏丸站電梯（避開 15 號樓梯！）</span><span class="ed-tag">重要</span></div>
+          <ul class="ed-list">
+            <li><strong>走法 A</strong>：西改札找 <strong>20–24 號出口周邊（如 COCON KARASUMA）電梯</strong>上地面，推 10 分平路到飯店。</li>
+            <li><strong>走法 B（最省力）</strong>：地下轉<strong>地鐵烏丸線 1 站</strong>（四條 → 烏丸御池，2 分、¥220），從 <strong>3-2 出口搭電梯</strong>走 5 分即到。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>飯店寄行李 ＆ 京都市公車禁令</span><span class="ed-tag">已確認</span></div>
+          <ul class="ed-list">
+            <li><strong>Tabist Kiki Hotel</strong>：入住前櫃檯<strong>可免費寄放行李</strong>，大廳有自助茶水咖啡。</li>
+            <li><strong>京都市公車</strong>：明文限制大型行李箱，司機有權拒載；務必先放飯店再輕裝搭公車。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">02｜京都・奈良乘車實操</div>
+        <h2 class="spread-title">刷卡規則、月台與防搭錯細節</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>京都市公車（206・59・205）</span><span class="ed-tag">¥230 均一</span></div>
+          <ul class="ed-list">
+            <li>一律<strong>後門上、前門下</strong>；皆在均一區間內，<strong>下車前門刷一次 ICOCA 即可</strong>。</li>
+            <li>206 於博物館三十三間堂前認明「<strong>祇園・北大路方向（北行）</strong>」。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>嵐電（嵐山本線 ⇄ 北野線）</span><span class="ed-tag">¥250 均一</span></div>
+          <ul class="ed-list">
+            <li><strong>後門上、前門下車刷一次 ICOCA</strong>；帷子ノ辻走站內平交道免費換北野線（往北野白梅町），龍安寺下車才刷。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/19 阪急桂站 ＆ 12/20 稻荷 JR</span><span class="ed-tag">關鍵月台</span></div>
+          <ul class="ed-list">
+            <li><strong>桂站換車</strong>：烏丸 2 號月台搭 07:16 準急 → 07:24 桂 4/5 號月台 → 上天橋走 2 分到 <strong>C/1 號月台</strong>搭 07:29 嵐山線。</li>
+            <li><strong>稻荷 2 號月台</strong>：跳過 09:32 普通車（68 分），等 <strong>09:39「みやこ路快速」</strong>（直達 42 分，官方班表已核對；錯過搭 10:09）。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/20 近鐵回程買票方式</span><span class="ed-tag">皆直達</span></div>
+          <ul class="ed-list">
+            <li><strong>16:13 / 16:46 急行（¥760）</strong>：免劃位刷 ICOCA 直接進站。</li>
+            <li><strong>16:25 特急（¥1,280）</strong>：全車指定席，刷卡進站外須另購 <strong>¥520 特急券</strong>（車站紅色售票機或官網買）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">03｜現金・脫鞋・保暖與禮儀</div>
+        <h2 class="spread-title">12 月現場容易忽略的小事</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>寺社門票與小吃：現金準備</span><span class="ed-tag">多只收現金</span></div>
+          <p class="ed-p">建議每人備 <strong>¥10,000–15,000 現金（千圓鈔＋百圓幣）</strong>。門票合計約 ¥3,500（三十三間堂 ¥600、清水寺 ¥500、天龍寺 ¥500、龍安寺 ¥600、金閣寺 ¥500、東大寺 ¥800），另備鹿仙貝 ¥200 與賽錢。</p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>脫鞋必穿「厚襪子」</span><span class="ed-tag">木地板極冰</span></div>
+          <p class="ed-p"><strong>三十三間堂</strong>與<strong>龍安寺方丈</strong>皆須脫鞋踩木地板，12 月非常冰冷，請穿厚襪子＋好穿脫的鞋。</p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>護照・禮儀速記</span><span class="ed-tag">必讀</span></div>
+          <ul class="ed-list">
+            <li><strong>護照正本隨身帶</strong>（法規規定＋免稅必備）。</li>
+            <li>錦市場禁邊走邊吃；花見小路私人巷禁入禁拍（罰 ¥10,000）。</li>
+            <li>奈良餵完鹿高舉張開雙掌示意「沒有了」，鹿就會離開。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: PREP & REAL TRIP LOGS ==================== -->
+  <section id="view-prep" class="view-panel">
+    <div class="kicker">行前清單 ＆ 實走筆記彙整</div>
+    <h1 class="display-h1" style="margin-bottom:22px;">出發前確認清單，以及回來最值得留下的實走紀錄</h1>
+    <div class="prep-3col">
+      <div class="prep-c1">
+        <div style="font-size:12px;color:var(--muted);">行前準備進度</div>
+        <div id="prep-progress-big" class="prep-progress-big">0 / 7</div>
+        <p style="font-size:12.8px;color:var(--muted);margin:8px 0 14px;">
+          清單打勾與每日各站的「已去／略過／實走短筆記」都會自動存在本機瀏覽器。
+        </p>
+        <button class="btn-outline-line" onclick="copyTripLog()" style="width:100%;margin-bottom:14px;">複製全部實走筆記</button>
+        <div id="copy-toast" style="font-size:12px;color:var(--ok);min-height:18px;"></div>
+        <hr class="rule-dark">
+        <div style="font-size:12.5px;display:flex;flex-direction:column;gap:5px;color:var(--muted);">
+          <div><strong style="color:var(--ink);">飯店</strong>　三條高倉（可提前寄行李）</div>
+          <div><strong style="color:var(--ink);">交通卡</strong>　ICOCA / Suica 建議 ¥4,500</div>
+          <div><strong style="color:var(--ink);">現金</strong>　建議 ¥10,000–15,000／人</div>
+          <div><strong style="color:var(--ink);">必帶</strong>　護照正本・厚襪・小垃圾袋</div>
+        </div>
+      </div>
+      <div class="prep-c2">
+        <div class="prep-col-head">
+          <span class="prep-col-title">出發前確認清單</span>
+          <span style="font-size:11.5px;color:var(--faint);">自動儲存</span>
+        </div>
+        <div id="checklist-container"></div>
+        <form id="add-check-form" class="add-check-form">
+          <input id="add-check-input" class="add-check-input" type="text" placeholder="新增待辦或攜帶物品（如：暖暖包、厚襪子）…">
+          <button class="add-check-btn" type="submit">＋ 新增</button>
+        </form>
+      </div>
+      <div class="prep-c3">
+        <div class="prep-col-head">
+          <span class="prep-col-title" style="color:var(--accent);">我的實走紀錄彙整</span>
+          <span style="font-size:11.5px;color:var(--faint);">在每日行程可編輯</span>
+        </div>
+        <div id="real-log-summary"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Mobile Sticky Bottom Action Bar (390px ergonomic) -->
+<nav class="mobile-bottom-bar" aria-label="快捷工具列">
+  <button class="mb-btn accent" onclick="switchView('today')">今日行程</button>
+  <button class="mb-btn" onclick="openQuickPhraseTab()">日文卡</button>
+  <button class="mb-btn" onclick="openBackToHotelCard()">回飯店</button>
+</nav>
+
+<!-- Fullscreen Japanese Point-and-Show Overlay -->
+<div id="show-overlay" class="show-overlay" onclick="closeShowCard()">
+  <button class="show-close" onclick="closeShowCard()">關閉 ✕</button>
+  <div id="show-ctx" class="show-ctx"></div>
+  <div id="show-jp" class="show-jp"></div>
+  <div id="show-zh" class="show-zh"></div>
+  <div id="show-extra" class="show-extra" onclick="event.stopPropagation()"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const REAL_ROUTES = {"day1": [{"kind": "walk", "color": "#1A73E8", "label": "烏丸站→飯店步行", "pts": [[35.0037, 135.75972], [35.00366, 135.75972], [35.00366, 135.75961], [35.00985, 135.75958], [35.00983, 135.76322], [35.00862, 135.76325], [35.00861, 135.76254], [35.0094, 135.76253]]}, {"kind": "walk", "color": "#1A73E8", "label": "飯店→錦市場→祇園四條", "pts": [[35.0094, 135.76253], [35.00982, 135.76252], [35.00983, 135.76322], [35.00617, 135.76327], [35.00615, 135.76111], [35.00499, 135.7611], [35.005, 135.76258], [35.00737, 135.76261], [35.00737, 135.76641], [35.0037, 135.76635], [35.00382, 135.772]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.00385, 135.77203], [35.00275, 135.77173], [34.99896, 135.76982], [34.99582, 135.76847], [34.99464, 135.76811], [34.99145, 135.76771], [34.98907, 135.76789]]}, {"kind": "walk", "color": "#1A73E8", "label": "七條→三十三間堂", "pts": [[34.98933, 135.7674], [34.98933, 135.76957], [34.98924, 135.7712], [34.98793, 135.77116]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 206", "pts": [[34.98885, 135.7722], [34.98892, 135.77147], [34.98924, 135.7712], [34.98903, 135.77447], [34.99263, 135.77487], [34.99229, 135.77655], [34.99202, 135.77697], [34.99164, 135.77848], [34.99076, 135.77821], [34.99004, 135.77779], [34.98931, 135.77761], [34.98957, 135.77452], [34.99263, 135.77487], [34.99435, 135.77609], [34.99484, 135.7775], [34.99456, 135.77766], [34.99462, 135.77801], [34.99481, 135.77834]]}, {"kind": "walk", "color": "#1A73E8", "label": "五條坂→清水寺→祇園步行", "pts": [[34.99481, 135.77834], [34.99462, 135.77801], [34.99456, 135.77766], [34.99484, 135.7775], [34.99536, 135.77833], [34.99595, 135.77987], [34.9962, 135.78073], [34.99685, 135.77973], [34.99709, 135.77994], [34.99693, 135.78054], [34.99695, 135.78103], [34.99666, 135.78102], [34.99658, 135.78118], [34.99634, 135.7825], [34.99605, 135.78247], [34.99606, 135.78211], [34.99597, 135.78213], [34.99592, 135.78254], [34.99606, 135.7827], [34.99601, 135.78327], [34.99581, 135.78378], [34.99571, 135.78386], [34.99561, 135.78377], [34.99552, 135.78459], [34.99533, 135.78465], [34.99552, 135.78459], [34.99561, 135.78377], [34.99571, 135.78386], [34.99581, 135.78378], [34.99601, 135.78327], [34.99606, 135.7827], [34.99592, 135.78254], [34.99599, 135.7821], [34.99606, 135.78211], [34.99605, 135.78247], [34.99633, 135.78251], [34.99657, 135.78122], [34.99666, 135.78102], [34.99695, 135.78103], [34.99693, 135.78062], [34.99722, 135.78062], [34.99693, 135.78062], [34.99709, 135.77994], [34.99685, 135.77973], [34.9975, 135.77774], [34.99862, 135.77799], [34.99855, 135.77902], [34.99773, 135.77894], [34.99719, 135.77875], [34.9975, 135.77774], [34.99862, 135.77799], [34.99856, 135.77877], [34.99924, 135.77879], [34.99926, 135.77984], [35.00045, 135.77991], [35.00045, 135.78021], [35.00045, 135.77991], [35.00187, 135.77998], [35.00189, 135.78055], [35.00194, 135.78062], [35.00279, 135.78071], [35.0035, 135.78051], [35.00364, 135.78055], [35.00375, 135.78036], [35.00398, 135.77915], [35.00407, 135.77919], [35.0041, 135.7793], [35.00449, 135.77941], [35.00467, 135.77934], [35.00479, 135.77839], [35.00461, 135.77811], [35.00427, 135.77778], [35.00411, 135.77752], [35.00412, 135.77737], [35.00375, 135.77719], [35.00383, 135.77601], [35.00236, 135.77572], [35.00245, 135.77482], [35.00339, 135.77502], [35.00375, 135.77502], [35.00395, 135.77512], [35.00512, 135.7752], [35.00516, 135.77453], [35.00516, 135.77448], [35.0044, 135.77438], [35.00384, 135.77438], [35.00382, 135.772]]}], "day2": [{"kind": "rail", "color": "#7A1C3A", "label": "阪急京都・嵐山線", "pts": [[35.00373, 135.75961], [35.00364, 135.73604], [35.00349, 135.73099], [35.00218, 135.72927], [34.99475, 135.72161], [34.99342, 135.72002], [34.98709, 135.70754], [34.98592, 135.70576], [34.98494, 135.70479], [34.98362, 135.70395], [34.97934, 135.70297], [34.98277, 135.70356], [34.98395, 135.70315], [34.9928, 135.69296], [34.99486, 135.69085], [34.99707, 135.68946], [35.00693, 135.68571], [35.0085, 135.6844], [35.00977, 135.68225]]}, {"kind": "walk", "color": "#1A73E8", "label": "嵐山步行路線", "pts": [[35.0097, 135.6821], [35.01035, 135.6811], [35.00986, 135.68037], [35.00961, 135.67965], [35.01006, 135.67904], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.01762, 135.67661], [35.01728, 135.67461], [35.01763, 135.67444], [35.01764, 135.67359], [35.01733, 135.67224], [35.01723, 135.67202], [35.01684, 135.67163], [35.01682, 135.6713], [35.01649, 135.67032], [35.017, 135.67005], [35.01722, 135.6701], [35.01745, 135.67032], [35.01742, 135.67057], [35.01768, 135.67142], [35.01866, 135.67089], [35.01875, 135.67103], [35.01974, 135.67069], [35.01991, 135.67155], [35.02019, 135.6723], [35.01997, 135.67255], [35.01925, 135.67313], [35.01915, 135.67333], [35.01923, 135.67339], [35.01936, 135.67386], [35.01953, 135.67475], [35.01972, 135.67512], [35.01968, 135.6754], [35.01977, 135.67595], [35.01931, 135.67595], [35.01734, 135.67671], [35.01573, 135.67719], [35.01556, 135.67691], [35.01543, 135.67632], [35.01539, 135.6757], [35.01562, 135.67543], [35.01562, 135.67457], [35.01562, 135.67543], [35.01539, 135.6757], [35.01543, 135.67632], [35.01556, 135.67691], [35.01553, 135.67724], [35.01365, 135.67785], [35.0121, 135.67766], [35.01126, 135.67737], [35.0104, 135.67842], [35.01026, 135.67871], [35.0105, 135.67898], [35.01015, 135.67969], [35.00984, 135.67937], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.0153, 135.67731]]}, {"kind": "rail", "color": "#6B2D8B", "label": "嵐電 嵐山・北野線", "pts": [[35.0154, 135.6778], [35.01595, 135.67885], [35.01612, 135.68128], [35.0161, 135.68525], [35.0159, 135.6897], [35.01565, 135.69465], [35.01552, 135.701], [35.01558, 135.7063], [35.0176, 135.70735], [35.0211, 135.70825], [35.0243, 135.70945], [35.02655, 135.71055], [35.0277, 135.7124], [35.02775, 135.7145], [35.02755, 135.7171], [35.0273, 135.7191]]}, {"kind": "walk", "color": "#1A73E8", "label": "龍安寺步行", "pts": [[35.02736, 135.71902], [35.02695, 135.71853], [35.02682, 135.71852], [35.02661, 135.71829], [35.02705, 135.71735], [35.02729, 135.71739], [35.02787, 135.7173], [35.02927, 135.7169], [35.02939, 135.71675], [35.03067, 135.71657], [35.03113, 135.7166], [35.03196, 135.71681], [35.0323, 135.71714], [35.03242, 135.71745], [35.03245, 135.71771], [35.03251, 135.71999], [35.03264, 135.72037], [35.03287, 135.72069], [35.03296, 135.72026], [35.03331, 135.72019], [35.03339, 135.71984], [35.03348, 135.71973], [35.03379, 135.71949], [35.03407, 135.71917], [35.03443, 135.71908], [35.03443, 135.71878]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 59", "pts": [[35.03262, 135.71937], [35.03249, 135.7194], [35.03257, 135.72022], [35.03287, 135.72069], [35.03316, 135.72136], [35.03357, 135.72286], [35.03448, 135.72432], [35.03475, 135.72514], [35.03478, 135.72776], [35.0351, 135.72836], [35.0351, 135.72874], [35.03398, 135.72877], [35.03398, 135.72779], [35.03478, 135.72776], [35.03512, 135.72838], [35.03844, 135.73147], [35.03829, 135.7318]]}, {"kind": "walk", "color": "#1A73E8", "label": "金閣寺步行", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.03786, 135.73093], [35.03787, 135.72933], [35.03798, 135.72932], [35.03798, 135.72919]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 205", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.0388, 135.7318], [35.03924, 135.73189], [35.03911, 135.7333], [35.0402, 135.73367], [35.04042, 135.73398], [35.04049, 135.7344], [35.04128, 135.74209], [35.04071, 135.74578], [35.04081, 135.75202], [35.04355, 135.75697], [35.04369, 135.75886], [35.04443, 135.75883], [35.04444, 135.75926], [35.04369, 135.75937], [35.04377, 135.76198], [35.03813, 135.76552], [35.0392, 135.76896], [35.0392, 135.76983], [35.03869, 135.76989], [35.03868, 135.7707]]}, {"kind": "walk", "color": "#1A73E8", "label": "下鴨神社→糺之森→鴨川", "pts": [[35.03868, 135.7707], [35.03868, 135.7709], [35.03974, 135.77088], [35.03982, 135.77312], [35.0398, 135.77369], [35.03968, 135.77373], [35.03968, 135.7749], [35.03984, 135.77489], [35.03975, 135.77622], [35.03599, 135.77442], [35.03612, 135.77361], [35.03608, 135.77309], [35.03451, 135.7731], [35.03442, 135.77372], [35.03432, 135.7738], [35.03409, 135.77302], [35.03414, 135.77151], [35.03421, 135.7709], [35.0338, 135.77081], [35.03381, 135.77122], [35.03291, 135.77159], [35.03271, 135.77176], [35.03287, 135.7722], [35.03287, 135.77239], [35.03126, 135.77214], [35.03055, 135.77192], [35.0306, 135.77166], [35.03017, 135.77042], [35.0301, 135.76981], [35.02921, 135.76969], [35.02896, 135.77243], [35.02994, 135.77256], [35.03036, 135.77267], [35.03034, 135.77275], [35.02961, 135.77258]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.02966, 135.77257], [35.0275, 135.77238], [35.02255, 135.77222], [35.00661, 135.7723], [35.00536, 135.77225], [35.00385, 135.77203]]}], "day3": [{"kind": "rail", "color": "#9C6B30", "label": "JR 奈良線（みやこ路快速）", "pts": [[34.98561, 135.75876], [34.98525, 135.76569], [34.98195, 135.76953], [34.98051, 135.77003], [34.96684, 135.77067], [34.96518, 135.77148], [34.95853, 135.77665], [34.95688, 135.77735], [34.94922, 135.77622], [34.9443, 135.77353], [34.93844, 135.76817], [34.9371, 135.76772], [34.93555, 135.76798], [34.93373, 135.76947], [34.93267, 135.7714], [34.93155, 135.7795], [34.93175, 135.78196], [34.93396, 135.78539], [34.93474, 135.78956], [34.93446, 135.79311], [34.93293, 135.79744], [34.93214, 135.79858], [34.9298, 135.79967], [34.92062, 135.79864], [34.91386, 135.8033], [34.8982, 135.80873], [34.89678, 135.80868], [34.89545, 135.80789], [34.89013, 135.80039], [34.88938, 135.79805], [34.88884, 135.79219], [34.88913, 135.7863], [34.88849, 135.78444], [34.88756, 135.78339], [34.88102, 135.77987], [34.87591, 135.78075], [34.86991, 135.78045], [34.86065, 135.77867], [34.85869, 135.77917], [34.85144, 135.78362], [34.84437, 135.7866], [34.84328, 135.78782], [34.84062, 135.79399], [34.83964, 135.79529], [34.83566, 135.79679], [34.8311, 135.79721], [34.82546, 135.8029], [34.82429, 135.80357], [34.81331, 135.80775], [34.80837, 135.80672], [34.7974, 135.8072], [34.78054, 135.81631], [34.7655, 135.81541], [34.76219, 135.81753], [34.75906, 135.81793], [34.74161, 135.82481], [34.73794, 135.82507], [34.73899, 135.8254], [34.73535, 135.82503], [34.72897, 135.8237], [34.71993, 135.81564], [34.7129, 135.81267], [34.708, 135.80761], [34.7057, 135.80677], [34.70417, 135.80725], [34.7005, 135.80993], [34.69323, 135.81232], [34.68606, 135.82028], [34.68426, 135.82056], [34.68088, 135.81917]]}, {"kind": "walk", "color": "#1A73E8", "label": "奈良公園步行一圈", "pts": [[34.6809, 135.81941], [34.68024, 135.81911], [34.67987, 135.82016], [34.68199, 135.8206], [34.68198, 135.8299], [34.68208, 135.83222], [34.68208, 135.83473], [34.68447, 135.83474], [34.68443, 135.83297], [34.68433, 135.83304], [34.68326, 135.83308], [34.68326, 135.83238], [34.68334, 135.83238], [34.68334, 135.83199], [34.6832, 135.83199], [34.68326, 135.83308], [34.68208, 135.83312], [34.68208, 135.83473], [34.68447, 135.83474], [34.68442, 135.82932], [34.68428, 135.8286], [34.68427, 135.82762], [34.684, 135.82762], [34.68397, 135.82733], [34.68399, 135.82718], [34.68411, 135.82714], [34.68413, 135.82762], [34.68427, 135.82762], [34.68426, 135.82609], [34.68437, 135.82609], [34.68438, 135.8286], [34.68453, 135.82952], [34.68453, 135.83456], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68365, 135.839], [34.6843, 135.83916], [34.68438, 135.83891], [34.68456, 135.83895], [34.68463, 135.83912], [34.68422, 135.83917], [34.68365, 135.839], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68929, 135.83467], [34.68961, 135.83895], [34.68962, 135.84115], [34.6899, 135.84234], [34.68985, 135.84287], [34.68991, 135.84336], [34.69046, 135.84412], [34.69056, 135.84514], [34.6904, 135.84499], [34.69012, 135.84452], [34.68912, 135.84475], [34.68856, 135.84472], [34.68854, 135.84448], [34.68841, 135.84435], [34.68837, 135.84413], [34.68838, 135.84402], [34.68856, 135.84391], [34.68838, 135.84402], [34.68837, 135.84413], [34.68841, 135.84435], [34.68854, 135.84448], [34.68856, 135.84472], [34.68912, 135.84475], [34.69012, 135.84452], [34.6904, 135.84499], [34.69056, 135.84514], [34.69046, 135.84412], [34.68991, 135.84336], [34.68985, 135.84287], [34.6899, 135.84234], [34.68962, 135.84115], [34.68961, 135.83895], [34.68929, 135.83467], [34.68447, 135.83474], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68346, 135.8401], [34.68344, 135.84179], [34.68305, 135.84256], [34.68296, 135.84437], [34.68303, 135.84482], [34.68316, 135.84515], [34.68285, 135.84586], [34.68242, 135.84587], [34.68217, 135.84612], [34.68189, 135.84623], [34.68174, 135.8462], [34.6816, 135.846], [34.68162, 135.84578], [34.68216, 135.84565], [34.68237, 135.84569], [34.6825, 135.84584], [34.68285, 135.84586], [34.68316, 135.84515], [34.68303, 135.84482], [34.68296, 135.84437], [34.68305, 135.84256], [34.68344, 135.84179], [34.68346, 135.8401], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68443, 135.82952], [34.68428, 135.8286], [34.68427, 135.82762], [34.68398, 135.82759], [34.68397, 135.82723], [34.68403, 135.82714], [34.68414, 135.82721], [34.68414, 135.8275]]}, {"kind": "rail", "color": "#E03C31", "label": "近鐵京都・奈良線", "pts": [[34.68416, 135.82752], [34.68433, 135.82167], [34.6856, 135.80925], [34.68809, 135.79461], [34.68896, 135.7921], [34.69449, 135.78168], [34.69606, 135.78029], [34.69811, 135.78072], [34.69951, 135.78156], [34.70071, 135.78293], [34.70246, 135.78635], [34.70604, 135.78829], [34.70908, 135.79121], [34.71093, 135.79216], [34.7302, 135.7921], [34.74563, 135.79589], [34.7476, 135.79605], [34.75498, 135.79314], [34.76375, 135.79245], [34.79721, 135.78642], [34.80117, 135.78435], [34.81517, 135.77323], [34.81672, 135.77245], [34.82948, 135.77407], [34.85193, 135.77176], [34.89692, 135.78263], [34.89934, 135.78167], [34.90871, 135.77387], [34.91513, 135.76935], [34.91708, 135.76839], [34.92331, 135.76665], [34.9269, 135.76502], [34.93473, 135.76554], [34.93728, 135.76635], [34.94251, 135.76599], [34.94386, 135.76487], [34.94865, 135.75742], [34.95051, 135.75631], [34.96037, 135.75577], [34.96424, 135.75291], [34.96603, 135.75226], [34.98246, 135.75262], [34.98398, 135.75316], [34.98494, 135.75465], [34.98502, 135.76068], [34.98547, 135.76376], [34.98561, 135.75876]]}]};
+
+const SVG = {
+  walk: `<svg class="gm-svg" viewBox="0 0 24 24" fill="#3C4043"><circle cx="13.5" cy="4.2" r="2.1"/><path d="M9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>`,
+  bus:  `<svg class="gm-svg" viewBox="0 0 24 24" fill="#3C4043"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>`,
+  chev: `<svg class="gm-svg" style="width:11px;height:11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>`
+};
+
+function renderStrip(tokens, sep = 'chevron') {
+  const parts = [];
+  tokens.forEach((t, idx) => {
+    const prev = idx > 0 ? tokens[idx - 1] : null;
+    if (idx > 0 && t.type !== 'or' && (!prev || prev.type !== 'or') && sep !== 'none') {
+      if (sep === 'chevron') parts.push(`<span class="gm-chev">${SVG.chev}</span>`);
+      else if (sep === 'dot') parts.push(`<span class="gm-dot">·</span>`);
+    }
+    if (t.type === 'walk') {
+      parts.push(`<span class="gm-item gm-walk">${SVG.walk}<span>${t.label}</span></span>`);
+    } else if (t.type === 'rail') {
+      const codeHtml = t.code ? `<span class="gm-code" style="background:${t.codeBg}">${t.code}</span>` : '';
+      const cls = t.kintetsu ? 'gm-pill kintetsu' : 'gm-pill';
+      const sty = t.kintetsu ? '' : `style="background:${t.pillBg}"`;
+      parts.push(`<span class="gm-item">${codeHtml}<span class="${cls}" ${sty}>${t.label}</span></span>`);
+    } else if (t.type === 'bus') {
+      parts.push(`<span class="gm-item">${SVG.bus}<span class="gm-pill bus">${t.label}</span></span>`);
+    } else if (t.type === 'or') {
+      parts.push(`<span class="gm-or">${t.label}</span>`);
+    }
+  });
+  return parts.join('');
+}
+
+function gmapsDir(orig, dest, mode = 'transit') {
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
+}
+function gmapsPlace(query) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+const HOTEL = {
+  name: "Tabist Kiki Hotel Kyoto Sanjo Takakura",
+  jpName: "三条高倉「Tabist Kiki Hotel Kyoto Sanjo Takakura」",
+  jpAddr: "〒604-8183 京都府京都市中京区東片町618（三条高倉）",
+  phone: "+81 75-212-2800",
+  telHref: "tel:+81752122800",
+  checkIn: "16:00–24:00（部分平台標 15:00，最晚 24:00）",
+  checkOut: "10:00 前",
+  luggage: "入住前櫃檯可免費寄放行李；大廳附自助茶水、咖啡與綠茶",
+  access: "地鐵烏丸御池 3-2 出口（電梯）走 5 分／阪急烏丸 15 號出口走 9 分（大行李請走西改札 20–24 號電梯）",
+  url: "https://tabist.co.jp/h/N26HKST",
+  lat: 35.0094, lon: 135.7625
+};
+function guideSearch(kw) {
+  return `https://www.google.com/search?q=${encodeURIComponent(kw + ' 自由行 攻略 介紹')}`;
+}
+
+const OVERVIEW_REGIONS = [
+  { name: "市中心（飯店・錦市場）", dist: "北 2 公里", lat: 35.0050, lon: 135.7655,
+    tokens: [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 6分', pillBg:'#1E8E3E' }] },
+  { name: "伏見稻荷", dist: "南 2 公里", lat: 34.9671, lon: 135.7727,
+    tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線 6分', pillBg:'#9C6B30' }] },
+  { name: "東山（三十三間堂・清水寺）", dist: "東北 3 公里", lat: 34.9949, lon: 135.7850,
+    tokens: [{ type:'bus', label:'市公車 206（15–20分）' }] },
+  { name: "下鴨神社", dist: "北 6 公里", lat: 35.0392, lon: 135.7730,
+    tokens: [{ type:'bus', label:'市公車 205（20–30分）' }] },
+  { name: "金閣寺・龍安寺", dist: "西北 7 公里", lat: 35.0394, lon: 135.7292,
+    tokens: [{ type:'bus', label:'市公車 205・59' }] },
+  { name: "嵐山", dist: "西 8 公里", lat: 35.0157, lon: 135.6738,
+    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分（桂換車）', pillBg:'#7A1C3A' }] },
+  { name: "奈良", dist: "南 34 公里", lat: 34.6858, lon: 135.8398, nara: true,
+    tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
+];
+
+const DAYS = {
+  day1: {
+    id: 'day1', date: '12/18', iso: '2026-12-18', city: '京都', weekday: '週五・往東',
+    kicker: '12/18（五）・東山・祇園',
+    title: '先往南，再一路往北走回祇園',
+    focalClock: '16:47', focalSub: '祇園日落點燈時刻',
+    shortRoute: '大阪 → 錦市場 → 三十三間堂 → 東山 → 祇園',
+    spotsSummary: '錦市場、三十三間堂、清水寺、三年坂・二年坂、八坂塔、寧寧之道、八坂神社、花見小路、白川。晚上：先斗町、四條河原町。',
+    departLabel: '09:50 梅田出發', ridesLabel: '3 次・820 日圓', keyTime: '16:47 祇園日落',
+    offlineBackups: '阪急特急每 10 分一班（09:50/10:00/10:10）｜京阪祇園四條→七條 12:30 特急・12:32 準急・12:42 特急｜市公車 206 每 7–8 分（13:31/13:38），86/207 也可搭。',
+    overviewTokens: [
+      { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' },
+      { type:'walk', label:'9分' },
+      { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪 2分', pillBg:'#E03C31' },
+      { type:'bus', label:'公車 206（7分）' },
+    ],
+    zones: [
+      { id: 'all', label: '全天路線', firstIdx: 0, bounds: [[34.986, 135.756], [35.011, 135.788]] },
+      { id: 'nishiki', label: '上午 錦市場・飯店', firstIdx: 1, bounds: [[35.002, 135.758], [35.011, 135.774]] },
+      { id: 'higashiyama', label: '下午 三十三間堂→清水寺→祇園', firstIdx: 3, bounds: [[34.986, 135.766], [35.007, 135.787]] },
+    ],
+    items: [
+      { id:'d1_0', time:'09:50–10:45', latest:'09:42 到梅田月台（PRiVACE 第 4 節）', pin:'H', title:'大阪梅田 → 阪急烏丸 → 飯店寄行李', jpName:'阪急 烏丸駅 → Tabist Kiki Hotel', lat:35.0094, lon:135.7625, pinColor:'#1C1B19',
+        tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' }, { type:'walk', label:'9分' }],
+        desc:'阪急京都線特急 09:50 發、10:31 到烏丸（每 10 分一班，¥410）。推 27 吋行李箱至飯店寄放後即可輕裝出發。',
+        backup:'錯過 09:50 就搭 10:00（10:41 到烏丸），錦市場順延 10 分即可；若不想扛箱走烏丸樓梯，地下轉 1 站地鐵到烏丸御池 3-2 出口搭電梯。',
+        meta:'¥410（PRiVACE +¥500）｜飯店可提前寄放',
+        detailLabel:'27吋行李＆訂位細節',
+        details:[
+          '<strong>要不要訂位？</strong>一般車廂免劃位且 27 吋免費帶；推薦加 <strong>¥500 線上訂第 4 節「PRiVACE」指定席</strong>，有專屬大型行李角＋插座。',
+          '<strong>烏丸站電梯</strong>：15 號出口只有樓梯！請從西改札找 <strong>20–24 號出口周邊大樓電梯</strong>，或轉 1 站地鐵到<strong>烏丸御池 3-2 出口搭電梯</strong>（¥220，推 5 分平路最省力）。',
+          '<strong>飯店寄放</strong>：Tabist Kiki Hotel 櫃檯入住前可免費寄放行李。'
+        ],
+        navUrl: gmapsDir('Karasuma Station, Kyoto', 'Tabist Kiki Hotel Kyoto Sanjo Takakura', 'walking'),
+        officialUrl: 'https://www.hankyu.co.jp/privace/en/', officialLabel: 'PRiVACE 訂位',
+        extraUrl: 'https://tabist.co.jp/h/N26HKST', extraLabel: '飯店官網' },
+      { id:'d1_1', time:'11:00–12:15', latest:'最晚 12:15 從錦市場東口出發', pin:'1', title:'錦市場・午餐', jpName:'錦市場（高倉通西口→錦天満宮東口）', lat:35.0050, lon:135.7652,
+        desc:'「京都的廚房」，約 390 公尺拱廊商店街。飯店走 3 分從高倉通西口進往東逛，多數店家 10 點後開。',
+        backup:'若人太多買不到想吃的，出東口就是新京極・寺町通與四條河原町，備選餐廳很多。',
+        meta:'禁止邊走邊吃｜備千圓現金',
+        detailLabel:'逛街提醒',
+        details:[
+          '<strong>規矩</strong>：嚴禁邊走邊吃，買完請站在店家指定區域吃完。',
+          '<strong>動線</strong>：高倉通西口進、往東逛到錦天滿宮出東口，直接走向祇園四條站。'
+        ],
+        navUrl: gmapsPlace('錦市場 京都'),
+        officialUrl: 'https://www.kyoto-nishiki.or.jp/', officialLabel: '錦市場官網',
+        extraUrl: guideSearch('京都 錦市場 必吃'), extraLabel: '美食介紹' },
+      { id:'d1_2', time:'12:15–12:42', latest:'12:25 前進祇園四條 2 號月台', pin:'S', title:'錦市場東口 → 祇園四條 → 七條 → 三十三間堂', jpName:'京阪 祇園四条駅(2番) → 七条駅', lat:35.0038, lon:135.7720,
+        tokens:[{ type:'walk', label:'8分' }, { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'12:30 特急 2分', pillBg:'#E03C31' }, { type:'walk', label:'7分' }],
+        desc:'錦天滿宮出東口走 8 分到祇園四條；搭 12:30 特急（2 分）或 12:32 準急（4 分）到七條，再走 7 分。',
+        backup:'錯過 12:30/12:32，下一輪是 12:42 特急（12:44 到七條）與 12:44 班次，只差 12 分鐘。',
+        meta:'¥180｜2 號月台（往淀屋橋方向）',
+        navUrl: gmapsDir('Nishiki Tenmangu Shrine, Kyoto', 'Sanjusangendo Temple, Kyoto', 'transit') },
+      { id:'d1_3', time:'12:45–13:22', latest:'13:22 離開本堂去公車站', pin:'2', title:'三十三間堂（蓮華王院）', jpName:'三十三間堂（蓮華王院）', lat:34.9879, lon:135.7717,
+        desc:'本堂長約 120 公尺，是日本最長木造建築，整齊排列 1,001 尊千手觀音像。',
+        backup:'冬季 15:30 截止入場；若多逛 10 分，206 公車每 7–8 分一班（13:38），或改直接走 24 分去清水寺。',
+        meta:'冬季 9:00–16:00｜¥600 現金・須脫鞋',
+        detailLabel:'參觀提醒',
+        details:[
+          '<strong>須脫鞋入堂</strong>：12 月木地板非常冰，務必穿<strong>厚襪子</strong>。',
+          '<strong>館內禁拍</strong>：門票於入口處付現金。'
+        ],
+        navUrl: gmapsPlace('三十三間堂 京都'),
+        officialUrl: 'https://www.sanjusangendo.jp/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 三十三間堂 參觀重點'), extraLabel: '介紹文章' },
+      { id:'d1_4', time:'13:25–13:55', latest:'搭 13:31 或 13:38 公車（排太長改直走）', pin:'S', title:'博物館三十三間堂前 → 五條坂 → 清水寺', jpName:'博物館三十三間堂前（北行）→ 五条坂', lat:34.9949, lon:135.7782,
+        tokens:[{ type:'bus', label:'13:31 市公車 206（7分）' }, { type:'walk', label:'上坡 13分' }],
+        desc:'206 公車每 7–8 分一班（13:31 / 13:38），¥230；五條坂下車上坡爬升 48m。',
+        backup:'若 206 排隊擠不上：同段 86、207 號也可搭；或乾脆從三十三間堂全程直走 24 分（1.5 公里），上山走右側茶碗坂人少一半。',
+        meta:'¥230｜86、207 號也可直達五條坂',
+        detailLabel:'搭車＆上山撇步',
+        details:[
+          '<strong>上車方向</strong>：認明「<strong>祇園・北大路方向（北行）</strong>」站牌；後門上、前門下車刷一次 ICOCA。',
+          '<strong>避人潮</strong>：五條坂下車走右側「<strong>茶碗坂（清水新道）</strong>」上山，同樣 13 分但清幽許多。'
+        ],
+        navUrl: gmapsDir('Sanjusangendo Temple, Kyoto', 'Kiyomizu-dera, Kyoto', 'walking') },
+      { id:'d1_5', time:'14:00–15:15', latest:'15:15 離開清水寺開始下坡', pin:'3', title:'清水寺', jpName:'清水寺（清水の舞台）', lat:34.9949, lon:135.7850,
+        desc:'世界遺產。本堂「清水舞台」架於山崖上不用一根釘子，遠眺京都市區。',
+        backup:'想多待 15 分沒關係，後段祇園三個點距離都很近，時間夠吸收。',
+        meta:'12 月 6:00–18:00｜參拜 ¥500 現金',
+        navUrl: gmapsPlace('清水寺 京都'),
+        officialUrl: 'https://www.kiyomizudera.or.jp/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 清水寺 參觀路線'), extraLabel: '介紹文章' },
+      { id:'d1_6', time:'15:15–16:30', latest:'16:30 前走到八坂神社趕點燈', pin:'4', title:'三年坂・二年坂 → 八坂塔 → 寧寧之道', jpName:'三年坂・二年坂・法観寺八坂の塔・ねねの道', lat:34.9985, lon:135.7793,
+        tokens:[{ type:'walk', label:'全程石板路下坡' }],
+        desc:'町家茶屋夾道的石板坡道；八坂塔是法觀寺五重塔；寧寧之道比坡道清幽好拍。',
+        backup:'若下雨石板濕滑或腳累，略過八坂塔巷弄直接沿東大路通／寧寧之道直下八坂神社。',
+        meta:'步行約 1.2 公里（一路下坡）',
+        navUrl: gmapsDir('Kiyomizu-dera, Kyoto', 'Yasaka Shrine, Kyoto', 'walking') },
+      { id:'d1_7', time:'16:30–17:30', latest:'16:47 日落點燈', pin:'7', title:'八坂神社 → 花見小路 → 白川巽橋', jpName:'八坂神社・花見小路・祇園白川巽橋', lat:35.0037, lon:135.7786,
+        desc:'朱紅西樓門正對四條通；16:47 日落正好點燈。漫步花見小路與白川巽橋感受祇園夜色。',
+        backup:'腳累的話看完八坂神社＋花見小路即可直接過四條大橋吃晚餐，白川可彈性略過。',
+        meta:'16:47 日落點燈｜花見小路私人巷禁拍',
+        navUrl: gmapsPlace('白川巽橋 京都'),
+        officialUrl: 'https://www.yasaka-jinja.or.jp/', officialLabel: '八坂神社官網',
+        extraUrl: guideSearch('京都 祇園 花見小路 白川'), extraLabel: '介紹文章' },
+      { id:'d1_8', time:'17:30 之後', latest:'餐後步行約 12 分回飯店', pin:'9', title:'四條大橋 → 先斗町 → 晚餐（四條河原町）', jpName:'四条大橋・先斗町・四条河原町', lat:35.0054, lon:135.7747,
+        tokens:[{ type:'walk', label:'餐後走約 12 分回飯店' }],
+        desc:'過四條大橋看鴨川夜景，逛先斗町與四條河原町覓食，步行回飯店辦理入住。',
+        backup:'走不動可直接攔計程車，點下方「回飯店」秀飯店日文地址給司機（約起步價）。',
+        meta:'晚餐自由選擇',
+        navUrl: gmapsDir('Pontocho, Kyoto', 'Tabist Kiki Hotel Kyoto Sanjo Takakura', 'walking') },
+    ],
+    notes: [
+      '帶 27 吋行李搭阪急可加 ¥500 訂第 4 節 PRiVACE；烏丸站別走 15 號樓梯出口。',
+      '去清水寺若 206 公車排隊太長，直接走去只要 24 分；五條坂上山走茶碗坂人少一半。',
+      '三十三間堂須脫鞋、12 月木地板超冰，記得穿厚襪子！'
+    ]
+  },
+
+  day2: {
+    id: 'day2', date: '12/19', iso: '2026-12-19', city: '京都', weekday: '週六・往西再往北',
+    kicker: '12/19（六）・嵐山・北區・下鴨',
+    title: '07:00 出門，順時針從嵐山走到鴨川看日落',
+    focalClock: '16:30', focalSub: '河合神社關門（14:45 計程車停損）',
+    shortRoute: '嵐山 → 龍安寺・金閣寺 → 下鴨神社',
+    spotsSummary: '野宮神社、竹林小徑、天龍寺、渡月橋、龍安寺、金閣寺、下鴨神社、河合神社、鴨川三角洲。晚上：四條河原町。',
+    departLabel: '07:00 出門', ridesLabel: '5 次・1,190 日圓', keyTime: '16:30 河合神社關門',
+    offlineBackups: '阪急烏丸→嵐山 07:16 / 07:32 / 07:47（桂換 C/1 號月台）｜嵐電每 10 分（11:53/12:03/12:13）｜公車 59 每 15 分（:13/:28/:43/:58）｜公車 205 每 7–8 分（14:23/14:31/14:38）｜京阪出町柳 17:10/17:15/17:23。',
+    overviewTokens: [
+      { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分', pillBg:'#7A1C3A' },
+      { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電 22分', pillBg:'#6B2D8B' },
+      { type:'bus', label:'59・205' },
+      { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪 5分', pillBg:'#E03C31' },
+    ],
+    zones: [
+      { id: 'all', label: '全天大路線', firstIdx: 0, bounds: [[34.976, 135.668], [35.046, 135.782]] },
+      { id: 'arashiyama', label: '上午 嵐山（竹林・天龍寺）', firstIdx: 1, bounds: [[35.008, 135.668], [35.020, 135.686]] },
+      { id: 'north', label: '中午 龍安寺・金閣寺', firstIdx: 5, bounds: [[35.026, 135.714], [35.042, 135.736]] },
+      { id: 'shimogamo', label: '下午 下鴨・鴨川三角洲', firstIdx: 8, bounds: [[35.028, 135.766], [35.041, 135.778]] },
+    ],
+    items: [
+      { id:'d2_0', time:'07:00–07:57', latest:'07:00 準時出門（走 9 分＋進站 3 分）', pin:'S', title:'飯店 → 阪急烏丸 (07:16) → 阪急嵐山 (07:37)', jpName:'阪急 烏丸駅(2番) → 桂駅(C/1番) → 嵐山駅', lat:35.0097, lon:135.6821,
+        tokens:[{ type:'walk', label:'9分' }, { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急準急 8分', pillBg:'#7A1C3A' }, { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'嵐山線 8分', pillBg:'#7A1C3A' }, { type:'walk', label:'20分' }],
+        desc:'07:00 出門走 9 分進烏丸 2 號月台；07:16 發、桂站轉乘 5 分、07:37 抵阪急嵐山。出站過渡月橋步行 20 分（1.4 公里平路）到野宮神社。',
+        backup:'錯過 07:16 → 改搭 07:32 準特急（07:50 到嵐山，08:10 到野宮神社），只需稍微縮短渡月橋散步即可追回。',
+        meta:'¥240｜備選 07:32 → 07:50',
+        detailLabel:'月台＆換乘細節',
+        details:[
+          '<strong>烏丸上車</strong>：空手走 15 號出口最快，進 <strong>2 號月台（往大阪梅田）</strong>搭 07:16 準急。',
+          '<strong>桂站換車</strong>：07:24 到 4/5 號月台，上天橋走 2 分到 <strong>C / 1 號月台</strong>搭 07:29 嵐山線。',
+          '<strong>保暖</strong>：清晨過渡月橋風很大，圍巾手套務必先戴好。'
+        ],
+        navUrl: gmapsDir('Hankyu Arashiyama Station, Kyoto', 'Nonomiya Shrine, Kyoto', 'walking') },
+      { id:'d2_1', time:'08:00–08:40', latest:'08:40 從竹林直接進天龍寺北門', pin:'1', title:'野宮神社 → 竹林小徑', jpName:'野宮神社・嵐山竹林の小径', lat:35.0177, lon:135.6743,
+        desc:'約 400 公尺竹林步道，早上 8 點前後遊客最少；野宮神社以黑木鳥居與求良緣聞名。',
+        backup:'天龍寺北門 8:30 開放，逛完竹林可以直接進北門不必繞路。',
+        meta:'免費開放',
+        navUrl: gmapsPlace('野宮神社 京都'),
+        officialUrl: 'https://kyoto.travel/zh-tw/', officialLabel: '京都觀光導覽',
+        extraUrl: guideSearch('京都 嵐山 野宮神社 竹林小徑'), extraLabel: '介紹文章' },
+      { id:'d2_2', time:'08:40–09:45', latest:'09:45 從天龍寺正門出來', pin:'2', title:'天龍寺', jpName:'天龍寺（曹源池庭園）', lat:35.0157, lon:135.6738,
+        desc:'北門 8:30 開放，從竹林直接進最順。世界遺產曹源池庭園借嵐山為背景。',
+        backup:'雨天可買本堂參觀券在迴廊簷下賞雨景。',
+        meta:'8:30–17:00｜¥500 現金',
+        navUrl: gmapsPlace('天龍寺 京都'),
+        officialUrl: 'https://www.tenryuji.com/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 天龍寺 曹源池庭園'), extraLabel: '介紹文章' },
+      { id:'d2_3', time:'09:45–11:45', latest:'11:45 結帳步行至嵐電嵐山站', pin:'3', title:'渡月橋散步 → 嵐山午餐', jpName:'渡月橋・嵐山天龍寺門前', lat:35.0129, lon:135.6778,
+        desc:'沿桂川河岸散步拍照（09:45–10:25）；天龍寺門前多數餐廳 11:00 開門，10:50 去排第一輪免久候。',
+        backup:'若午餐排隊太久吃到 11:55，改搭 12:03 嵐電（每 10 分一班）；若拖超過 12:15 建議刪掉龍安寺直奔金閣寺。',
+        meta:'10:30–11:45 午餐預留',
+        navUrl: gmapsPlace('渡月橋 京都') },
+      { id:'d2_4', time:'11:53–12:25', latest:'最晚搭 12:03 嵐電離開嵐山', pin:'S', title:'嵐電嵐山 → 帷子ノ辻 → 龍安寺站', jpName:'嵐電 嵐山駅 → 帷子ノ辻駅 → 龍安寺駅', lat:35.0154, lon:135.6778,
+        tokens:[{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐山本線 7分', pillBg:'#6B2D8B' }, { type:'rail', code:'B', codeBg:'#6B2D8B', label:'北野線 9分', pillBg:'#6B2D8B' }, { type:'walk', label:'8分' }],
+        desc:'11:53 發、帷子ノ辻轉乘 6 分、12:15 抵龍安寺站（22 分，每 10 分一班），往北走 8 分進龍安寺。',
+        backup:'每 10 分一班（11:53 / 12:03 / 12:13）；若搭 12:03，龍安寺 13:20 出來搭 13:28 公車 59 號一樣順。',
+        meta:'¥250｜龍安寺下車時前門刷一次卡',
+        detailLabel:'嵐電刷卡＆換車',
+        details:[
+          '<strong>付費</strong>：均一價 ¥250，<strong>後門上車不刷、龍安寺下車前門刷一次 ICOCA</strong>。',
+          '<strong>帷子ノ辻轉乘</strong>：走站內平交道免費換乘北野線（往北野白梅町）。'
+        ],
+        navUrl: gmapsDir('Randen Arashiyama Station, Kyoto', 'Ryoan-ji, Kyoto', 'transit') },
+      { id:'d2_5', time:'12:25–13:05', latest:'13:05 離開石庭走回公車站牌', pin:'4', title:'龍安寺', jpName:'龍安寺（石庭）', lat:35.0345, lon:135.7183,
+        desc:'日本最著名的枯山水石庭（白砂與 15 顆石頭）。13:05 離開石庭慢慢走回門口公車站。',
+        backup:'多逛 10 分錯過 13:13 公車也沒關係，59 號每 15 分一班（13:28 發車）。',
+        meta:'冬季 8:30–16:30｜¥600 現金・須脫鞋',
+        navUrl: gmapsPlace('龍安寺 京都'),
+        officialUrl: 'http://www.ryoanji.jp/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 龍安寺 石庭 枯山水'), extraLabel: '介紹文章' },
+      { id:'d2_6', time:'13:13–14:20', latest:'14:20 走出金閣寺出口去站牌', pin:'5', title:'公車 59 → 金閣寺（鹿苑寺）', jpName:'市バス59 龍安寺前 → 金閣寺道 → 金閣寺', lat:35.0394, lon:135.7292,
+        tokens:[{ type:'bus', label:'13:13 市公車 59（7分）' }, { type:'walk', label:'5分' }],
+        desc:'59 號固定每 15 分發車（:13/:28/:43/:58），7 分抵金閣寺道。金箔舍利殿倒映鏡湖池，參觀單向路線。',
+        backup:'若從龍安寺搭 13:28，金閣寺抓逛到 14:30 直接去搭 14:38 公車 205 或計程車。',
+        meta:'公車 ¥230｜金閣寺 9:00–17:00・¥500 現金',
+        navUrl: gmapsDir('Ryoan-ji, Kyoto', 'Kinkaku-ji, Kyoto', 'transit'),
+        officialUrl: 'https://www.shokoku-ji.jp/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 金閣寺 鹿苑寺 參觀'), extraLabel: '介紹文章' },
+      { id:'d2_7', time:'14:31–14:51', latest:'14:45 還沒上 205 就直接攔計程車！', pin:'S', title:'金閣寺道 → 下鴨神社前', jpName:'市バス205 金閣寺道(C) → 下鴨神社前', lat:35.0383, lon:135.7318,
+        tokens:[{ type:'bus', label:'14:31 市公車 205 直達（20分）' }],
+        desc:'金閣寺道 C 乘車處發車，班距 7–8 分（14:23 / 14:31 / 14:38）。',
+        backup:'週六下午 205 常爆滿排長龍：14:45 停損點一到，直接大馬路攔計程車（約 15 分直達下鴨神社），點底部「日文卡」直接遞給司機看！',
+        meta:'¥230｜14:45 計程車停損點',
+        detailLabel:'公車與計程車備案',
+        details:[
+          '<strong>公車站位</strong>：認明金閣寺道 <strong>C 乘車處</strong>，後門上、前門下車刷 ¥230。',
+          '<strong>計程車備案</strong>：點底部快捷列「日文卡」→ 選「計程車｜去下鴨神社」全螢幕給司機看。'
+        ],
+        navUrl: gmapsDir('Kinkakujimichi Bus Stop, Kyoto', 'Shimogamo Shrine, Kyoto', 'transit') },
+      { id:'d2_8', time:'14:55–16:30', latest:'務必 16:15 前進河合神社（16:30 關門）', pin:'6', title:'下鴨神社 → 糺之森 → 河合神社', jpName:'下鴨神社・糺の森・河合神社', lat:35.0392, lon:135.7730,
+        tokens:[{ type:'walk', label:'由北往南穿過森林' }],
+        desc:'從北邊進先看世界遺產下鴨神社本殿（17:00 關），往南穿過原生林糺之森，務必在 16:30 關門前參觀河合神社（鏡繪馬）。',
+        backup:'若 15:30 後才到下鴨，本殿快拍 20 分後直接穿林去河合神社，先保住 16:30 關門點！',
+        meta:'免費｜河合神社 16:30 準時關門',
+        navUrl: gmapsPlace('河合神社 京都'),
+        officialUrl: 'https://www.shimogamo-jinja.or.jp/', officialLabel: '下鴨神社官網',
+        extraUrl: guideSearch('京都 下鴨神社 河合神社 糺之森'), extraLabel: '介紹文章' },
+      { id:'d2_9', time:'16:47–17:15', latest:'16:58 離開鴨川走 12 分往出町柳', pin:'7', title:'鴨川三角洲看日落 → 出町柳回四條', jpName:'鴨川デルタ → 京阪 出町柳駅 → 祇園四条駅', lat:35.0297, lon:135.7717,
+        tokens:[{ type:'walk', label:'約 12 分' }, { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'17:10 京阪特急 5分', pillBg:'#E03C31' }],
+        desc:'踩烏龜石過河看 16:47 日落；走往出町柳搭 17:10 京阪特急，5 分直達祇園四條，晚餐預留四條河原町一帶。',
+        backup:'京阪班次非常密（17:10 特急 / 17:15 急行 / 17:23 特急），完全不用趕；天冷或下雨可省略跳烏龜石直接搭車回河原町。',
+        meta:'¥240｜每 5–9 分一班',
+        navUrl: gmapsDir('Kamogawa Delta, Kyoto', 'Demachiyanagi Station, Kyoto', 'walking') },
+    ],
+    notes: [
+      '07:00 準時出門穩搭 07:16 阪急（錯過等 16 分搭 07:32）。',
+      '嵐山最晚搭 12:03 嵐電；14:45 若還在金閣寺道排 205，果斷改搭計程車保住 16:30 河合神社。',
+      '龍安寺方丈須脫鞋、鴨川傍晚風大，記得穿厚襪與圍巾手套。'
+    ]
+  },
+
+  day3: {
+    id: 'day3', date: '12/20', iso: '2026-12-20', city: '奈良', weekday: '週日・往南',
+    kicker: '12/20（日）・伏見稻荷・奈良',
+    title: '守住 09:39 JR 快速，奈良公園順走一圈',
+    focalClock: '09:39', focalSub: 'JR みやこ路快速（稻荷 2 號月台直達）',
+    shortRoute: '伏見稻荷 → 奈良 → 京都站',
+    spotsSummary: '伏見稻荷、興福寺、中谷堂、奈良公園、東大寺、二月堂、春日大社。晚上：京都站周邊（京都塔／teamLab）。',
+    departLabel: '07:05 出門', ridesLabel: '3 次・1,810 日圓', keyTime: '必搭 09:39 JR 快速',
+    offlineBackups: '烏丸御池地鐵 07:16 / 07:34｜JR 稻荷→奈良 快速 09:39（10:21 到）・10:09（10:51 到）・10:39（11:21 到）｜近鐵奈良→京都 直達急行 16:13（16:59 到）・16:46（17:35 到）¥760；直達特急 16:25（17:01 到）¥1,280。',
+    overviewTokens: [
+      { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 6分', pillBg:'#1E8E3E' },
+      { type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' },
+      { type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵直達 36–46分', kintetsu:true },
+    ],
+    zones: [
+      { id: 'all', label: '京都–奈良全線', firstIdx: 0, bounds: [[34.675, 135.745], [34.995, 135.855]] },
+      { id: 'inari', label: '上午 伏見稻荷', firstIdx: 1, bounds: [[34.962, 135.764], [34.974, 135.784]] },
+      { id: 'nara', label: '白天 奈良公園一圈', firstIdx: 3, bounds: [[34.677, 135.816], [34.693, 135.852]] },
+    ],
+    items: [
+      { id:'d3_0', time:'07:05–07:37', latest:'07:05 準時出門（走 5 分＋進站下月台）', pin:'S', title:'飯店 → 烏丸御池 (07:16) → 京都 → 稻荷 (07:37)', jpName:'烏丸御池駅(1番) → 京都駅 → JR奈良線(10番) → 稲荷駅', lat:34.9671, lon:135.7709,
+        tokens:[{ type:'walk', label:'5分' }, { type:'rail', code:'K', codeBg:'#1E8E3E', label:'07:16 烏丸線 6分', pillBg:'#1E8E3E' }, { type:'rail', code:'D', codeBg:'#9C6B30', label:'07:31 JR 普通 6分', pillBg:'#9C6B30' }],
+        desc:'07:05 出門走 5 分到烏丸御池 1 號月台；京都站轉 JR 奈良線（10 號月台，轉乘 9 分），07:37 抵稻荷站。',
+        backup:'錯過 07:16 地鐵 → 改搭 07:34 地鐵轉 07:46 JR（07:52 到稻荷），伏見稻荷仍有一小時半充裕時間。',
+        meta:'¥370｜全天輕裝（行李留飯店）',
+        detailLabel:'京都站轉乘指南',
+        details:[
+          '<strong>地鐵轉 JR</strong>：07:22 抵京都站北改札，走地下連絡道進 JR 中央／地下東口，直達 <strong>JR 奈良線 9／10 號月台</strong>（步行約 4 分）。',
+          '<strong>行李</strong>：本日住京都第 3 晚，27 吋行李留在飯店輕裝出門。'
+        ],
+        navUrl: gmapsDir('Tabist Kiki Hotel Kyoto Sanjo Takakura', 'Inari Station, Kyoto', 'transit') },
+      { id:'d3_1', time:'07:40–09:25', latest:'最晚 09:25 回到入口鳥居進站', pin:'1', title:'伏見稻荷大社', jpName:'伏見稲荷大社（千本鳥居・四ツ辻）', lat:34.9671, lon:135.7727,
+        desc:'出站就是鳥居。沿千本鳥居上行稻荷山，走到「四辻」俯瞰京都市區後折返（來回約 60–80 分）。',
+        backup:'08:50 還沒到四辻就直接在半途折返，確保 09:25 回到入口鳥居、09:32 站上 2 號月台。',
+        meta:'24 小時開放・免費',
+        navUrl: gmapsPlace('伏見稻荷大社 京都'),
+        officialUrl: 'https://inari.jp/', officialLabel: '官網',
+        extraUrl: guideSearch('京都 伏見稻荷大社 四辻 路線'), extraLabel: '介紹文章' },
+      { id:'d3_2', time:'09:39–10:21', latest:'跳過 09:32 普通車，認明 09:39 快速', pin:'S', title:'【關鍵車】JR みやこ路快速 稻荷 → JR 奈良', jpName:'JR 稲荷駅(2番) みやこ路快速 → JR奈良駅', lat:34.6809, lon:135.8194,
+        tokens:[{ type:'rail', code:'D', codeBg:'#9C6B30', label:'09:39 みやこ路快速 42分', pillBg:'#9C6B30' }],
+        desc:'稻荷 2 號月台直達 JR 奈良（停 8 站，免轉車，已核對 12/20 官方時刻表）。',
+        backup:'錯過 09:39 → 直接等 10:09 みやこ路快速（10:51 到奈良）；千萬別上 09:32 或 10:02 普通車（慢近半小時）。',
+        meta:'¥680｜12/20 官方班表已核對',
+        detailLabel:'上車防呆提醒',
+        details:[
+          '<strong>跳過 09:32 普通車</strong>：2 號月台 09:32 先來的普通車要開 68 分，請勿上車。',
+          '<strong>認明 09:39 車種</strong>：看板顯示「<strong>みやこ路快速 奈良行</strong>」，免劃位刷 ICOCA 直接坐（直達 42 分）。'
+        ],
+        navUrl: gmapsDir('Inari Station, Kyoto', 'JR Nara Station', 'transit'),
+        officialUrl: 'https://timetable.jr-odekake.net/station-timetable/3021064001?date=20261220', officialLabel: 'JR 12/20 官方班表' },
+      { id:'d3_3', time:'10:21–11:20', latest:'11:20 前走到近鐵奈良商店街', pin:'2', title:'三條通步行 → 興福寺＆中谷堂', jpName:'三条通 → 中谷堂 → 興福寺（中金堂）', lat:34.6833, lon:135.8313,
+        tokens:[{ type:'walk', label:'15分（1.0 公里）' }],
+        desc:'沿三條通往東走 15 分先逛順路的中谷堂（看早場高速搗麻糬）與興福寺中金堂外觀（五重塔整修中）。',
+        backup:'若搭 10:09 備用車 10:51 才到，興福寺外觀快逛 15 分仍可 11:30 吃午餐。',
+        meta:'中谷堂營業至 19:00',
+        navUrl: gmapsDir('JR Nara Station', 'Kofuku-ji, Nara', 'walking'),
+        officialUrl: 'https://www.kohfukuji.com/', officialLabel: '興福寺官網',
+        extraUrl: 'https://www.nakatanidou.jp/', extraLabel: '中谷堂官網' },
+      { id:'d3_4', time:'11:25–12:25', latest:'12:25 離開商店街往東大寺', pin:'S', title:'午餐（近鐵奈良・東向商店街）', jpName:'近鉄奈良駅・東向商店街', lat:34.6841, lon:135.8275,
+        desc:'此時周邊餐廳皆已開門（多 11:00–11:30 營業），選擇豐富又避開正午人潮。',
+        backup:'若名店排隊超過 25 分，轉進相鄰的餅飯殿商店街選擇一樣多且排隊短。',
+        meta:'餐後步行約 10 分往東大寺',
+        navUrl: gmapsPlace('東向商店街 奈良') },
+      { id:'d3_5', time:'12:30–13:50', latest:'13:50 離開大佛殿往二月堂', pin:'3', title:'東大寺（南大門・大佛殿）', jpName:'東大寺 南大門・大仏殿', lat:34.6890, lon:135.8398,
+        desc:'南大門前買鹿仙貝（¥200）餵鹿，再進大佛殿參拜高約 15 公尺的奈良大佛。',
+        backup:'大佛殿為必看核心；若走到這裡已經偏累，後面二月堂與春日大社可依體力二選一。',
+        meta:'8:00–17:00｜¥800 現金',
+        detailLabel:'餵鹿小撇步',
+        details:[
+          '<strong>鹿仙貝 ¥200（現金）</strong>：買完立刻收進口袋再分次拿，避免被一群鹿包圍。',
+          '<strong>餵完手勢</strong>：雙手高舉張開手掌給鹿看「沒有了」，鹿就會自動離開。'
+        ],
+        navUrl: gmapsPlace('東大寺 大佛殿 奈良'),
+        officialUrl: 'https://www.todaiji.or.jp/', officialLabel: '東大寺官網',
+        extraUrl: guideSearch('奈良 東大寺 大佛殿 二月堂'), extraLabel: '介紹文章' },
+      { id:'d3_6', time:'13:55–14:35', latest:'14:35 下坡往春日大社', pin:'4', title:'二月堂', jpName:'東大寺 二月堂', lat:34.6892, lon:135.8442,
+        tokens:[{ type:'walk', label:'上坡約 10 分' }],
+        desc:'懸空木造舞台突出山坡，可俯瞰整個奈良市區與大佛殿屋頂。',
+        backup:'下雨或腳累時此站最優先刪減，直接從東大寺南下走平路去春日大社。',
+        meta:'免費開放',
+        navUrl: gmapsPlace('東大寺二月堂 奈良'),
+        officialUrl: 'https://www.todaiji.or.jp/', officialLabel: '官網' },
+      { id:'d3_7', time:'14:55–15:40', latest:'想搭 16:13 急行 → 最晚 15:40 離開春日大社', pin:'5', title:'春日大社 → 步行 20 分回近鐵奈良站', jpName:'春日大社 → 近鉄奈良駅（徒歩20分）', lat:34.6814, lon:135.8484,
+        tokens:[{ type:'walk', label:'回車站步行約 20 分' }],
+        desc:'參道排滿石燈籠（全境約三千座）；12/20 御本殿特別參拜暫停，於參拜所參拜後往西步行約 20 分回近鐵奈良站。',
+        backup:'依想搭班次倒推最晚離開時間：搭 16:13 急行 → 15:40 離開（16:00 到站留 13 分）；搭 16:25 特急 → 15:50 離開（16:10 到站留 15 分買特急券）；搭 16:46 急行 → 16:15 離開（16:00 後樹林偏暗）。',
+        meta:'7:00–17:00｜步行 20 分＋進站 10–15 分',
+        detailLabel:'回程倒推離開時間',
+        details:[
+          '<strong>搭 16:13 急行（16:59 到京都）</strong>：最晚 <strong>15:40 離開春日大社</strong> → 16:00 抵站（留 13 分進站／買點心）。',
+          '<strong>搭 16:25 特急（17:01 到京都）</strong>：最晚 <strong>15:50 離開春日大社</strong> → 16:10 抵站（留 15 分買 ¥520 特急券與進站）。',
+          '<strong>搭 16:46 急行（17:35 到京都）</strong>：最晚 <strong>16:15 離開</strong>（提醒 12 月 16:47 日落，樹林區 16:00 後較暗）。'
+        ],
+        navUrl: gmapsDir('Kasuga Taisha, Nara', 'Kintetsu-Nara Station', 'walking'),
+        officialUrl: 'https://www.kasugataisha.or.jp/', officialLabel: '春日大社官網',
+        extraUrl: guideSearch('奈良 春日大社 參拜'), extraLabel: '介紹文章' },
+      { id:'d3_8', time:'16:13 / 16:25', latest:'16:00–16:10 抵近鐵奈良站進站', pin:'S', title:'近鐵奈良 → 京都站（直達免轉車）', jpName:'近鉄奈良駅 → 近鉄京都駅（直通）', lat:34.9858, lon:135.7588,
+        tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'16:13 急行 46分 ¥760', kintetsu:true }, { type:'or', label:'或' }, { type:'rail', code:'B', codeBg:'#C8102E', label:'16:25 特急 36分 ¥1,280', kintetsu:true }],
+        desc:'16:13 急行（16:59 到）、16:25 特急（17:01 到）與 16:46 急行（17:35 到）皆直達京都免轉車。晚上京都站晚餐、京都塔或 teamLab（最晚 19:30 入場）。',
+        backup:'錯過 16:13 可改買 16:25 特急（+¥520）或逛一下商店街搭 16:46 急行（17:35 到京都站，仍來得及吃晚餐與 teamLab）。',
+        meta:'teamLab 須提前預約時段票',
+        detailLabel:'急行 vs 特急買票細節',
+        details:[
+          '<strong>16:13 / 16:46 急行（¥760）</strong>：免劃位，直接刷 ICOCA 進站上車。',
+          '<strong>16:25 直達特急（¥1,280）</strong>：全車指定席！刷 ICOCA 進站（¥760）＋車站紅色售票機或官網加購 <strong>¥520 特急券</strong>。',
+          '<strong>避開 16:53 轉「島風」</strong>：需在大和西大寺轉車且加收特別車輛費。'
+        ],
+        navUrl: gmapsDir('Kintetsu-Nara Station', 'Kyoto Station', 'transit'),
+        officialUrl: 'https://www.teamlab.art/', officialLabel: 'teamLab 官網',
+        extraUrl: 'https://www.kintetsu.co.jp/', extraLabel: '近鐵官網' },
+    ],
+    notes: [
+      '07:05 準時出門穩接 07:16 地鐵；伏見稻荷最晚 09:25 回到鳥居入口進 2 號月台。',
+      '稻荷 2 號月台跳過 09:32 普通車，等 09:39「みやこ路快速」（錯過搭 10:09）。',
+      '春日大社回近鐵奈良站走 20 分：搭 16:13 急行最晚 15:40 離開、搭 16:25 特急最晚 15:50 離開！'
+    ]
+  }
+};
+
+const TRANSIT_LEGS = [
+  { day:'12/18', seg:'大阪梅田 → 烏丸 (09:50)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急京都線 特急', pillBg:'#7A1C3A' }], dur:'41 分', freq:'10 分', fare:'410 (+500指定)', orig:'Osaka-Umeda Station', dest:'Karasuma Station, Kyoto' },
+  { day:'12/18', seg:'祇園四條 → 七條 (12:30)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急/準急', pillBg:'#E03C31' }], dur:'2–4 分', freq:'2/10 分', fare:'180', orig:'Gion-Shijo Station', dest:'Shichijo Station' },
+  { day:'12/18', seg:'三十三間堂前 → 五條坂 (13:31)', tokens:[{ type:'bus', label:'市公車 206' }], dur:'7 分', freq:'7–8 分', fare:'230', orig:'Hakubutsukan Sanjusangendo-mae', dest:'Gojozaka Bus Stop, Kyoto' },
+  { day:'12/19', seg:'烏丸 → 嵐山 (07:16)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急（桂換車）', pillBg:'#7A1C3A' }], dur:'18–21 分', freq:'15–16 分', fare:'240', orig:'Karasuma Station, Kyoto', dest:'Hankyu Arashiyama Station' },
+  { day:'12/19', seg:'嵐山 → 龍安寺站 (11:53)', tokens:[{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電（帷子ノ辻換）', pillBg:'#6B2D8B' }], dur:'22 分', freq:'10 分', fare:'250', orig:'Randen Arashiyama Station', dest:'Ryoanji Station, Kyoto' },
+  { day:'12/19', seg:'龍安寺前 → 金閣寺道 (13:13)', tokens:[{ type:'bus', label:'市公車 59' }], dur:'7 分', freq:'15 分', fare:'230', orig:'Ryoanji-mae Bus Stop', dest:'Kinkakujimichi Bus Stop' },
+  { day:'12/19', seg:'金閣寺道 → 下鴨神社前 (14:31)', tokens:[{ type:'bus', label:'市公車 205' }], dur:'20 分', freq:'7–8 分', fare:'230', orig:'Kinkakujimichi Bus Stop', dest:'Shimogamojinja-mae Bus Stop' },
+  { day:'12/19', seg:'出町柳 → 祇園四條 (17:10)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急', pillBg:'#E03C31' }], dur:'5–6 分', freq:'5–9 分', fare:'240', orig:'Demachiyanagi Station', dest:'Gion-Shijo Station' },
+  { day:'12/20', seg:'烏丸御池 → 京都 → 稻荷 (07:16)', tokens:[{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線＋JR 奈良線', pillBg:'#1E8E3E' }], dur:'6+6 分', freq:'10/15 分', fare:'370', orig:'Karasuma Oike Station', dest:'Inari Station, Kyoto' },
+  { day:'12/20', seg:'稻荷 → JR 奈良 (09:39)', tokens:[{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' }], dur:'42 分', freq:'30 分', fare:'680', orig:'Inari Station, Kyoto', dest:'JR Nara Station' },
+  { day:'12/20', seg:'近鐵奈良 → 京都 (16:13/16:25)', tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵 急行 / 特急', kintetsu:true }], dur:'46/36 分', freq:'直達', fare:'760/1,280', orig:'Kintetsu-Nara Station', dest:'Kyoto Station' },
+];
+
+const DECISIONS = [
+  { id:'dec_hankyu', num:'DECISION 01｜12/18 早上', q:'大阪梅田 → 烏丸，帶 27 吋行李要不要訂阪急 PRiVACE？',
+    opts:['訂第 4 節 PRiVACE 指定席（+¥500，有專屬大行李角＋插座，14 天前官網訂）', '搭一般車廂省 ¥500（09:42 提早到梅田始發站排隊搶靠門位）'],
+    note:'到烏丸站務必避開 15 號樓梯出口：走西改札 20–24 號電梯，或地下轉 1 站地鐵去烏丸御池 3-2 出口搭電梯（+¥220 最省力）。' },
+  { id:'dec_teamlab', num:'DECISION 02｜12/20 晚上', q:'12/20 晚上要不要先買 teamLab 時段票？',
+    opts:['先預訂 18:00–18:30 入場（須最晚 19:30 入場；搭 16:13 或 16:25 近鐵回京都最穩）', '不安排 teamLab，在京都站輕鬆吃拉麵小路／逛京都塔與伊勢丹'],
+    note:'teamLab 必須提前網購指定時段票；若決定要去，當天奈良回程就鎖定 16:13 急行或 16:25 特急。' },
+  { id:'dec_kintetsu', num:'DECISION 03｜12/20 回程', q:'近鐵奈良回京都，搭免費劃位急行還是直達特急？',
+    opts:['16:13 急行直達（¥760 免劃位，16:59 到；最晚 15:40 離開春日大社）', '16:25 特急直達（¥1,280 指定席，17:01 到；最晚 15:50 離開春日大社）', '16:46 急行直達（¥760，17:35 到；最晚 16:15 離開春日大社）'],
+    note:'三班車皆直達京都站免在大和西大寺轉車；特急僅需在近鐵奈良站紅色機台或官網加購 ¥520 特急券。' },
+  { id:'dec_cut', num:'DECISION 04｜下雨或走累時的取捨共識', q:'如果天氣差或體力見底，每天「優先先刪哪一站」？',
+    opts:null,
+    cuts:[
+      '<strong>12/18 東山</strong>：先刪 <strong>白川巽橋／八坂塔繞巷</strong>；保留錦市場（全遮雨）＋三十三間堂（全室內）＋清水寺。雨大直接搭車回四條逛百貨。',
+      '<strong>12/19 嵐山・北區</strong>：先刪 <strong>鴨川三角洲</strong> → 若中午吃太晚次刪 <strong>龍安寺</strong>直奔金閣寺＋下鴨；14:45 沒上 205 一律改搭計程車。',
+      '<strong>12/20 稻荷・奈良</strong>：稻荷縮短為<strong>千本鳥居入口折返</strong>；奈良先刪 <strong>二月堂</strong> → 次刪 <strong>春日大社</strong>（保留興福寺＋東大寺大佛殿）。'
+    ],
+    note:'行前先對齊刪減順序，現場遇雨或腿痠可以直接果斷切換，不會站在路邊猶豫。' },
+];
+
+const PHRASES = [
+  { label:'計程車｜去下鴨神社（12/19 備案）', jp:() => '下鴨神社（西駐車場付近）までお願いします。', zh:'請載我們到下鴨神社（西停車場附近）。' },
+  { label:'計程車｜回飯店（三條高倉）', jp:() => '三条高倉の「Tabist Kiki Hotel Kyoto Sanjo Takakura」（中京区東片町618）までお願いします。', zh:'請載我們回三條高倉的 Tabist Kiki Hotel（中京區東片町 618）。', isHotel:true },
+  { label:'飯店櫃檯｜入住前寄放行李', jp:() => 'チェックイン前ですが、荷物を預けてもいいですか？', zh:'還沒到入住時間，請問可以先寄放行李嗎？' },
+  { label:'近鐵窗口｜買 16:25 特急券', jp:(n) => `京都行き 16:25 の特急券を ${n} 枚お願いします。`, zh:(n) => `請問我要買 ${n} 張 16:25 往京都的特急券。` },
+  { label:'餐廳門口｜詢問有沒有位子', jp:(n) => `${n} 名です。今、席は空いていますか？`, zh:(n) => `我們有 ${n} 位，請問現在有座位嗎？` },
+  { label:'餐廳點餐｜去冰・分開結帳', jp:() => 'お水は氷なしでお願いします。／ 別々のお会計はできますか？', zh:'水請幫我去冰。／請問可以分開結帳嗎？' },
+];
+
+const FOOD_LINKS = [
+  { day:'12/18 午', area:'錦市場周邊', types:'玉子燒、京漬物、海鮮串燒、抹茶甜點', q:'錦市場 美食 餐廳 京都' },
+  { day:'12/18 晚', area:'先斗町・四條河原町', types:'京野菜居酒屋、壽喜燒、拉麵、燒肉', q:'先斗町 四条河原町 晚餐 餐廳' },
+  { day:'12/19 午', area:'嵐山・天龍寺門前', types:'湯豆腐、手打蕎麥麵、鰻魚飯（10:50 排第一輪）', q:'嵐山 天龍寺 ランチ 餐廳' },
+  { day:'12/20 午', area:'近鐵奈良・東向商店街', types:'志津香釜飯、烏龍麵、炸豬排、柿葉壽司', q:'近鉄奈良駅 東向商店街 ランチ' },
+  { day:'12/20 晚', area:'京都站周邊', types:'京都拉麵小路（10F）、Porta 地下街、伊勢丹', q:'京都駅 ラーメン 餐廳' },
+];
+
+const DEFAULT_CHECKS = [
+  { id:'c0', title:'決定 12/18 阪急要不要線上訂 PRiVACE 指定席（+¥500）', desc:'帶 27 吋行李箱推薦訂第 4 節車廂（14 天前開放預訂），有專屬大行李置放角與插座。', done:false },
+  { id:'c1', title:'記下烏丸站電梯路線（或轉地鐵至烏丸御池 3-2 出口）', desc:'Tabist Kiki Hotel 已確認入住前可免費寄放行李；避開僅有樓梯的烏丸 15 號出口。', done:false },
+  { id:'c2', title:'預訂 12/20 晚上 teamLab 時段票', desc:'須預約日期與時段，最晚 19:30 入場；搭 16:13 / 16:25 近鐵約 17:00 回京都站最穩。', done:false },
+  { id:'c3', title:'ICOCA / Suica 交通卡先儲值 ¥4,500', desc:'全程 11 段基本交通含市公車與嵐電都可感應扣款，手機綁定最省時。', done:false },
+  { id:'c4', title:'備妥寺社門票與小吃現金（¥10,000–15,000／人）', desc:'三十三間堂、天龍寺、龍安寺、金閣寺、東大寺、鹿仙貝多數只收現金，多備千圓鈔與百圓幣。', done:false },
+  { id:'c5', title:'留意春日大社御本殿暫停（12/20–1/7）與興福寺五重塔整修', desc:'春日大社於參拜所參拜；興福寺看中金堂外觀並順路看中谷堂高速搗麻糬。', done:false },
+  { id:'c6', title:'準備厚襪子、好穿脫的鞋、圍巾手套、行動電源、小垃圾袋與護照正本', desc:'12 月日落 16:47 降溫快；三十三間堂與龍安寺須脫鞋；2026/11 新制免稅需護照正本。', done:false },
+];
+
+// ============================================================================
+// Persistent Trip Log State (Visited / Skipped + User Short Field Note per Stop)
+// ============================================================================
+const LOG_KEY = 'kyoto_nara_2026_triplog_v1';
+let tripLog = {};
+try {
+  const raw = localStorage.getItem(LOG_KEY);
+  tripLog = raw ? JSON.parse(raw) : {};
+} catch (e) { tripLog = {}; }
+
+function saveTripLog() {
+  try { localStorage.setItem(LOG_KEY, JSON.stringify(tripLog)); } catch (e) {}
+}
+function getStopLog(id) {
+  return tripLog[id] || { status: '', note: '' };
+}
+
+window.setStopStatus = function(ev, dayKey, itemId, newStatus) {
+  if (ev) ev.stopPropagation();
+  const cur = getStopLog(itemId);
+  cur.status = (cur.status === newStatus) ? '' : newStatus;
+  tripLog[itemId] = cur;
+  saveTripLog();
+  refreshStopUI(dayKey, itemId);
+  renderTodayView();
+  renderRealLogSummary();
+};
+
+window.toggleNoteEditor = function(ev, itemId) {
+  if (ev) ev.stopPropagation();
+  const ed = document.getElementById(`loged-${itemId}`);
+  if (!ed) return;
+  const open = ed.classList.toggle('open');
+  if (open) {
+    const inp = document.getElementById(`loginp-${itemId}`);
+    if (inp) inp.focus();
+  }
+};
+
+window.saveStopNote = function(ev, dayKey, itemId) {
+  if (ev) ev.stopPropagation();
+  const inp = document.getElementById(`loginp-${itemId}`);
+  if (!inp) return;
+  const cur = getStopLog(itemId);
+  cur.note = inp.value.trim();
+  tripLog[itemId] = cur;
+  saveTripLog();
+  const ed = document.getElementById(`loged-${itemId}`);
+  if (ed) ed.classList.remove('open');
+  refreshStopUI(dayKey, itemId);
+  renderTodayView();
+  renderRealLogSummary();
+};
+
+function refreshStopUI(dayKey, itemId) {
+  const d = DAYS[dayKey];
+  const idx = d.items.findIndex(x => x.id === itemId);
+  if (idx === -1) return;
+  const row = document.getElementById(`row-${dayKey}-${idx}`);
+  if (!row) return;
+  const log = getStopLog(itemId);
+  row.classList.toggle('st-done', log.status === 'done');
+  row.classList.toggle('st-skip', log.status === 'skip');
+  const bDone = document.getElementById(`stdone-${itemId}`);
+  const bSkip = document.getElementById(`stskip-${itemId}`);
+  if (bDone) bDone.className = `st-btn ${log.status === 'done' ? 'on-done' : ''}`;
+  if (bSkip) bSkip.className = `st-btn ${log.status === 'skip' ? 'on-skip' : ''}`;
+  const noteEl = document.getElementById(`logshow-${itemId}`);
+  if (noteEl) {
+    noteEl.style.display = log.note ? 'block' : 'none';
+    noteEl.textContent = log.note ? `實走筆記：${log.note}` : '';
+  }
+}
+
+// ============================================================================
+// Weather State (Explicit Per-Day Data Status — Zero Fabricated Numbers!)
+// ============================================================================
+function wmoText(code) {
+  if (code === null || code === undefined) return '';
+  if (code === 0) return '晴朗';
+  if (code <= 2) return '多雲時晴';
+  if (code === 3) return '陰天';
+  if (code <= 48) return '有霧';
+  if (code <= 57) return '毛毛雨';
+  if (code <= 67) return '有雨';
+  if (code <= 77) return '降雪／雨夾雪';
+  if (code <= 82) return '陣雨';
+  return '雨勢較大';
+}
+
+function outfitAdvice(state, tmin, tmax, rain) {
+  if (state !== 'live') {
+    return '冬季穿搭提醒：12 月中旬京都・奈良清晨約 1–5°C、白天 9–12°C，建議洋蔥式＋防風外套＋圍巾手套＋厚襪（本堂脫鞋用）';
+  }
+  const tips = [];
+  if (tmax <= 8) tips.push('白天偏冷（低於 8°C）— 發熱衣＋刷毛＋厚防風大衣＋圍巾手套＋暖暖包');
+  else if (tmin <= 4) tips.push('早晚冷（1–4°C）— 洋蔥式穿搭＋防風外套＋圍巾手套');
+  else tips.push('洋蔥式穿搭＋防風外套＋厚襪子');
+  if (rain !== null && rain >= 40) tips.push('降雨機率偏高，必帶摺疊傘並參考雨天備案');
+  else if (rain !== null && rain >= 20) tips.push('偶有飄雨可能，包裡備一把輕量摺疊傘');
+  return tips.join('；');
+}
+
+const weatherState = {
+  day1: { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:47' },
+  day2: { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  day3: { city:'奈良', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:49' },
+};
+
+function formatDayWeather(w) {
+  if (w.state === 'live') {
+    const desc = wmoText(w.code);
+    const tStr = `${Math.round(w.tmin)}° – ${Math.round(w.tmax)}°C`;
+    const rStr = (w.rain !== null && w.rain !== undefined) ? `降雨 ${w.rain}%` : '降雨未提供';
+    return {
+      statusTag: `預報更新 ${w.updatedAt}`, statusCls: 'live',
+      headline: `${desc} ${tStr} · ${rStr} · 日落 ${w.sunset}`,
+      tempShort: `${Math.round(w.tmin)}–${Math.round(w.tmax)}°C`,
+      metaShort: `${w.city} · ${desc} · ${rStr}`,
+      advice: outfitAdvice('live', w.tmin, w.tmax, w.rain)
+    };
+  }
+  if (w.state === 'pending') {
+    return {
+      statusTag: '尚無預報（待接近日期發布）', statusCls: 'warn',
+      headline: `尚無有效預報 · 日落 ${w.sunset}`,
+      tempShort: '尚無預報',
+      metaShort: `${w.city} · 尚無當日氣溫預報`,
+      advice: outfitAdvice('pending', null, null, null)
+    };
+  }
+  if (w.state === 'offline') {
+    return {
+      statusTag: '離線狀態', statusCls: 'warn',
+      headline: `離線無法取得預報 · 日落 ${w.sunset}`,
+      tempShort: '離線狀態',
+      metaShort: `${w.city} · 連線後自動更新`,
+      advice: outfitAdvice('offline', null, null, null)
+    };
+  }
+  return {
+    statusTag: '讀取中…', statusCls: '',
+    headline: `讀取天氣預報中… · 日落 ${w.sunset}`,
+    tempShort: '讀取中',
+    metaShort: `${w.city}`,
+    advice: outfitAdvice('offline', null, null, null)
+  };
+}
+
+function renderWeatherAll() {
+  const states = ['day1','day2','day3'].map(k => weatherState[k].state);
+  const liveCount = states.filter(s => s === 'live').length;
+  const statusEl = document.getElementById('wx-status-line');
+  if (statusEl) {
+    if (liveCount === 3) statusEl.textContent = `三天皆為 Open-Meteo 即時預報（${weatherState.day1.updatedAt} 更新）`;
+    else if (liveCount > 0) statusEl.textContent = `已更新 ${liveCount}/3 天即時預報（其餘日期尚無預報，已明確標示）`;
+    else if (states.every(s => s === 'offline')) statusEl.textContent = `離線狀態：目前顯示 12 月冬季穿搭提醒，連線後自動抓預報`;
+    else statusEl.textContent = `目前尚未進入完整預報區間，各日已標示狀態`;
+  }
+
+  ['day1','day2','day3'].forEach(k => {
+    const w = weatherState[k];
+    const fmt = formatDayWeather(w);
+    const ovEl = document.getElementById(`wx-ov-${k}`);
+    if (ovEl) {
+      ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}<span class="wx-status-tag ${fmt.statusCls}">[${fmt.statusTag}]</span>`;
+    }
+    const railEl = document.getElementById(`wx-rail-${k}`);
+    if (railEl) {
+      railEl.innerHTML = `
+        <div class="wx-rail-top">
+          <span class="wx-rail-temp">${fmt.tempShort}</span>
+          <span class="wx-rail-meta">${fmt.metaShort}</span>
+        </div>
+        <div class="wx-rail-state">狀態：${fmt.statusTag}</div>
+        <div class="wx-rail-advice">${fmt.advice}</div>`;
+    }
+  });
+  renderTodayView();
+}
+
+async function fetchLiveWeather() {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    ['day1','day2','day3'].forEach(k => weatherState[k].state = 'offline');
+    renderWeatherAll();
+    return;
+  }
+  try {
+    const [rKy, rNr] = await Promise.all([
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=35.0116&longitude=135.7681&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Asia%2FTokyo&forecast_days=16'),
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=34.6851&longitude=135.8048&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Asia%2FTokyo&forecast_days=16')
+    ]);
+    if (!rKy.ok || !rNr.ok) throw new Error('HTTP error');
+    const dKy = (await rKy.json()).daily;
+    const dNr = (await rNr.json()).daily;
+    const nowStr = new Date().toLocaleTimeString('zh-TW', { hour:'2-digit', minute:'2-digit' });
+
+    function apply(daily, targetDate, slot) {
+      const idx = daily.time.indexOf(targetDate);
+      if (idx === -1) { slot.state = 'pending'; return; }
+      const tmin = daily.temperature_2m_min[idx];
+      const tmax = daily.temperature_2m_max[idx];
+      const code = daily.weathercode[idx];
+      if (daily.sunset && daily.sunset[idx]) slot.sunset = daily.sunset[idx].slice(-5);
+      // Only mark as "live" if core temperature & weathercode actually exist (never fake null!)
+      if (tmin !== null && tmin !== undefined && tmax !== null && tmax !== undefined && code !== null && code !== undefined) {
+        slot.state = 'live';
+        slot.updatedAt = nowStr;
+        slot.code = code;
+        slot.tmin = tmin;
+        slot.tmax = tmax;
+        slot.rain = daily.precipitation_probability_max ? daily.precipitation_probability_max[idx] : null;
+      } else {
+        slot.state = 'pending';
+        slot.updatedAt = nowStr;
+      }
+    }
+    apply(dKy, '2026-12-18', weatherState.day1);
+    apply(dKy, '2026-12-19', weatherState.day2);
+    apply(dNr, '2026-12-20', weatherState.day3);
+    renderWeatherAll();
+  } catch (e) {
+    ['day1','day2','day3'].forEach(k => weatherState[k].state = 'offline');
+    renderWeatherAll();
+  }
+}
+
+// ============================================================================
+// TODAY VIEW (Instant Next-Step Hero for 390px Phone & Offline Use)
+// ============================================================================
+let activeTodayKey = (function detectTripDay() {
+  const iso = new Date().toISOString().slice(0, 10);
+  if (iso === '2026-12-19') return 'day2';
+  if (iso === '2026-12-20') return 'day3';
+  return 'day1';
+})();
+
+function renderTodayView() {
+  document.querySelectorAll('#today-day-switch .tday-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tkey === activeTodayKey);
+  });
+  const d = DAYS[activeTodayKey];
+  const wx = formatDayWeather(weatherState[activeTodayKey]);
+  const doneCount = d.items.filter(it => getStopLog(it.id).status === 'done').length;
+  const skipCount = d.items.filter(it => getStopLog(it.id).status === 'skip').length;
+
+  // Find the first uncompleted/unskipped stop as the "Next Step"
+  let nextIdx = d.items.findIndex(it => !getStopLog(it.id).status);
+  const allDone = (nextIdx === -1);
+  if (allDone) nextIdx = d.items.length - 1;
+  const cur = d.items[nextIdx];
+  const upcoming = d.items.slice(nextIdx + 1, nextIdx + 4);
+
+  document.getElementById('today-status-right').innerHTML =
+    `已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''} · ${wx.tempShort}（${wx.statusTag}）`;
+
+  const stripHtml = cur.tokens ? `<div class="gm-strip" style="margin:10px 0;">${renderStrip(cur.tokens)}</div>` : '';
+  const curLog = getStopLog(cur.id);
+
+  const upcomingHtml = upcoming.length ? upcoming.map(it => `
+    <div class="upnext-row" onclick="jumpToDayStop('${d.id}','${it.id}')">
+      <div class="upnext-time">${it.time}</div>
+      <div class="upnext-title">${it.title}</div>
+      <div class="upnext-meta">${it.latest || it.meta}</div>
+    </div>
+  `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程，辛苦了！需要回飯店可點右下角或底部「回飯店」。</p>`;
+
+  document.getElementById('today-body').innerHTML = `
+    <!-- Column 1: Next Step Hero (Visible immediately above the fold on 390px!) -->
+    <div class="today-c1">
+      <div class="kicker">${allDone ? '本日行程皆已標記完成' : `下一步（第 ${nextIdx + 1} / ${d.items.length} 段）`}</div>
+      <div class="next-time-big">${cur.time}</div>
+      <h1 class="next-title">${cur.title}</h1>
+      ${stripHtml}
+      <div class="next-deadline">最晚掌握時間：<strong>${cur.latest || cur.time}</strong></div>
+      <p style="font-size:13.5px;color:var(--muted);margin:0;">${cur.desc}</p>
+      <div class="next-actions">
+        <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener">Google Maps 導航 ↗</a>
+        <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'標記已去 → 進下一站'}</button>
+        <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
+        ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
+        ${cur.extraUrl ? `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>` : ''}
+      </div>
+      <div class="next-backup">
+        <div class="next-backup-lbl">錯過／現場備案怎麼辦</div>
+        <div>${cur.backup || d.notes[0]}</div>
+      </div>
+    </div>
+
+    <!-- Column 2: Upcoming Next 3 Stops -->
+    <div class="today-c2">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--rule-dark);">
+        <strong style="font-size:13.5px;">接下來行程</strong>
+        <button class="link-ul" onclick="switchView('${d.id}')">看當日完整時刻與地圖 →</button>
+      </div>
+      ${upcomingHtml}
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);">
+        <div class="kicker">當日天氣與穿搭（${wx.statusTag}）</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:3px;">${wx.headline}</div>
+        <div style="font-size:12.4px;color:var(--muted);">${wx.advice}</div>
+      </div>
+    </div>
+
+    <!-- Column 3: Offline Quick Pocket (Complete Hotel Info + Backups!) -->
+    <div class="today-c3 offline-pocket">
+      <div style="padding-bottom:10px;border-bottom:1px solid var(--rule-dark);margin-bottom:10px;">
+        <strong style="font-size:13.5px;color:var(--ink);">飯店資訊 ＆ 離線口袋資料</strong>
+      </div>
+      <div><strong>住宿（京都住 3 晚）</strong></div>
+      <div class="offline-jp-addr">${HOTEL.jpName}<br>${HOTEL.jpAddr}</div>
+      <div style="font-size:12.2px;margin-bottom:8px;">
+        <div><strong>電話</strong>：<a class="link-ul" href="${HOTEL.telHref}">${HOTEL.phone}</a></div>
+        <div><strong>入住／退房</strong>：${HOTEL.checkIn} ／ ${HOTEL.checkOut}</div>
+        <div><strong>寄行李</strong>：${HOTEL.luggage}</div>
+        <div><strong>最近出口</strong>：${HOTEL.access}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <button class="link-ul accent" onclick="openBackToHotelCard()">放大給司機看 ↗</button>
+        <a class="link-ul" href="${HOTEL.url}" target="_blank" rel="noopener">飯店官網 ↗</a>
+        <button class="link-ul" onclick="openQuickPhraseTab()">全部日文卡 →</button>
+      </div>
+      <hr class="rule-hair">
+      <div><strong>本日備用班次速查（離線可用）</strong></div>
+      <p style="margin:5px 0 10px;font-size:12.2px;line-height:1.58;">${d.offlineBackups}</p>
+      <div><strong>本站日文名稱</strong>：${cur.jpName || cur.title}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('#today-day-switch .tday-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTodayKey = btn.dataset.tkey;
+    renderTodayView();
+  });
+});
+
+window.jumpToDayStop = function(dayKey, itemId) {
+  switchView(dayKey);
+  const idx = DAYS[dayKey].items.findIndex(x => x.id === itemId);
+  if (idx !== -1) {
+    setTimeout(() => {
+      highlightRow(dayKey, idx, true);
+      if (dayMaps[dayKey] && dayMarkers[dayKey] && dayMarkers[dayKey][idx]) {
+        dayMaps[dayKey].flyTo(dayMarkers[dayKey][idx].getLatLng(), 15, { duration: 0.4 });
+      }
+    }, 100);
+  }
+};
+
+// ============================================================================
+// PRE-TRIP DECISIONS ONE-PAGER (localStorage persistent)
+// ============================================================================
+const DEC_KEY = 'kyoto_nara_2026_decisions_v1';
+let savedDecs = {};
+try { savedDecs = JSON.parse(localStorage.getItem(DEC_KEY) || '{}'); } catch (e) { savedDecs = {}; }
+
+function renderDecisions() {
+  document.getElementById('decision-grid').innerHTML = DECISIONS.map(dec => {
+    let bodyHtml = '';
+    if (dec.opts) {
+      const pickedIdx = (savedDecs[dec.id] !== undefined) ? savedDecs[dec.id] : 0;
+      bodyHtml = `<div class="dec-opts">` + dec.opts.map((o, idx) => `
+        <button class="dec-opt ${pickedIdx === idx ? 'picked' : ''}" onclick="pickDecision('${dec.id}', ${idx})">
+          <span class="dec-radio"></span>
+          <span>${o}</span>
+        </button>
+      `).join('') + `</div>`;
+    } else if (dec.cuts) {
+      bodyHtml = `<ul class="dec-cut-list">${dec.cuts.map(c => `<li>${c}</li>`).join('')}</ul>`;
+    }
+    return `
+      <div class="dec-cell">
+        <div class="dec-num">${dec.num}</div>
+        <h2 class="dec-q">${dec.q}</h2>
+        ${bodyHtml}
+        <p class="dec-note">${dec.note}</p>
+      </div>`;
+  }).join('');
+}
+window.pickDecision = function(decId, idx) {
+  savedDecs[decId] = idx;
+  try { localStorage.setItem(DEC_KEY, JSON.stringify(savedDecs)); } catch (e) {}
+  renderDecisions();
+};
+renderDecisions();
+
+// ============================================================================
+// OVERVIEW & OFFLINE SVG SCHEMATIC RENDERER
+// ============================================================================
+document.getElementById('cover-transit-strip').innerHTML = renderStrip([
+  { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急京都・嵐山線', pillBg:'#7A1C3A' },
+  { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線', pillBg:'#E03C31' },
+  { type:'bus', label:'市公車 206・59・205' },
+  { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電', pillBg:'#6B2D8B' },
+  { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線', pillBg:'#1E8E3E' },
+  { type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' },
+  { type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵急行・特急', kintetsu:true },
+], 'dot');
+
+document.getElementById('overview-days').innerHTML = ['day1','day2','day3'].map(k => {
+  const d = DAYS[k];
+  return `
+    <div class="ov-day-col">
+      <div>
+        <div class="ov-date-row">
+          <span class="ov-date">${d.date}</span>
+          <span class="ov-sub">${d.weekday}</span>
+        </div>
+        <h3 class="ov-route">${d.shortRoute}</h3>
+        <p class="ov-spots">${d.spotsSummary}</p>
+        <div class="gm-strip">${renderStrip(d.overviewTokens)}</div>
+        <div id="wx-ov-${d.id}" class="wx-inline">讀取天氣預報狀態…</div>
+      </div>
+      <div class="ov-foot">
+        <div>
+          <div><strong>${d.departLabel}</strong> · ${d.ridesLabel}</div>
+          <div class="ov-key">${d.keyTime}</div>
+        </div>
+        <button class="link-ul" onclick="switchView('${d.id}')">當日路線 →</button>
+      </div>
+    </div>`;
+}).join('');
+
+document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map((r, i) => `
+  <div class="region-row ${r.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${i})">
+    <div class="region-row-top">
+      <span>${r.name}</span>
+      <span class="region-dist">${r.dist}</span>
+    </div>
+    <div class="gm-strip" style="margin:4px 0 0;">${renderStrip(r.tokens, 'none')}</div>
+  </div>
+`).join('');
+
+function buildOfflineDaySchematic(dayKey) {
+  const d = DAYS[dayKey];
+  const segs = REAL_ROUTES[dayKey] || [];
+  let minLat = 999, maxLat = -999, minLon = 999, maxLon = -999;
+  d.items.forEach(it => {
+    minLat = Math.min(minLat, it.lat); maxLat = Math.max(maxLat, it.lat);
+    minLon = Math.min(minLon, it.lon); maxLon = Math.max(maxLon, it.lon);
+  });
+  const padLat = (maxLat - minLat) * 0.14 || 0.005;
+  const padLon = (maxLon - minLon) * 0.14 || 0.005;
+  minLat -= padLat; maxLat += padLat; minLon -= padLon; maxLon += padLon;
+
+  const W = 520, H = 200;
+  const proj = (lat, lon) => [
+    ((lon - minLon) / (maxLon - minLon)) * (W - 40) + 20,
+    H - (((lat - minLat) / (maxLat - minLat)) * (H - 36) + 18)
+  ];
+
+  const linesSvg = segs.map(s => {
+    const pts = s.pts.map(p => proj(p[0], p[1]).map(v => v.toFixed(1)).join(',')).join(' ');
+    const dash = s.kind === 'walk' ? 'stroke-dasharray="3 5"' : '';
+    return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.6" ${dash} stroke-linecap="round" stroke-linejoin="round"/>`;
+  }).join('');
+
+  const dotsSvg = d.items.map(it => {
+    const [x, y] = proj(it.lat, it.lon);
+    const col = it.pin === 'S' ? '#1C1B19' : (it.pinColor || '#B83B2A');
+    const r = it.pin === 'S' ? 4 : 8;
+    const lbl = it.pin === 'S' ? '' : `<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">${it.pin}</text>`;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.5"/>${lbl}`;
+  }).join('');
+
+  const stopsList = d.items.map(it =>
+    `<li><span><strong>${it.time}</strong> ${it.jpName || it.title}</span><span style="color:var(--muted);">${it.meta.split('｜')[0]}</span></li>`
+  ).join('');
+
+  return `
+    <div class="kicker">離線簡易路線圖 ＆ 站名速查（無網路時自動顯示）</div>
+    <svg class="offline-svg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <rect width="${W}" height="${H}" fill="#EFECE3"/>
+      ${linesSvg}${dotsSvg}
+    </svg>
+    <div style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px;">備用班次：${d.offlineBackups}</div>
+    <ul class="offline-stop-list">${stopsList}</ul>
+  `;
+}
+
+// ============================================================================
+// DAY 3-COLUMN WORKSPACES (With Mobile Collapsed Map + Timeline First + Trip Log)
+// ============================================================================
+const dayMaps = {};
+const dayMarkers = {};
+
+function addGsiBasemap(map, fallbackElId, mapBoxId) {
+  let errCount = 0;
+  const pale = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+    minZoom: 5, maxZoom: 18,
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル（淡色）</a>'
+  });
+  const std = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', {
+    minZoom: 5, maxZoom: 18,
+    attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル（標準）</a>'
+  });
+  pale.on('tileerror', () => {
+    errCount++;
+    if (errCount >= 3 || navigator.onLine === false) {
+      const fb = document.getElementById(fallbackElId);
+      const mb = document.getElementById(mapBoxId);
+      if (fb && mb) { mb.style.display = 'none'; fb.classList.add('show'); }
+    }
+  });
+  pale.addTo(map);
+  L.control.layers({ '淡色地圖': pale, '標準地圖': std }, null, { position: 'bottomleft' }).addTo(map);
+}
+
+function makePinIcon(label, color = '#D93025') {
+  if (label === 'S') {
+    return L.divIcon({
+      className: '',
+      iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -8],
+      html: `<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:2.6px solid #1C1B19;"></div>`
+    });
+  }
+  return L.divIcon({
+    className: '',
+    iconSize: [28, 36], iconAnchor: [14, 36], popupAnchor: [0, -34],
+    html: `<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 1C7.37 1 2 6.37 2 13c0 8.5 12 21.5 12 21.5S26 21.5 26 13C26 6.37 20.63 1 14 1z" fill="${color}" stroke="#fff" stroke-width="2"/>
+      <text x="14" y="16.5" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">${label}</text>
+    </svg>`
+  });
+}
+
+function buildDayView(dayKey) {
+  const d = DAYS[dayKey];
+  const container = document.getElementById(`view-${dayKey}`);
+
+  const zonesHtml = d.zones.map((z, idx) =>
+    `<button class="zone-btn ${idx === 0 ? 'active' : ''}" data-zone="${z.id}" onclick="selectZone('${dayKey}','${z.id}')"><span>${z.label}</span><span>→</span></button>`
+  ).join('');
+
+  const itemsHtml = d.items.map((it, idx) => {
+    const log = getStopLog(it.id);
+    const stCls = log.status === 'done' ? 'st-done' : (log.status === 'skip' ? 'st-skip' : '');
+    const numPrefix = (it.pin && it.pin !== 'S') ? `<span class="tl-num">${it.pin}</span>` : '';
+    const stripHtml = it.tokens ? `<div class="gm-strip">${renderStrip(it.tokens)}</div>` : '';
+    const detailBtn = it.details
+      ? `<button class="detail-toggle" onclick="toggleStepDetail(event, 'det-${dayKey}-${idx}', this)">▸ ${it.detailLabel || '實戰細節'}</button>`
+      : '';
+    const detailPanel = it.details
+      ? `<div class="detail-panel" id="det-${dayKey}-${idx}" onclick="event.stopPropagation()"><ul>${it.details.map(x => `<li>${x}</li>`).join('')}</ul></div>`
+      : '';
+    const escapedNote = (log.note || '').replace(/"/g, '&quot;');
+    return `
+      <div class="tl-row ${stCls}" id="row-${dayKey}-${idx}" onclick="focusDayItem('${dayKey}', ${idx})">
+        <div class="tl-time">${it.time}</div>
+        <div>
+          <div class="tl-title">${numPrefix}${it.title}</div>
+          ${stripHtml}
+          <p class="tl-desc">${it.desc}</p>
+          <div class="tl-meta-line">
+            <span>${it.meta}</span>
+            <span class="tl-actions">
+              ${detailBtn}
+              ${it.officialUrl ? `<a class="nav-ext" href="${it.officialUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.officialLabel || '官網'} ↗</a>` : ''}
+              ${it.extraUrl ? `<a class="nav-ext" href="${it.extraUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.extraLabel || '介紹'} ↗</a>` : ''}
+              <a class="nav-ext" href="${it.navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航 ↗</a>
+            </span>
+          </div>
+          <div class="log-bar" onclick="event.stopPropagation()">
+            <button id="stdone-${it.id}" class="st-btn ${log.status==='done'?'on-done':''}" onclick="setStopStatus(event,'${dayKey}','${it.id}','done')">✓ 已去</button>
+            <button id="stskip-${it.id}" class="st-btn ${log.status==='skip'?'on-skip':''}" onclick="setStopStatus(event,'${dayKey}','${it.id}','skip')">✕ 略過</button>
+            <button class="st-btn" onclick="toggleNoteEditor(event,'${it.id}')">✎ 記實走筆記</button>
+          </div>
+          <div id="logshow-${it.id}" class="log-saved-note" style="display:${log.note?'block':'none'};">${log.note ? '實走筆記：' + log.note : ''}</div>
+          <div id="loged-${it.id}" class="log-editor" onclick="event.stopPropagation()">
+            <input id="loginp-${it.id}" class="log-input" type="text" value="${escapedNote}" placeholder="例：這個出口有電梯／午餐排了 25 分／下次多留半小時" onkeydown="if(event.key==='Enter')saveStopNote(event,'${dayKey}','${it.id}')">
+            <button class="log-save" onclick="saveStopNote(event,'${dayKey}','${it.id}')">儲存</button>
+          </div>
+          ${detailPanel}
+        </div>
+      </div>`;
+  }).join('');
+
+  const notesHtml = d.notes.map(n => `<p class="note-item">${n}</p>`).join('');
+  const isMobileInit = (typeof window !== 'undefined' && window.innerWidth <= 860);
+
+  container.innerHTML = `
+    <div class="day-3col">
+      <aside class="col-left">
+        <div class="kicker">${d.kicker}</div>
+        <h1 class="display-h2">${d.title}</h1>
+        <div class="focal-clock">${d.focalClock}</div>
+        <div class="focal-sub">${d.focalSub}</div>
+        <div class="day-facts">
+          <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
+          <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
+          <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
+        </div>
+        <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
+        <button class="mobile-map-toggle" onclick="toggleMobileMap('${dayKey}', this)">
+          <span>${isMobileInit ? '展開互動地圖（預設收起省空間）' : '收合互動地圖'}</span><span style="color:var(--accent);">地圖 ↕</span>
+        </button>
+        <div class="zone-nav-label">地圖分區聚焦（同步跳轉時刻）</div>
+        <div class="zone-list">${zonesHtml}</div>
+        <div class="field-notes">
+          <div class="field-notes-label">${d.date} 現場筆記</div>
+          ${notesHtml}
+        </div>
+      </aside>
+
+      <div class="col-mid">
+        <div class="col-mid-head">
+          <strong>逐段時刻與實走筆記</strong>
+          <span>可標記「已去／略過」同步推進今日行程首屏</span>
+        </div>
+        <div class="timeline">${itemsHtml}</div>
+      </div>
+
+      <div class="col-right ${isMobileInit ? 'mobile-collapsed' : ''}" id="pane-${dayKey}">
+        <div class="map-toolbar">
+          <div class="map-legend-inline">
+            <span class="lg-key"><span class="lg-line lg-walk"></span>步行（實際道路）</span>
+            <span class="lg-key"><span class="lg-line lg-rail"></span>電車／JR（實際軌道）</span>
+            <span class="lg-key"><span class="lg-line lg-bus"></span>市公車</span>
+          </div>
+          <button class="map-reset-btn" onclick="selectZone('${dayKey}','all')">全覽此日路線</button>
+        </div>
+        <div id="map-${dayKey}" class="map-box"></div>
+        <div id="offline-${dayKey}" class="offline-map-fallback">${buildOfflineDaySchematic(dayKey)}</div>
+        <div class="map-hint">
+          <span>所有路線皆依實際街道與鐵軌繪製；斷網自動切換離線簡圖</span>
+          <span>左下角切換淡色／標準底圖</span>
+        </div>
+      </div>
+
+      <div class="field-notes mobile-notes-tail" style="display:none;">
+        <div class="field-notes-label">${d.date} 現場筆記</div>
+        ${notesHtml}
+      </div>
+    </div>`;
+}
+
+['day1','day2','day3'].forEach(buildDayView);
+
+window.toggleStepDetail = function(ev, panelId, btn) {
+  ev.stopPropagation();
+  const el = document.getElementById(panelId);
+  if (!el) return;
+  const open = el.classList.toggle('open');
+  btn.textContent = (open ? '▾ ' : '▸ ') + btn.textContent.slice(2);
+};
+
+function initDayMap(dayKey) {
+  const fb = document.getElementById(`offline-${dayKey}`);
+  const mb = document.getElementById(`map-${dayKey}`);
+  if (typeof L === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+    if (mb) mb.style.display = 'none';
+    if (fb) fb.classList.add('show');
+    return;
+  }
+  if (dayMaps[dayKey]) return;
+  const d = DAYS[dayKey];
+  const map = L.map(`map-${dayKey}`, { scrollWheelZoom: true, zoomControl: true });
+  addGsiBasemap(map, `offline-${dayKey}`, `map-${dayKey}`);
+
+  const segs = REAL_ROUTES[dayKey] || [];
+  segs.forEach(r => {
+    const dash = r.kind === 'walk' ? '2, 8' : null;
+    const weight = r.kind === 'walk' ? 4 : 4.5;
+    L.polyline(r.pts, { color: '#ffffff', weight: weight + 3, opacity: 0.88, dashArray: dash, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+    const line = L.polyline(r.pts, { color: r.color, weight: weight, opacity: 0.96, dashArray: dash, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+    if (r.label) line.bindTooltip(r.label, { sticky: true });
+  });
+
+  dayMarkers[dayKey] = d.items.map((it, idx) => {
+    const marker = L.marker([it.lat, it.lon], { icon: makePinIcon(it.pin, it.pinColor || '#D93025') }).addTo(map);
+    const extraPopLinks = [
+      `<a class="pop-link" href="${it.navUrl}" target="_blank" rel="noopener">Google Maps 導航 ↗</a>`,
+      it.officialUrl ? `<a class="pop-link" href="${it.officialUrl}" target="_blank" rel="noopener">${it.officialLabel || '官網'} ↗</a>` : '',
+      it.extraUrl ? `<a class="pop-link" href="${it.extraUrl}" target="_blank" rel="noopener">${it.extraLabel || '介紹'} ↗</a>` : ''
+    ].filter(Boolean).join('　');
+    marker.bindPopup(`
+      <div class="pop-meta">${it.time}｜${it.meta}</div>
+      <div class="pop-title">${it.title}</div>
+      <p class="pop-desc">${it.desc}</p>
+      <div>${extraPopLinks}</div>
+    `, { maxWidth: 280 });
+    marker.on('click', () => highlightRow(dayKey, idx, true));
+    return marker;
+  });
+
+  map.fitBounds(d.zones[0].bounds, { padding: [24, 24] });
+  dayMaps[dayKey] = map;
+}
+
+function highlightRow(dayKey, idx, shouldScroll = false) {
+  document.querySelectorAll(`#view-${dayKey} .tl-row`).forEach(el => el.classList.remove('is-active'));
+  const row = document.getElementById(`row-${dayKey}-${idx}`);
+  if (row) {
+    row.classList.add('is-active');
+    if (shouldScroll) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+window.focusDayItem = function(dayKey, idx) {
+  highlightRow(dayKey, idx, false);
+  const map = dayMaps[dayKey];
+  const m = dayMarkers[dayKey] && dayMarkers[dayKey][idx];
+  if (map && m) {
+    const pane = document.getElementById(`pane-${dayKey}`);
+    if (pane && pane.classList.contains('mobile-collapsed')) {
+      pane.classList.remove('mobile-collapsed');
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), { duration: 0.45 });
+    m.openPopup();
+  }
+};
+
+window.selectZone = function(dayKey, zoneId) {
+  const d = DAYS[dayKey];
+  const z = d.zones.find(x => x.id === zoneId) || d.zones[0];
+  document.querySelectorAll(`#view-${dayKey} .zone-btn`).forEach(b => {
+    b.classList.toggle('active', b.dataset.zone === z.id);
+  });
+  if (dayMaps[dayKey]) {
+    dayMaps[dayKey].fitBounds(z.bounds, { padding: [24, 24], animate: true });
+  }
+  if (z.id === 'all') {
+    document.querySelectorAll(`#view-${dayKey} .tl-row`).forEach(el => el.classList.remove('is-active'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (typeof z.firstIdx === 'number') {
+    highlightRow(dayKey, z.firstIdx, true);
+  }
+};
+
+window.toggleMobileMap = function(dayKey, btn) {
+  const pane = document.getElementById(`pane-${dayKey}`);
+  const collapsed = pane.classList.toggle('mobile-collapsed');
+  if (btn) btn.querySelector('span').textContent = collapsed ? '展開互動地圖（預設收起省空間）' : '收合互動地圖';
+  if (!collapsed) {
+    initDayMap(dayKey);
+    if (dayMaps[dayKey]) setTimeout(() => dayMaps[dayKey].invalidateSize(), 60);
+  }
+};
+
+// ===== Overview Map =====
+let overviewMap = null;
+let overviewMarkers = [];
+
+function initOverviewMap() {
+  const fb = document.getElementById('offline-overview');
+  const mb = document.getElementById('map-overview');
+  if (fb && !fb.innerHTML) {
+    fb.innerHTML = `<div class="kicker">離線分區距離速查（京都車站為中心）</div><ul class="offline-stop-list">${
+      OVERVIEW_REGIONS.map(r => `<li><span><strong>${r.name}</strong></span><span>${r.dist}</span></li>`).join('')
+    }</ul><div style="margin-top:10px;font-size:12px;color:var(--muted);">飯店：${HOTEL.jpAddr}</div>`;
+  }
+  if (typeof L === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+    if (mb) mb.style.display = 'none';
+    if (fb) fb.classList.add('show');
+    return;
+  }
+  if (overviewMap) return;
+  overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView([34.996, 135.755], 12);
+  addGsiBasemap(overviewMap, 'offline-overview', 'map-overview');
+
+  const kyotoSt = [34.9858, 135.7588];
+  [3000, 6000, 9000].forEach(rad => {
+    L.circle(kyotoSt, { radius: rad, color: '#3C4043', weight: 1.2, dashArray: '5, 5', fill: false, opacity: 0.75 }).addTo(overviewMap);
+  });
+  L.marker(kyotoSt, { icon: makePinIcon('S') }).addTo(overviewMap).bindPopup('<div class="pop-title">京都車站</div><p class="pop-desc">3 / 6 / 9 公里同心圓中心點</p>');
+  L.marker([HOTEL.lat, HOTEL.lon], { icon: makePinIcon('H', '#1C1B19') }).addTo(overviewMap)
+    .bindPopup(`<div class="pop-title">飯店（三條高倉）</div><p class="pop-desc">${HOTEL.name}（入住前可寄放行李）</p>`);
+
+  overviewMarkers = OVERVIEW_REGIONS.map((r, i) => {
+    const m = L.marker([r.lat, r.lon], { icon: makePinIcon(r.nara ? '奈' : String(i + 1), '#D93025') }).addTo(overviewMap);
+    m.bindPopup(`<div class="pop-meta">${r.dist}</div><div class="pop-title">${r.name}</div><div class="gm-strip">${renderStrip(r.tokens,'none')}</div>`);
+    return m;
+  });
+}
+
+window.focusOverviewRegion = function(idx) {
+  if (!overviewMap) return;
+  const r = OVERVIEW_REGIONS[idx];
+  overviewMap.flyTo([r.lat, r.lon], r.nara ? 14 : 13, { duration: 0.5 });
+  if (overviewMarkers[idx]) overviewMarkers[idx].openPopup();
+};
+window.resetOverviewMap = function() {
+  if (overviewMap) overviewMap.setView([34.996, 135.755], 12);
+};
+
+// ===== Guide Sub-tabs =====
+document.querySelectorAll('#guide-sub-tabs .inline-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#guide-sub-tabs .inline-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.sub;
+    document.getElementById('sub-tools-sub').style.display = (target === 'tools-sub') ? '' : 'none';
+    document.getElementById('sub-luggage-sub').style.display = (target === 'luggage-sub') ? '' : 'none';
+  });
+});
+
+// ===== Pocket Tools: Point-and-Show Japanese Cards, Currency & Food =====
+let partySize = 2;
+
+function renderPhrases() {
+  document.getElementById('phrase-list').innerHTML = PHRASES.map((p, idx) => {
+    const jpText = p.jp(partySize);
+    const zhText = typeof p.zh === 'function' ? p.zh(partySize) : p.zh;
+    return `
+      <div class="phrase-row" onclick="openShowCard(${idx})">
+        <div class="phrase-top">
+          <span class="phrase-label">${p.label}</span>
+          <span class="phrase-open-hint">點此放大 ↗</span>
+        </div>
+        <div class="phrase-jp">${jpText}</div>
+        <div class="phrase-zh">${zhText}</div>
+      </div>`;
+  }).join('');
+}
+renderPhrases();
+
+document.querySelectorAll('.party-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.party-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    partySize = Number(btn.dataset.pax);
+    renderPhrases();
+  });
+});
+
+window.openShowCard = function(idx) {
+  const p = PHRASES[idx];
+  document.getElementById('show-ctx').textContent = p.label;
+  document.getElementById('show-jp').textContent = p.jp(partySize);
+  document.getElementById('show-zh').textContent = typeof p.zh === 'function' ? p.zh(partySize) : p.zh;
+  const ex = document.getElementById('show-extra');
+  if (p.isHotel) {
+    ex.innerHTML = `<a class="btn-primary-line" href="${gmapsPlace(HOTEL.name)}" target="_blank" rel="noopener">開啟 Google Maps 導航回飯店 ↗</a>`;
+  } else {
+    ex.innerHTML = '';
+  }
+  document.getElementById('show-overlay').classList.add('open');
+};
+window.openBackToHotelCard = function() { openShowCard(1); };
+window.openQuickPhraseTab = function() {
+  switchView('guide');
+  document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]').click();
+};
+window.closeShowCard = function() {
+  document.getElementById('show-overlay').classList.remove('open');
+};
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShowCard(); });
+
+// Currency converter
+const jpyIn = document.getElementById('jpy-in');
+const twdIn = document.getElementById('twd-in');
+const fxRate = document.getElementById('fx-rate');
+function syncFromJpy() {
+  const r = parseFloat(fxRate.value) || 0.215;
+  twdIn.value = Math.round((parseFloat(jpyIn.value) || 0) * r);
+}
+function syncFromTwd() {
+  const r = parseFloat(fxRate.value) || 0.215;
+  jpyIn.value = r > 0 ? Math.round((parseFloat(twdIn.value) || 0) / r) : 0;
+}
+jpyIn.addEventListener('input', syncFromJpy);
+twdIn.addEventListener('input', syncFromTwd);
+fxRate.addEventListener('input', syncFromJpy);
+window.setJpy = function(val) { jpyIn.value = val; syncFromJpy(); };
+
+// Nearby food shortcuts
+document.getElementById('food-shortcuts').innerHTML = FOOD_LINKS.map(f => `
+  <div class="food-row">
+    <div>
+      <span class="food-day">${f.day}</span><strong>${f.area}</strong>
+      <span class="food-sub">${f.types}</span>
+    </div>
+    <a class="nav-ext" href="${gmapsPlace(f.q)}" target="_blank" rel="noopener">查附近 ↗</a>
+  </div>
+`).join('');
+
+// ===== Transit Table =====
+document.getElementById('transit-legend').innerHTML = [
+  [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急電鐵（京都・嵐山）', pillBg:'#7A1C3A' }],
+  [{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪電車（本線特急）', pillBg:'#E03C31' }],
+  [{ type:'bus', label:'京都市公車 206・59・205' }],
+  [{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電（嵐山・北野線）', pillBg:'#6B2D8B' }],
+  [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'京都市營地下鐵 烏丸線', pillBg:'#1E8E3E' }],
+  [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線・みやこ路快速', pillBg:'#9C6B30' }],
+  [{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵（急行・直達特急）', kintetsu:true }],
+].map(t => `<div class="gm-strip" style="margin:0 0 9px;">${renderStrip(t,'none')}</div>`).join('');
+
+function renderTransitTable(dayFilter = 'all') {
+  const rows = dayFilter === 'all' ? TRANSIT_LEGS : TRANSIT_LEGS.filter(x => x.day === dayFilter);
+  let lastDay = '';
+  document.getElementById('transit-tbody').innerHTML = rows.map((r, i) => {
+    const isStart = (r.day !== lastDay && i > 0);
+    const dayText = (r.day !== lastDay) ? r.day : '';
+    lastDay = r.day;
+    return `
+      <tr class="${isStart ? 'day-start' : ''}">
+        <td class="day-cell">${dayText}</td>
+        <td>${r.seg}</td>
+        <td><div class="gm-strip" style="margin:0;">${renderStrip(r.tokens,'none')}</div></td>
+        <td>${r.dur}</td>
+        <td style="color:var(--muted);">${r.freq}</td>
+        <td class="num-col">${r.fare}</td>
+        <td><a class="nav-ext" href="${gmapsDir(r.orig, r.dest, 'transit')}" target="_blank" rel="noopener">路線 ↗</a></td>
+      </tr>`;
+  }).join('');
+}
+renderTransitTable('all');
+
+document.querySelectorAll('#transit-day-filters .inline-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#transit-day-filters .inline-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTransitTable(btn.dataset.tday);
+  });
+});
+
+document.querySelectorAll('.fare-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.fare-btn').forEach(b => {
+      b.classList.remove('active');
+      b.textContent = b.textContent.replace('●', '○');
+    });
+    btn.classList.add('active');
+    btn.textContent = btn.textContent.replace('○', '●');
+    document.getElementById('fare-total-val').textContent = Number(btn.dataset.fare).toLocaleString();
+  });
+});
+
+// ===== Checklist & Real Trip Log Summary =====
+const STORAGE_KEY = 'kyoto_nara_2026_checklist_v3';
+let checklist = [];
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  checklist = saved ? JSON.parse(saved) : DEFAULT_CHECKS;
+} catch (e) { checklist = DEFAULT_CHECKS; }
+
+function saveChecklist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist)); } catch (e) {}
+}
+
+function renderChecklist() {
+  const doneCount = checklist.filter(x => x.done).length;
+  document.getElementById('prep-progress-big').textContent = `${doneCount} / ${checklist.length}`;
+  document.getElementById('checklist-container').innerHTML = checklist.map((item, idx) => `
+    <div class="check-row ${item.done ? 'done' : ''}" onclick="toggleCheck(${idx})">
+      <span class="check-box">${item.done ? '✓' : ''}</span>
+      <div>
+        <div class="check-title">${item.title}</div>
+        ${item.desc ? `<div class="check-desc">${item.desc}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+window.toggleCheck = function(idx) {
+  checklist[idx].done = !checklist[idx].done;
+  saveChecklist();
+  renderChecklist();
+};
+document.getElementById('add-check-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = document.getElementById('add-check-input');
+  const val = inp.value.trim();
+  if (!val) return;
+  checklist.push({ id: 'u_' + Date.now(), title: val, desc: '', done: false });
+  inp.value = '';
+  saveChecklist();
+  renderChecklist();
+});
+renderChecklist();
+
+function renderRealLogSummary() {
+  const entries = [];
+  ['day1','day2','day3'].forEach(k => {
+    const d = DAYS[k];
+    d.items.forEach(it => {
+      const l = getStopLog(it.id);
+      if (l.status || l.note) {
+        const badge = l.status === 'done' ? '✓ 已去' : (l.status === 'skip' ? '✕ 略過' : '筆記');
+        entries.push({ day: d.date, time: it.time, title: it.title, badge, note: l.note, dayKey: k, itemId: it.id });
+      }
+    });
+  });
+  const el = document.getElementById('real-log-summary');
+  if (!entries.length) {
+    el.innerHTML = `<p style="font-size:13px;color:var(--muted);padding-top:12px;">尚未留下實走紀錄。<br>旅途中在 <strong>12/18、12/19、12/20</strong> 任一站點按「✓ 已去／✕ 略過」或「✎ 記實走筆記」（例如：電梯出口、排隊時間、下次想多留哪裡），所有紀錄都會自動彙整在這裡，方便回來一鍵複製保存。</p>`;
+    return;
+  }
+  el.innerHTML = entries.map(e => `
+    <div class="tip-row" style="cursor:pointer;" onclick="jumpToDayStop('${e.dayKey}','${e.itemId}')">
+      <div class="tip-head"><span class="tip-day">${e.day} · ${e.badge}</span>${e.title}</div>
+      ${e.note ? `<p class="tip-body">${e.note}</p>` : ''}
+    </div>
+  `).join('');
+}
+renderRealLogSummary();
+
+window.copyTripLog = function() {
+  const lines = ['【京都・奈良 2026/12/18–20 實走紀錄】'];
+  ['day1','day2','day3'].forEach(k => {
+    const d = DAYS[k];
+    lines.push(`\n■ ${d.date}（${d.weekday}）`);
+    d.items.forEach(it => {
+      const l = getStopLog(it.id);
+      const st = l.status === 'done' ? '[已去]' : (l.status === 'skip' ? '[略過]' : '[未記]');
+      if (l.status || l.note) {
+        lines.push(`- ${st} ${it.time} ${it.title}${l.note ? '｜筆記：' + l.note : ''}`);
+      }
+    });
+  });
+  const txt = lines.join('\n');
+  const toast = document.getElementById('copy-toast');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => { toast.textContent = '已複製到剪貼簿！'; setTimeout(() => toast.textContent = '', 2500); });
+  } else {
+    toast.textContent = '請手動選取紀錄複製（本機環境無剪貼簿權限）';
+  }
+};
+
+// ===== Trip Countdown =====
+(function updateCountdown() {
+  const start = new Date('2026-12-18T00:00:00+09:00');
+  const now = new Date();
+  const diffDays = Math.ceil((start - now) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById('trip-countdown');
+  if (!el) return;
+  if (diffDays > 0) el.textContent = `距離出發還有 ${diffDays} 天`;
+  else if (diffDays >= -2) el.textContent = `旅程進行中（第 ${1 - diffDays} 天）`;
+})();
+
+// ===== Navigation =====
+window.switchView = function(viewId) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
+  document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${viewId}`));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  if (viewId === 'overview') {
+    initOverviewMap();
+    if (overviewMap) setTimeout(() => overviewMap.invalidateSize(), 60);
+  } else if (viewId === 'day1' || viewId === 'day2' || viewId === 'day3') {
+    const pane = document.getElementById(`pane-${viewId}`);
+    if (!pane || !pane.classList.contains('mobile-collapsed')) {
+      initDayMap(viewId);
+      if (dayMaps[viewId]) {
+        setTimeout(() => {
+          dayMaps[viewId].invalidateSize();
+          dayMaps[viewId].fitBounds(DAYS[viewId].zones[0].bounds, { padding: [24, 24] });
+        }, 60);
+      }
+    }
+  } else if (viewId === 'today') {
+    renderTodayView();
+  } else if (viewId === 'prep') {
+    renderRealLogSummary();
+  }
+};
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchView(tab.dataset.view));
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderTodayView();
+  fetchLiveWeather();
+});
+
+// ===== PWA Service Worker (Offline Support) =====
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
