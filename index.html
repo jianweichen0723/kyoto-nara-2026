@@ -610,6 +610,7 @@
     <nav class="nav-tabs" id="site-menu" aria-label="手冊目錄">
       <a class="nav-tab active" data-view="overview" href="#overview">總覽</a>
       <a class="nav-tab" data-view="today" href="#today">今日行程</a>
+      <a class="nav-tab" data-view="day1" data-daily-link href="#day1">每日路線</a>
       <a class="nav-tab" data-view="decision" href="#decision">行前決策</a>
       <a class="nav-tab" data-view="transit" href="#transit">交通總表</a>
       <a class="nav-tab" data-view="guide" href="#guide">指南・工具</a>
@@ -1009,6 +1010,7 @@
 <nav class="mobile-bottom-bar" aria-label="快捷工具列">
   <a class="mb-btn" data-view="overview" href="#overview"><span class="quick-icon" aria-hidden="true">▦</span>總覽</a>
   <a class="mb-btn" data-view="today" href="#today"><span class="quick-icon" aria-hidden="true">◷</span>今日</a>
+  <a class="mb-btn" data-view="day1" data-daily-link href="#day1"><span class="quick-icon" aria-hidden="true">☷</span>每日路線</a>
   <button class="mb-btn" data-view="guide" type="button" onclick="openQuickPhraseTab()"><span class="quick-icon icon-jp" aria-hidden="true">あ</span>日文卡</button>
   <button class="mb-btn" type="button" onclick="openBackToHotelCard()"><span class="quick-icon" aria-hidden="true">⌂</span>回飯店</button>
 </nav>
@@ -1912,7 +1914,7 @@ document.getElementById('overview-days').innerHTML = Object.entries(overviewDays
         <span class="ov-sub">${day.weekday.split('・')[0]}</span>
       </div>
       <div class="day-card-copy">
-        <h3 class="ov-route"><a class="day-card-link" href="#${key}">${title} <span aria-hidden="true">↗</span></a></h3>
+        <h3 class="ov-route"><a class="day-card-link" href="#${key}">${title} <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span></a></h3>
         <p class="ov-short-route">${day.shortRoute}</p>
         <p class="ov-spots">${day.spotsSummary}</p>
         <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
@@ -2543,6 +2545,8 @@ window.copyTripLog = function() {
 // ===== Navigation =====
 const viewIds = new Set([...document.querySelectorAll('.view-panel')].map(panel => panel.id.slice(5)));
 const defaultView = currentTripDay ? 'today' : 'overview';
+const dailyViews = new Set(Object.keys(overviewDays));
+let lastDailyView = currentTripDay || 'day1';
 const siteMenu = document.getElementById('site-menu');
 const menuToggle = document.getElementById('menu-toggle');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2565,7 +2569,13 @@ function showView(viewId, moveFocus = false) {
   if (!panel) return;
   const menuWasOpen = siteMenu.classList.contains('is-open');
   setMenu(false);
+  const isDailyView = dailyViews.has(viewId);
+  if (isDailyView) lastDailyView = viewId;
   document.querySelectorAll('nav [data-view]').forEach(control => {
+    if (control.hasAttribute('data-daily-link')) {
+      control.dataset.view = lastDailyView;
+      control.hash = lastDailyView;
+    }
     const active = control.dataset.view === viewId;
     control.classList.toggle('active', active);
     if (active) control.setAttribute('aria-current', 'page');
@@ -2581,7 +2591,7 @@ function showView(viewId, moveFocus = false) {
   if (viewId === 'overview') {
     initOverviewMap();
     if (overviewMap) setTimeout(() => overviewMap.invalidateSize(), 60);
-  } else if (viewId === 'day1' || viewId === 'day2' || viewId === 'day3') {
+  } else if (isDailyView) {
     const pane = document.getElementById(`pane-${viewId}`);
     if (!pane || !pane.classList.contains('mobile-collapsed')) {
       initDayMap(viewId);

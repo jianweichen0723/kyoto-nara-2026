@@ -110,7 +110,7 @@
 .day-card-copy { min-width: 0; }
 .ov-route { margin: 0 0 3px; font-size: clamp(16px, 1.65vw, 22px); line-height: 1.25; }
 .day-card-link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; }
-.day-card-link span { font: 700 14px var(--font-sans); color: var(--accent); white-space: nowrap; }
+.ov-route-action { font: 700 11.5px var(--font-sans); color: var(--accent); white-space: nowrap; }
 .day-card-link:hover { text-decoration-color: currentColor; }
 .ov-short-route, .ov-spots { margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.43; }
 .ov-short-route { color: var(--ink); font-weight: 700; }
@@ -276,7 +276,7 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .col-mid-head { flex-wrap: wrap; }
   .tl-row { grid-template-columns: 60px minmax(0, 1fr); }
   .mobile-bottom-bar {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     height: var(--quickbar-height);
     padding: 0 10px env(safe-area-inset-bottom, 0px);
     background: rgb(248 247 243 / 98%);
