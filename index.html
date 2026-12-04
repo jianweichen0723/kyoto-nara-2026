@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>京都・奈良 三日行前手冊｜2026/12/18–12/20</title>
-<meta name="theme-color" content="#F6F3EC">
+<meta name="theme-color" content="#F8F7F3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="京奈三日">
@@ -204,14 +204,6 @@
   .wx-rail-advice { font-size: 12px; color: var(--accent); font-weight: 500; margin-top: 3px; }
 
   /* ===== OVERVIEW: 3-Column Day Spread + Regional Map ===== */
-  .cover-top {
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: end;
-    padding-bottom: 22px; border-bottom: 1px solid var(--rule-dark);
-  }
-  .cover-meta { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
-  .cover-meta strong { color: var(--ink); }
-  .countdown-tag { color: var(--accent); font-weight: 700; margin-left: 8px; }
-
   .overview-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule-dark); }
   .ov-day-col {
     padding: 22px 24px 24px 0; border-right: 1px solid var(--rule);
@@ -490,7 +482,6 @@
     background: var(--bg); color: var(--ink); padding: 36px 24px;
     flex-direction: column; justify-content: center; align-items: center; text-align: center;
   }
-  .show-overlay.open { display: flex; }
   .show-close { position: fixed; top: 18px; right: 22px; font-size: 14px; font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
   .show-ctx { font-size: 13.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 16px; }
   .show-jp { font-family: var(--font-serif); font-size: clamp(26px, 6vw, 52px); font-weight: 700; line-height: 1.4; max-width: 900px; margin: 0 0 18px; }
@@ -574,7 +565,7 @@
     .nav-tabs { width: 100%; gap: 15px; }
     .nav-tab { padding: 9px 2px; font-size: 13px; }
     .main-wrap { padding: 16px 14px 72px; }
-    .cover-top, .overview-3col, .decision-grid { grid-template-columns: 1fr; gap: 16px; }
+    .overview-3col, .decision-grid { grid-template-columns: 1fr; gap: 16px; }
     .ov-day-col, .dec-cell { padding: 14px 0 !important; border-right: none; border-bottom: 1px solid var(--rule); }
     /* Mobile Day View: Compact header -> Map toggle (default collapsed) -> Timeline FIRST -> Notes below! */
     .day-3col { display: flex; flex-direction: column; gap: 10px; }
@@ -602,25 +593,27 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
+<link rel="stylesheet" href="./travel-ui.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand">
-      <span class="brand-title">京都・奈良 三日行程</span>
-      <span class="brand-date">2026/12/18–20</span>
-    </div>
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-view="today">今日行程</button>
-      <button class="nav-tab" data-view="overview">總覽</button>
-      <button class="nav-tab" data-view="decision">行前決策</button>
-      <button class="nav-tab" data-view="day1">12/18</button>
-      <button class="nav-tab" data-view="day2">12/19</button>
-      <button class="nav-tab" data-view="day3">12/20</button>
-      <button class="nav-tab" data-view="transit">交通總表</button>
-      <button class="nav-tab" data-view="guide">指南・工具</button>
-      <button class="nav-tab" data-view="prep">清單・實走</button>
+    <a class="brand" href="#overview" aria-label="京都・奈良總覽">
+      <img class="brand-mark" src="./icon.svg" alt="" width="34" height="34">
+      <span class="brand-title">京都・奈良</span>
+      <span class="brand-date">2026.12</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-lines" aria-hidden="true"></span> 目錄
+    </button>
+    <nav class="nav-tabs" id="site-menu" aria-label="手冊目錄">
+      <a class="nav-tab active" data-view="overview" href="#overview">總覽</a>
+      <a class="nav-tab" data-view="today" href="#today">今日行程</a>
+      <a class="nav-tab" data-view="decision" href="#decision">行前決策</a>
+      <a class="nav-tab" data-view="transit" href="#transit">交通總表</a>
+      <a class="nav-tab" data-view="guide" href="#guide">指南・工具</a>
+      <a class="nav-tab" data-view="prep" href="#prep">清單・實走</a>
     </nav>
   </div>
 </header>
@@ -628,38 +621,69 @@
 <main class="main-wrap">
 
   <!-- ==================== VIEW: TODAY (On-the-Go First Screen) ==================== -->
-  <section id="view-today" class="view-panel active">
+  <section id="view-today" class="view-panel">
     <div class="today-topbar">
       <div>
-        <div class="kicker">行中模式・首屏看下一步</div>
-        <div class="today-day-switch" id="today-day-switch">
-          <button class="tday-btn active" data-tkey="day1">12/18（五）東山</button>
-          <button class="tday-btn" data-tkey="day2">12/19（六）嵐山・北區</button>
-          <button class="tday-btn" data-tkey="day3">12/20（日）稻荷・奈良</button>
+        <h1 class="view-title">今日行程</h1>
+        <div class="today-day-switch" id="today-day-switch" role="group" aria-label="選擇行程日期">
+          <button class="tday-btn active" data-tkey="day1"><strong>12/18</strong><span>東山</span></button>
+          <button class="tday-btn" data-tkey="day2"><strong>12/19</strong><span>嵐山・北區</span></button>
+          <button class="tday-btn" data-tkey="day3"><strong>12/20</strong><span>稻荷・奈良</span></button>
         </div>
       </div>
-      <div style="font-size:12.5px;color:var(--muted);" id="today-status-right"></div>
+      <div style="font-size:12.5px;color:var(--muted);" id="today-status-right" aria-live="polite"></div>
     </div>
     <div id="today-body" class="today-3col"></div>
   </section>
 
   <!-- ==================== VIEW: OVERVIEW ==================== -->
-  <section id="view-overview" class="view-panel">
-    <div class="cover-top">
-      <div>
-        <div class="kicker">行前簡報 ＆ 互動式旅行筆記</div>
-        <h1 class="display-h1">一天一個方向：東、西北、南，不走回頭路</h1>
-        <div id="cover-transit-strip" class="gm-strip" style="margin-top:14px;"></div>
+  <section id="view-overview" class="view-panel active">
+    <div class="overview-spread">
+      <div class="overview-content">
+        <div class="trip-masthead">
+          <div>
+            <p class="trip-edition"><time datetime="2026-12-18">2026.12.18</time><span aria-hidden="true">—</span><time datetime="2026-12-20">12.20</time><span class="trip-countdown" id="trip-countdown"></span></p>
+            <h1 class="trip-title">京都・奈良<span>三日行程</span></h1>
+          </div>
+          <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="trip-facts">
+          <div class="trip-hotel"><dt>住宿</dt><dd><button type="button" onclick="openBackToHotelCard()">Tabist Kiki Hotel Kyoto Sanjo Takakura <span aria-hidden="true">↗</span></button><span class="fact-note">三條高倉・入住前可寄放行李</span></dd></div>
+          <div class="trip-fare"><dt>交通</dt><dd><a href="#transit">11 段・¥3,820／人 <span aria-hidden="true">↗</span></a><span class="fact-note">阪急指定席另加 ¥500</span></dd></div>
+        </dl>
+        <div class="section-head">
+          <h2>三日路線</h2>
+          <span id="wx-status-line" class="overview-weather">讀取天氣預報…</span>
+        </div>
+        <div id="overview-days" class="overview-3col"></div>
+        <nav class="overview-index" aria-label="行程資料">
+          <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
+          <a href="#transit">交通總表 <span aria-hidden="true">↗</span></a>
+          <a href="#guide">指南・工具 <span aria-hidden="true">↗</span></a>
+          <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
+        </nav>
       </div>
-      <div class="cover-meta">
-        <div><strong>日期</strong>　2026/12/18（五）– 12/20（日）<span id="trip-countdown" class="countdown-tag"></span></div>
-        <div><strong>住宿</strong>　Tabist Kiki Hotel Kyoto Sanjo Takakura（三條高倉，入住前可免費寄放行李）</div>
-        <div><strong>交通</strong>　三天共 11 段車・合計 <strong>3,820 日圓</strong>（阪急可選加 ¥500 訂 PRiVACE 指定席）</div>
-        <div><strong>天氣</strong>　<span id="wx-status-line">正在確認天氣預報狀態…</span></div>
+      <div class="trip-photo-rail">
+        <figure class="trip-cover-photo">
+          <img src="./kyoto-higashiyama.webp" alt="從京都東山街道望向八坂塔" width="853" height="1280" decoding="async">
+          <figcaption>八坂塔，東山</figcaption>
+        </figure>
+        <div class="trip-photo-strip">
+          <figure class="day-photo">
+            <img src="./kyoto-kamogawa.webp" alt="" width="473" height="580" decoding="async" loading="lazy">
+            <figcaption>鴨川</figcaption>
+          </figure>
+          <figure class="day-photo">
+            <img src="./kyoto-arashiyama.webp" alt="" width="402" height="580" decoding="async" loading="lazy">
+            <figcaption>嵐山竹林</figcaption>
+          </figure>
+          <figure class="day-photo">
+            <img src="./kyoto-station.webp" alt="" width="560" height="373" decoding="async" loading="lazy">
+            <figcaption>京都塔</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
-
-    <div id="overview-days" class="overview-3col"></div>
 
     <div class="overview-map-3col">
       <div>
@@ -668,11 +692,6 @@
         <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">
           遠近和車程不成正比。嵐山最遠（8 公里），但搭阪急只要 21 分，比市區搭公車去金閣寺還快又準點。
         </p>
-        <hr class="rule-hair">
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
-          <button class="link-ul accent" onclick="switchView('decision')">出發前先跟旅伴對齊 4 件事 →</button>
-          <button class="link-ul" onclick="switchView('guide')">27 吋行李・訂位與日文指差卡 →</button>
-        </div>
       </div>
       <div id="overview-region-list" class="region-list"></div>
       <div>
@@ -690,8 +709,8 @@
   <section id="view-decision" class="view-panel">
     <div class="decision-head">
       <div>
-        <div class="kicker">出發前要決定的事・旅伴對齊一頁版</div>
-        <h1 class="display-h1">行前先講好這四件事，現場零爭執</h1>
+        <div class="kicker">與旅伴確認</div>
+        <h1 class="display-h1">行前決策</h1>
       </div>
       <div class="no-print" style="display:flex;gap:14px;align-items:center;">
         <button class="btn-outline-line" onclick="window.print()">列印／存成一頁 PDF</button>
@@ -988,19 +1007,21 @@
 
 <!-- Mobile Sticky Bottom Action Bar (390px ergonomic) -->
 <nav class="mobile-bottom-bar" aria-label="快捷工具列">
-  <button class="mb-btn accent" onclick="switchView('today')">今日行程</button>
-  <button class="mb-btn" onclick="openQuickPhraseTab()">日文卡</button>
-  <button class="mb-btn" onclick="openBackToHotelCard()">回飯店</button>
+  <a class="mb-btn" data-view="overview" href="#overview"><span class="quick-icon" aria-hidden="true">▦</span>總覽</a>
+  <a class="mb-btn" data-view="today" href="#today"><span class="quick-icon" aria-hidden="true">◷</span>今日</a>
+  <button class="mb-btn" data-view="guide" type="button" onclick="openQuickPhraseTab()"><span class="quick-icon icon-jp" aria-hidden="true">あ</span>日文卡</button>
+  <button class="mb-btn" type="button" onclick="openBackToHotelCard()"><span class="quick-icon" aria-hidden="true">⌂</span>回飯店</button>
 </nav>
 
-<!-- Fullscreen Japanese Point-and-Show Overlay -->
-<div id="show-overlay" class="show-overlay" onclick="closeShowCard()">
-  <button class="show-close" onclick="closeShowCard()">關閉 ✕</button>
-  <div id="show-ctx" class="show-ctx"></div>
-  <div id="show-jp" class="show-jp"></div>
-  <div id="show-zh" class="show-zh"></div>
-  <div id="show-extra" class="show-extra" onclick="event.stopPropagation()"></div>
-</div>
+<dialog id="show-overlay" class="show-overlay" aria-labelledby="show-ctx" aria-describedby="show-jp">
+  <button type="button" class="show-close" onclick="closeShowCard()" autofocus>關閉 <span aria-hidden="true">✕</span></button>
+  <div class="show-content">
+    <div id="show-ctx" class="show-ctx"></div>
+    <div id="show-jp" class="show-jp" lang="ja"></div>
+    <div id="show-zh" class="show-zh"></div>
+    <div id="show-extra" class="show-extra"></div>
+  </div>
+</dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -1504,7 +1525,9 @@ window.setStopStatus = function(ev, dayKey, itemId, newStatus) {
   tripLog[itemId] = cur;
   saveTripLog();
   refreshStopUI(dayKey, itemId);
-  renderTodayView();
+  const advancedInToday = !ev;
+  renderTodayView(advancedInToday);
+  if (advancedInToday) document.querySelector('.next-title').focus({ preventScroll: true });
   renderRealLogSummary();
 };
 
@@ -1634,10 +1657,11 @@ function renderWeatherAll() {
   const liveCount = states.filter(s => s === 'live').length;
   const statusEl = document.getElementById('wx-status-line');
   if (statusEl) {
-    if (liveCount === 3) statusEl.textContent = `三天皆為 Open-Meteo 即時預報（${weatherState.day1.updatedAt} 更新）`;
-    else if (liveCount > 0) statusEl.textContent = `已更新 ${liveCount}/3 天即時預報（其餘日期尚無預報，已明確標示）`;
-    else if (states.every(s => s === 'offline')) statusEl.textContent = `離線狀態：目前顯示 12 月冬季穿搭提醒，連線後自動抓預報`;
-    else statusEl.textContent = `目前尚未進入完整預報區間，各日已標示狀態`;
+    const firstForecast = Object.values(weatherState).find(w => w.state === 'live');
+    if (liveCount === 3) statusEl.textContent = `天氣預報 · ${firstForecast.updatedAt} 更新`;
+    else if (liveCount > 0) statusEl.textContent = `${liveCount}/3 天有預報 · ${firstForecast.updatedAt} 更新`;
+    else if (states.every(s => s === 'offline')) statusEl.textContent = `離線 · 顯示冬季穿搭提醒`;
+    else statusEl.textContent = `旅遊日期尚無有效預報`;
   }
 
   ['day1','day2','day3'].forEach(k => {
@@ -1645,7 +1669,7 @@ function renderWeatherAll() {
     const fmt = formatDayWeather(w);
     const ovEl = document.getElementById(`wx-ov-${k}`);
     if (ovEl) {
-      ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}<span class="wx-status-tag ${fmt.statusCls}">[${fmt.statusTag}]</span>`;
+      ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}`;
     }
     const railEl = document.getElementById(`wx-rail-${k}`);
     if (railEl) {
@@ -1710,16 +1734,18 @@ async function fetchLiveWeather() {
 // ============================================================================
 // TODAY VIEW (Instant Next-Step Hero for 390px Phone & Offline Use)
 // ============================================================================
-let activeTodayKey = (function detectTripDay() {
-  const iso = new Date().toISOString().slice(0, 10);
-  if (iso === '2026-12-19') return 'day2';
-  if (iso === '2026-12-20') return 'day3';
-  return 'day1';
-})();
+const japanDateFormat = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+const tripDateKeys = { '2026-12-18': 'day1', '2026-12-19': 'day2', '2026-12-20': 'day3' };
+const currentTripDay = tripDateKeys[japanDateFormat.format(new Date())];
+let activeTodayKey = currentTripDay || 'day1';
 
-function renderTodayView() {
+function renderTodayView(animateNext = false) {
   document.querySelectorAll('#today-day-switch .tday-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.tkey === activeTodayKey);
+    const active = b.dataset.tkey === activeTodayKey;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-pressed', String(active));
   });
   const d = DAYS[activeTodayKey];
   const wx = formatDayWeather(weatherState[activeTodayKey]);
@@ -1733,38 +1759,39 @@ function renderTodayView() {
   const cur = d.items[nextIdx];
   const upcoming = d.items.slice(nextIdx + 1, nextIdx + 4);
 
+  const weatherLabel = wx.statusCls === 'live' ? `${wx.tempShort} · ${wx.statusTag}` : wx.statusTag;
   document.getElementById('today-status-right').innerHTML =
-    `已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''} · ${wx.tempShort}（${wx.statusTag}）`;
+    `已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''} · ${weatherLabel}`;
 
   const stripHtml = cur.tokens ? `<div class="gm-strip" style="margin:10px 0;">${renderStrip(cur.tokens)}</div>` : '';
   const curLog = getStopLog(cur.id);
 
   const upcomingHtml = upcoming.length ? upcoming.map(it => `
-    <div class="upnext-row" onclick="jumpToDayStop('${d.id}','${it.id}')">
-      <div class="upnext-time">${it.time}</div>
-      <div class="upnext-title">${it.title}</div>
-      <div class="upnext-meta">${it.latest || it.meta}</div>
-    </div>
+    <button type="button" class="upnext-row" onclick="jumpToDayStop('${d.id}','${it.id}')">
+      <span class="upnext-time">${it.time}</span>
+      <span class="upnext-title">${it.title}</span>
+      <span class="upnext-meta">${it.latest || it.meta}</span>
+    </button>
   `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程，辛苦了！需要回飯店可點右下角或底部「回飯店」。</p>`;
 
   document.getElementById('today-body').innerHTML = `
     <!-- Column 1: Next Step Hero (Visible immediately above the fold on 390px!) -->
-    <div class="today-c1">
-      <div class="kicker">${allDone ? '本日行程皆已標記完成' : `下一步（第 ${nextIdx + 1} / ${d.items.length} 段）`}</div>
+    <div class="today-c1${animateNext ? ' next-updated' : ''}">
+      <div class="kicker">${allDone ? '本日已全部記錄' : `下一站・第 ${nextIdx + 1} 段`}</div>
       <div class="next-time-big">${cur.time}</div>
-      <h1 class="next-title">${cur.title}</h1>
+      <h2 class="next-title" tabindex="-1">${cur.title}</h2>
       ${stripHtml}
-      <div class="next-deadline">最晚掌握時間：<strong>${cur.latest || cur.time}</strong></div>
+      <div class="next-deadline">時間提醒 <strong>${cur.latest || cur.time}</strong></div>
       <p style="font-size:13.5px;color:var(--muted);margin:0;">${cur.desc}</p>
       <div class="next-actions">
         <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener">Google Maps 導航 ↗</a>
-        <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'標記已去 → 進下一站'}</button>
+        <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'已去・下一站'}</button>
         <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
         ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
         ${cur.extraUrl ? `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>` : ''}
       </div>
       <div class="next-backup">
-        <div class="next-backup-lbl">錯過／現場備案怎麼辦</div>
+        <div class="next-backup-lbl">錯過時的備案</div>
         <div>${cur.backup || d.notes[0]}</div>
       </div>
     </div>
@@ -1773,7 +1800,7 @@ function renderTodayView() {
     <div class="today-c2">
       <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--rule-dark);">
         <strong style="font-size:13.5px;">接下來行程</strong>
-        <button class="link-ul" onclick="switchView('${d.id}')">看當日完整時刻與地圖 →</button>
+        <button class="link-ul" onclick="switchView('${d.id}')">完整時刻與地圖 →</button>
       </div>
       ${upcomingHtml}
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);">
@@ -1811,8 +1838,9 @@ function renderTodayView() {
 
 document.querySelectorAll('#today-day-switch .tday-btn').forEach(btn => {
   btn.addEventListener('click', () => {
+    if (activeTodayKey === btn.dataset.tkey) return;
     activeTodayKey = btn.dataset.tkey;
-    renderTodayView();
+    renderTodayView(true);
   });
 });
 
@@ -1823,7 +1851,7 @@ window.jumpToDayStop = function(dayKey, itemId) {
     setTimeout(() => {
       highlightRow(dayKey, idx, true);
       if (dayMaps[dayKey] && dayMarkers[dayKey] && dayMarkers[dayKey][idx]) {
-        dayMaps[dayKey].flyTo(dayMarkers[dayKey][idx].getLatLng(), 15, { duration: 0.4 });
+        dayMaps[dayKey].flyTo(dayMarkers[dayKey][idx].getLatLng(), 15, { animate: !reduceMotion.matches, duration: 0.4 });
       }
     }, 100);
   }
@@ -1869,38 +1897,32 @@ renderDecisions();
 // ============================================================================
 // OVERVIEW & OFFLINE SVG SCHEMATIC RENDERER
 // ============================================================================
-document.getElementById('cover-transit-strip').innerHTML = renderStrip([
-  { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急京都・嵐山線', pillBg:'#7A1C3A' },
-  { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線', pillBg:'#E03C31' },
-  { type:'bus', label:'市公車 206・59・205' },
-  { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電', pillBg:'#6B2D8B' },
-  { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線', pillBg:'#1E8E3E' },
-  { type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' },
-  { type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵急行・特急', kintetsu:true },
-], 'dot');
+const overviewDays = {
+  day1: '東山・祇園',
+  day2: '嵐山・京都北區',
+  day3: '伏見稻荷・奈良',
+};
 
-document.getElementById('overview-days').innerHTML = ['day1','day2','day3'].map(k => {
-  const d = DAYS[k];
+document.getElementById('overview-days').innerHTML = Object.entries(overviewDays).map(([key, title]) => {
+  const day = DAYS[key];
   return `
-    <div class="ov-day-col">
-      <div>
-        <div class="ov-date-row">
-          <span class="ov-date">${d.date}</span>
-          <span class="ov-sub">${d.weekday}</span>
-        </div>
-        <h3 class="ov-route">${d.shortRoute}</h3>
-        <p class="ov-spots">${d.spotsSummary}</p>
-        <div class="gm-strip">${renderStrip(d.overviewTokens)}</div>
-        <div id="wx-ov-${d.id}" class="wx-inline">讀取天氣預報狀態…</div>
+    <article class="ov-day-col ${key}">
+      <div class="ov-date-row">
+        <span class="ov-date">${day.date}</span>
+        <span class="ov-sub">${day.weekday.split('・')[0]}</span>
+      </div>
+      <div class="day-card-copy">
+        <h3 class="ov-route"><a class="day-card-link" href="#${key}">${title} <span aria-hidden="true">↗</span></a></h3>
+        <p class="ov-short-route">${day.shortRoute}</p>
+        <p class="ov-spots">${day.spotsSummary}</p>
+        <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
       </div>
       <div class="ov-foot">
-        <div>
-          <div><strong>${d.departLabel}</strong> · ${d.ridesLabel}</div>
-          <div class="ov-key">${d.keyTime}</div>
-        </div>
-        <button class="link-ul" onclick="switchView('${d.id}')">當日路線 →</button>
+        <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
+        <div class="ov-key">${day.keyTime}</div>
+        <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
       </div>
-    </div>`;
+    </article>`;
 }).join('');
 
 document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map((r, i) => `
@@ -2020,7 +2042,7 @@ function buildDayView(dayKey) {
     const numPrefix = (it.pin && it.pin !== 'S') ? `<span class="tl-num">${it.pin}</span>` : '';
     const stripHtml = it.tokens ? `<div class="gm-strip">${renderStrip(it.tokens)}</div>` : '';
     const detailBtn = it.details
-      ? `<button class="detail-toggle" onclick="toggleStepDetail(event, 'det-${dayKey}-${idx}', this)">▸ ${it.detailLabel || '實戰細節'}</button>`
+      ? `<button class="detail-toggle" aria-expanded="false" aria-controls="det-${dayKey}-${idx}" onclick="toggleStepDetail(event, 'det-${dayKey}-${idx}', this)">▸ ${it.detailLabel || '實戰細節'}</button>`
       : '';
     const detailPanel = it.details
       ? `<div class="detail-panel" id="det-${dayKey}-${idx}" onclick="event.stopPropagation()"><ul>${it.details.map(x => `<li>${x}</li>`).join('')}</ul></div>`
@@ -2060,7 +2082,14 @@ function buildDayView(dayKey) {
   const notesHtml = d.notes.map(n => `<p class="note-item">${n}</p>`).join('');
   const isMobileInit = (typeof window !== 'undefined' && window.innerWidth <= 860);
 
+  const dates = Object.entries(overviewDays).map(([id, title]) =>
+    `<a href="#${id}" ${id === dayKey ? 'aria-current="page"' : ''}>
+      <strong>${DAYS[id].date}</strong><span>${title}</span>
+    </a>`
+  ).join('');
+
   container.innerHTML = `
+    <nav class="daily-nav" aria-label="切換每日行程">${dates}</nav>
     <div class="day-3col">
       <aside class="col-left">
         <div class="kicker">${d.kicker}</div>
@@ -2073,8 +2102,8 @@ function buildDayView(dayKey) {
           <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
         </div>
         <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
-        <button class="mobile-map-toggle" onclick="toggleMobileMap('${dayKey}', this)">
-          <span>${isMobileInit ? '展開互動地圖（預設收起省空間）' : '收合互動地圖'}</span><span style="color:var(--accent);">地圖 ↕</span>
+        <button class="mobile-map-toggle" aria-expanded="${!isMobileInit}" aria-controls="pane-${dayKey}" onclick="toggleMobileMap('${dayKey}')">
+          <span>${isMobileInit ? '展開互動地圖' : '收合互動地圖'}</span><span aria-hidden="true">⌄</span>
         </button>
         <div class="zone-nav-label">地圖分區聚焦（同步跳轉時刻）</div>
         <div class="zone-list">${zonesHtml}</div>
@@ -2087,7 +2116,7 @@ function buildDayView(dayKey) {
       <div class="col-mid">
         <div class="col-mid-head">
           <strong>逐段時刻與實走筆記</strong>
-          <span>可標記「已去／略過」同步推進今日行程首屏</span>
+          <span>依日本時間</span>
         </div>
         <div class="timeline">${itemsHtml}</div>
       </div>
@@ -2123,6 +2152,7 @@ window.toggleStepDetail = function(ev, panelId, btn) {
   const el = document.getElementById(panelId);
   if (!el) return;
   const open = el.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(open));
   btn.textContent = (open ? '▾ ' : '▸ ') + btn.textContent.slice(2);
 };
 
@@ -2174,7 +2204,7 @@ function highlightRow(dayKey, idx, shouldScroll = false) {
   const row = document.getElementById(`row-${dayKey}-${idx}`);
   if (row) {
     row.classList.add('is-active');
-    if (shouldScroll) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (shouldScroll) row.scrollIntoView({ behavior: reduceMotion.matches ? 'instant' : 'smooth', block: 'start' });
   }
 }
 
@@ -2185,10 +2215,9 @@ window.focusDayItem = function(dayKey, idx) {
   if (map && m) {
     const pane = document.getElementById(`pane-${dayKey}`);
     if (pane && pane.classList.contains('mobile-collapsed')) {
-      pane.classList.remove('mobile-collapsed');
-      setTimeout(() => map.invalidateSize(), 60);
+      toggleMobileMap(dayKey);
     }
-    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), { duration: 0.45 });
+    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: !reduceMotion.matches, duration: 0.45 });
     m.openPopup();
   }
 };
@@ -2200,20 +2229,22 @@ window.selectZone = function(dayKey, zoneId) {
     b.classList.toggle('active', b.dataset.zone === z.id);
   });
   if (dayMaps[dayKey]) {
-    dayMaps[dayKey].fitBounds(z.bounds, { padding: [24, 24], animate: true });
+    dayMaps[dayKey].fitBounds(z.bounds, { padding: [24, 24], animate: !reduceMotion.matches });
   }
   if (z.id === 'all') {
     document.querySelectorAll(`#view-${dayKey} .tl-row`).forEach(el => el.classList.remove('is-active'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
   } else if (typeof z.firstIdx === 'number') {
     highlightRow(dayKey, z.firstIdx, true);
   }
 };
 
-window.toggleMobileMap = function(dayKey, btn) {
+window.toggleMobileMap = function(dayKey) {
   const pane = document.getElementById(`pane-${dayKey}`);
   const collapsed = pane.classList.toggle('mobile-collapsed');
-  if (btn) btn.querySelector('span').textContent = collapsed ? '展開互動地圖（預設收起省空間）' : '收合互動地圖';
+  const button = document.querySelector(`#view-${dayKey} .mobile-map-toggle`);
+  button.setAttribute('aria-expanded', String(!collapsed));
+  button.firstElementChild.textContent = collapsed ? '展開互動地圖' : '收合互動地圖';
   if (!collapsed) {
     initDayMap(dayKey);
     if (dayMaps[dayKey]) setTimeout(() => dayMaps[dayKey].invalidateSize(), 60);
@@ -2259,7 +2290,7 @@ function initOverviewMap() {
 window.focusOverviewRegion = function(idx) {
   if (!overviewMap) return;
   const r = OVERVIEW_REGIONS[idx];
-  overviewMap.flyTo([r.lat, r.lon], r.nara ? 14 : 13, { duration: 0.5 });
+  overviewMap.flyTo([r.lat, r.lon], r.nara ? 14 : 13, { animate: !reduceMotion.matches, duration: 0.5 });
   if (overviewMarkers[idx]) overviewMarkers[idx].openPopup();
 };
 window.resetOverviewMap = function() {
@@ -2285,14 +2316,14 @@ function renderPhrases() {
     const jpText = p.jp(partySize);
     const zhText = typeof p.zh === 'function' ? p.zh(partySize) : p.zh;
     return `
-      <div class="phrase-row" onclick="openShowCard(${idx})">
-        <div class="phrase-top">
+      <button type="button" class="phrase-row" onclick="openShowCard(${idx})" aria-haspopup="dialog">
+        <span class="phrase-top">
           <span class="phrase-label">${p.label}</span>
-          <span class="phrase-open-hint">點此放大 ↗</span>
-        </div>
-        <div class="phrase-jp">${jpText}</div>
-        <div class="phrase-zh">${zhText}</div>
-      </div>`;
+          <span class="phrase-open-hint">放大 ↗</span>
+        </span>
+        <span class="phrase-jp" lang="ja">${jpText}</span>
+        <span class="phrase-zh">${zhText}</span>
+      </button>`;
   }).join('');
 }
 renderPhrases();
@@ -2317,7 +2348,8 @@ window.openShowCard = function(idx) {
   } else {
     ex.innerHTML = '';
   }
-  document.getElementById('show-overlay').classList.add('open');
+  const dialog = document.getElementById('show-overlay');
+  if (!dialog.open) dialog.showModal();
 };
 window.openBackToHotelCard = function() { openShowCard(1); };
 window.openQuickPhraseTab = function() {
@@ -2325,9 +2357,8 @@ window.openQuickPhraseTab = function() {
   document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]').click();
 };
 window.closeShowCard = function() {
-  document.getElementById('show-overlay').classList.remove('open');
+  document.getElementById('show-overlay').close();
 };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeShowCard(); });
 
 // Currency converter
 const jpyIn = document.getElementById('jpy-in');
@@ -2501,20 +2532,51 @@ window.copyTripLog = function() {
 
 // ===== Trip Countdown =====
 (function updateCountdown() {
-  const start = new Date('2026-12-18T00:00:00+09:00');
-  const now = new Date();
-  const diffDays = Math.ceil((start - now) / (1000 * 60 * 60 * 24));
-  const el = document.getElementById('trip-countdown');
-  if (!el) return;
-  if (diffDays > 0) el.textContent = `距離出發還有 ${diffDays} 天`;
-  else if (diffDays >= -2) el.textContent = `旅程進行中（第 ${1 - diffDays} 天）`;
+  const date = japanDateFormat.format(new Date());
+  const daysUntil = Math.round((Date.parse('2026-12-18') - Date.parse(date)) / 86400000);
+  const countdown = document.getElementById('trip-countdown');
+  countdown.textContent = daysUntil > 0
+    ? `還有 ${daysUntil} 天`
+    : currentTripDay ? `旅程第 ${1 - daysUntil} 天` : '12/18–20';
 })();
 
 // ===== Navigation =====
-window.switchView = function(viewId) {
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === viewId));
-  document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${viewId}`));
+const viewIds = new Set([...document.querySelectorAll('.view-panel')].map(panel => panel.id.slice(5)));
+const defaultView = currentTripDay ? 'today' : 'overview';
+const siteMenu = document.getElementById('site-menu');
+const menuToggle = document.getElementById('menu-toggle');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function setMenu(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  siteMenu.classList.toggle('is-open', open);
+}
+
+menuToggle.addEventListener('click', () => setMenu(!siteMenu.classList.contains('is-open')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteMenu.classList.contains('is-open')) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+
+function showView(viewId, moveFocus = false) {
+  const panel = document.getElementById(`view-${viewId}`);
+  if (!panel) return;
+  const menuWasOpen = siteMenu.classList.contains('is-open');
+  setMenu(false);
+  document.querySelectorAll('nav [data-view]').forEach(control => {
+    const active = control.dataset.view === viewId;
+    control.classList.toggle('active', active);
+    if (active) control.setAttribute('aria-current', 'page');
+    else control.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.view-panel').forEach(view => view.classList.toggle('active', view === panel));
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (moveFocus || menuWasOpen) {
+    panel.tabIndex = -1;
+    panel.focus({ preventScroll: true });
+  }
 
   if (viewId === 'overview') {
     initOverviewMap();
@@ -2535,14 +2597,32 @@ window.switchView = function(viewId) {
   } else if (viewId === 'prep') {
     renderRealLogSummary();
   }
+}
+
+function viewFromHash() {
+  const view = location.hash.slice(1);
+  return viewIds.has(view) ? view : defaultView;
+}
+
+window.switchView = function(viewId) {
+  if (!viewIds.has(viewId)) return;
+  if (location.hash !== `#${viewId}`) history.pushState(null, '', `#${viewId}`);
+  showView(viewId);
 };
 
-document.querySelectorAll('.nav-tab').forEach(tab => {
-  tab.addEventListener('click', () => switchView(tab.dataset.view));
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !viewIds.has(link.hash.slice(1)) || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const viewId = link.hash.slice(1);
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  showView(viewId, true);
 });
+window.addEventListener('popstate', () => showView(viewFromHash()));
 
 window.addEventListener('DOMContentLoaded', () => {
-  renderTodayView();
+  showView(viewFromHash());
   fetchLiveWeather();
 });
 
