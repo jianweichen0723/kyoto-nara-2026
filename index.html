@@ -663,6 +663,7 @@
       <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
       <a href="#transit">全程交通總表 <span aria-hidden="true">↗</span></a>
       <a href="#guide">指南・日文指差卡・匯率 <span aria-hidden="true">↗</span></a>
+      <a href="#guide" onclick="event.preventDefault();openTaxGuideTab();">2026 新制退稅指南 <span aria-hidden="true">↗</span></a>
       <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
     </nav>
 
@@ -1001,9 +1002,10 @@
   <!-- ==================== VIEW: GUIDE & TOOLS ==================== -->
   <section id="view-guide" class="view-panel">
     <div class="kicker">現場助手 ＆ 實戰指南</div>
-    <h1 class="display-h1" style="margin-bottom:14px;">三城指差大字卡、匯率、雨備與 27 吋行李全線攻略</h1>
+    <h1 class="display-h1" style="margin-bottom:14px;">三城指差大字卡、匯率、2026 新制退稅與 27 吋行李攻略</h1>
     <div class="inline-tabs" id="guide-sub-tabs">
       <button class="inline-tab active" data-sub="tools-sub">隨身工具（日文大字卡・匯率・美食・雨備）</button>
+      <button class="inline-tab" data-sub="tax-sub">2026 新制退稅指南（J-TaxRefund・JPrefund・KIX）</button>
       <button class="inline-tab" data-sub="luggage-sub">27 吋行李・訂位・神戶／大阪／京奈乘車攻略</button>
     </div>
 
@@ -1050,7 +1052,8 @@
           </div>
           <div class="tax-note">
             <strong>2026/11/1 起日本免稅新制（先付含稅、出境退稅）</strong><br>
-            同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅約 ¥5,500）即可適用；新制改為<strong>店內先付含稅價</strong>，12/21 於關西機場第 1 航廈出境時經海關確認後退稅。購物務必隨身帶<strong>護照正本</strong>，並搭 07:48 Haruka 9 預留海關確認時間。
+            同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅 ¥5,500）即可適用；新制<strong>取消消耗品密封袋與 50 萬上限</strong>，但改為<strong>店內先付含稅價 → 線上平台登記 → 12/21 關西機場 T1 4F 先海關確認再託運行李</strong>。<br>
+            <button type="button" class="link-ul accent" style="margin-top:6px;" onclick="openTaxGuideTab()">看 J-TaxRefund・JPrefund・KIX 完整退稅流程 →</button>
           </div>
         </div>
         <div class="ed-block">
@@ -1085,7 +1088,106 @@
       </div>
     </div>
 
-    <!-- Sub-panel B: Luggage & Transit Guide -->
+    <!-- Sub-panel B: 2026 Japan New Tax-Free Refund Guide -->
+    <div id="sub-tax-sub" class="spread-3col" style="display:none;">
+      <div class="spread-col">
+        <div class="spread-kicker">01｜出發前先註冊（台灣先辦最順！）</div>
+        <h2 class="spread-title">2026/11 新制變革 ＆ 兩大退稅平台</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>2026/11/1 起「リファンド方式」三大重點</span><span class="ed-tag">必讀</span></div>
+          <ul class="ed-list">
+            <li><strong>先付含稅、出境退稅</strong>：同店同日滿<strong>未稅 ¥5,000</strong>（10% 含稅 ¥5,500），結帳先刷含稅全額，出境經海關確認後由平台退款（會扣少量手續費）。</li>
+            <li><strong>取消透明密封袋</strong>：藥妝／食品不再需要封死密封袋，行李好收許多（但仍須完整帶出境，不可在日本拆用）。</li>
+            <li><strong>取消 50 萬上限＆合併計算</strong>：一般品（衣鞋電器）與消耗品（藥妝零食）直接合併計算，不再分開算門檻。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>出發前必備資料（避免海外收不到 OTP！）</span><span class="ed-tag">行前準備</span></div>
+          <ul class="ed-list">
+            <li><strong>護照英文姓名</strong>、可收信 <strong>Email</strong>、<strong>英文地址</strong>、以及<strong>先在台灣綁好收款信用卡</strong>（免得在日本漫遊收不到銀行 3D 驗證簡訊）。</li>
+            <li><strong>英文地址怎麼查</strong>：直接用中華郵政「中文地址英譯」貼上即可。</li>
+          </ul>
+          <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="link-ul accent" href="https://www.post.gov.tw/post/internet/Postal/index.jsp?ID=207" target="_blank" rel="noopener">中華郵政地址英譯 ↗</a>
+          </div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>平台 A｜J-TaxRefund（J&amp;J）</span><span class="ed-tag">登入 ID 寄信箱</span></div>
+          <ul class="ed-list">
+            <li>打開 <strong>j-taxrefund.com</strong> → Email 註冊 → <strong>到信箱收「登入 ID」</strong>（收不到查垃圾信，務必把登入 ID 另存！）。</li>
+            <li>用<strong>「登入 ID ＋ 密碼」</strong>登入 → 填護照資料與英文地址。</li>
+            <li>合作店家多給<strong>紙本單據上的官方 QR Code</strong>。</li>
+          </ul>
+          <div style="margin-top:8px;"><a class="link-ul accent" href="https://j-taxrefund.com" target="_blank" rel="noopener">前往 j-taxrefund.com ↗</a></div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>平台 B｜JPrefund（Smart Detax）</span><span class="ed-tag">櫃檯畫面拍序號</span></div>
+          <ul class="ed-list">
+            <li>打開 <strong>jprefund.com</strong> → Email 註冊驗證 → 設密碼 → 填護照資料與英文地址。</li>
+            <li>合作店家多在<strong>櫃檯／自助機螢幕顯示 Transaction ID 序號與 QR Code</strong>；買完進「免稅購買記錄」查看「待處理」項目。</li>
+          </ul>
+          <div style="margin-top:8px;"><a class="link-ul accent" href="https://jprefund.com" target="_blank" rel="noopener">前往 jprefund.com ↗</a></div>
+        </div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">02｜日本購物現場 4 步驟防雷</div>
+        <h2 class="spread-title">買完第一件事先拍照，再對應平台登記</h2>
+        <div class="ed-block">
+          <div class="ed-h"><span>Step 1｜買完當下一定要先做這件事！</span><span class="ed-tag">最重要</span></div>
+          <ul class="ed-list">
+            <li><strong>當場拍清楚退稅 QR Code</strong>，並<strong>把 Transaction ID／序號一起拍下</strong>（JPrefund 櫃檯畫面跳掉就沒了！）。</li>
+            <li>⚠️ <strong>不要只拍一般消費收據</strong>，關鍵是「退稅平台給的官方 QR Code／交易編號」。</li>
+            <li>現場沒網路或人擠人不能掃沒關係，先拍清楚照片，回飯店再補登記。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>Step 2｜去對應平台登記（兩家不互通！）</span><span class="ed-tag">勿搞混</span></div>
+          <ul class="ed-list">
+            <li><strong>JPrefund 的單 → 去 jprefund.com 登記</strong>；<strong>J-TaxRefund 的單 → 去 j-taxrefund.com 登記</strong>。</li>
+            <li><strong>方式 A（掃 QR Code）</strong>：開對應平台 → 掃描官方 QR Code → 核對店家、消費金額、退稅金額 → 送出。</li>
+            <li><strong>方式 B（手動輸序號）</strong>：找單據／畫面上的 Transaction ID → 在平台輸入 → 核對資料 → 完成登記。</li>
+            <li>務必從官方 QR 或手動輸入正確網址進入，防釣魚網站。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>Step 3｜登記完後要檢查什麼？</span><span class="ed-tag">核對清單</span></div>
+          <ul class="ed-list">
+            <li>清單裡是否有出現這筆交易？退稅金額是否合理？</li>
+            <li>狀態顯示「<strong>待處理／待退稅</strong>」或「<strong>請於出境時接受海關確認</strong>」<strong>屬完全正常狀態</strong>，過完海關才會變已確認。</li>
+            <li><strong>小提醒</strong>：單筆剛過 ¥5,000（實退不到台幣百元）若覺麻煩，可佛系略過、主力集中在大額採買！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="spread-col">
+        <div class="spread-kicker">03｜12/21 關西機場 T1 離境實操</div>
+        <h2 class="spread-title">千萬別先託運行李！先過海關確認再報到</h2>
+        <div class="ed-block" style="border-left:3px solid var(--accent);padding-left:12px;background:rgba(166,50,36,0.05);">
+          <div class="ed-h"><span>★ 最高鐵律：先確認海關，再託運大箱！</span><span class="ed-tag">順序絕不可反</span></div>
+          <p class="ed-p"><strong>抵達關西機場第 1 航廈後，不要先去星宇櫃檯託運行李！</strong>必須先帶著護照與<strong>尚未託運的免稅品</strong>完成海關確認。若先託運了才被系統抽到紅燈查驗，行李已上輸送帶拿不出來，<strong>整筆退稅會直接作廢！</strong></p>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>關西機場 T1 4F 出發大廳 4 步驟</span><span class="ed-tag">安檢前</span></div>
+          <ul class="ed-list">
+            <li><strong>① 先到 T1 4F 出發大廳（託運＆安檢之前）</strong>：找免稅海關確認機台（Kiosk）。</li>
+            <li><strong>② 二選一掃描確認</strong>：<br>・<strong>機台掃描</strong>：在 Kiosk 掃護照與免稅紀錄。<br>・<strong>手機快速辦</strong>：連專用 Wi-Fi <strong><code>Customs_WiFi_For_TaxRefund</code></strong>（密碼：<strong><code>jcustoms</code></strong>），用 <strong>Visit Japan Web</strong> 直接確認。</li>
+            <li><strong>③ 看螢幕紅綠燈</strong>：<br>・🟢 <strong>綠燈（確認完成）</strong>：免查驗！這時再把免稅品塞進 27 吋行李箱，去星宇櫃檯辦 JX821 託運。<br>・🔴 <strong>紅燈（需查驗）</strong>：帶護照與全部免稅品去旁邊海關查驗區給官員核對，確認完再去託運。</li>
+            <li><strong>④ 等待平台退款</strong>：海關機台<strong>不發出現金</strong>；確認完成後，由 J-TaxRefund / JPrefund 等平台自動匯退至已綁定信用卡或指定帳戶。</li>
+          </ul>
+          <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="link-ul" href="https://vjw-lp.digital.go.jp/zh-hant/" target="_blank" rel="noopener">Visit Japan Web ↗</a>
+            <a class="link-ul" href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6559.htm" target="_blank" rel="noopener">日本國稅廳新制說明 ↗</a>
+          </div>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/21 時間配速建議</span><span class="ed-tag">抓 3 小時</span></div>
+          <p class="ed-p">搭 <strong>07:48 Haruka 9（7 號月台）→ 09:13 到關西機場站</strong>，09:20 到 T1 4F：先花 10–20 分過海關確認 → 再去星宇託運報到 → 預留 30–45 分過早場安檢，12:20 JX821 登機最從容。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-panel C: Luggage & Transit Guide -->
     <div id="sub-luggage-sub" class="spread-3col" style="display:none;">
       <div class="spread-col">
         <div class="spread-kicker">01｜27 吋大行李跨城移動攻略</div>
@@ -1189,7 +1291,7 @@
     <div class="prep-3col">
       <div class="prep-c1">
         <div style="font-size:12px;color:var(--muted);">行前準備進度</div>
-        <div id="prep-progress-big" class="prep-progress-big">0 / 11</div>
+        <div id="prep-progress-big" class="prep-progress-big">0 / 12</div>
         <p style="font-size:12.8px;color:var(--muted);margin:8px 0 14px;">
           清單打勾與九天各站的「已去／略過／實走短筆記」都會自動存在本機瀏覽器。
         </p>
@@ -2162,12 +2264,19 @@ const DAYS = {
         ],
         navUrl: gmapsDir('Kyoto Station', 'Kansai Airport Terminal 1', 'transit'),
         officialUrl: 'https://www.westjr.co.jp/global/tc/ticket/pass/one_way/haruka/', officialLabel: 'JR 西日本 Haruka 官網' },
-      { id:'k9_2', time:'09:20–12:20', latest:'12:20 星宇 JX821 起飛（14:40 抵桃園 T1）', pin:'機', pinColor:'#0072BC', title:'關西國際機場 第 1 航廈：報到・免稅海關確認・登機返台', jpName:'関西国際空港 第1ターミナル（JX821 → TPE）', lat:34.4342, lon:135.2441,
-        desc:'出關西機場站過天橋進入第 1 航廈 4F 國際線出發層：辦理星宇航空 JX821 報到託運（起飛前 48 小時先辦網路報到）→ 依 2026/11 新制辦理免稅海關確認與退稅 → 安檢出境逛免稅店，12:20 準時起飛、14:40 抵達桃園第 1 航廈！',
-        backup:'關西機場 T1 上午出境安檢常排隊 30–45 分，報到託運完建議儘早進安檢區。',
+      { id:'k9_2', time:'09:20–12:20', latest:'★ 順序絕不可反：先 T1 4F 海關確認免稅品 → 才去星宇託運行李！', pin:'機', pinColor:'#0072BC', title:'關西機場 T1：先辦海關免稅確認 → 星宇報到託運 → 登機返台', jpName:'関西国際空港 第1ターミナル 4F（先海關確認→再託運→JX821）', lat:34.4342, lon:135.2441,
+        desc:'<strong>① 先不要託運行李！</strong>出關西機場站過空橋進 T1 4F 出發大廳，帶護照與未託運免稅品至海關機台（或連 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 密碼 <code>jcustoms</code> 用 Visit Japan Web）確認：🟢 綠燈完成／🔴 紅燈出示商品給海關核對。<br><strong>② 確認完成後</strong>，再打包進大箱赴星宇 JX821 櫃檯託運報到 → 安檢出境，12:20 起飛、14:40 抵桃園 T1！',
+        backup:'如果先託運了大箱才掃到紅燈，拿不出免稅品會直接取消退稅！上午出境安檢常排 30–45 分，辦完託運請儘早進安檢。',
         meta:'星宇 JX821｜A330-900neo｜14:40 抵桃園 T1',
+        detailLabel:'KIX T1 4F 免稅海關確認速查',
+        details:[
+          '<strong>Wi-Fi 快速通道</strong>：SSID <code>Customs_WiFi_For_TaxRefund</code>／密碼 <code>jcustoms</code>，搭配 Visit Japan Web 辦理。',
+          '<strong>紅綠燈規則</strong>：🟢 綠燈即可直接託運；🔴 紅燈帶所有免稅商品到旁邊海關櫃檯查驗後再託運。',
+          '<strong>退款入帳</strong>：機台不發現金，過關後由 J-TaxRefund / JPrefund 自動匯退至原綁定收款方式。'
+        ],
         navUrl: gmapsPlace('Kansai International Airport Terminal 1'),
-        officialUrl: 'https://www.starlux-airlines.com/', officialLabel: '星宇航空網路報到' },
+        officialUrl: 'https://www.starlux-airlines.com/', officialLabel: '星宇航空網路報到',
+        extraUrl: '#tax-guide', extraLabel: '2026 退稅指南' },
     ],
     notes: [
       '週一 12/21 沒有 07:30 Haruka：首選 07:48 Haruka 9（7 號月台→09:13 到）、備選 08:22 Haruka 11（7 號月台→09:36 到）。',
@@ -2269,6 +2378,7 @@ const FOOD_LINKS = [
 
 const DEFAULT_CHECKS = [
   { id:'c_talk', title:'備妥 IEEE AIoT 2026（12/16 08:30 AIoT-15）簡報雙備份與轉接頭', desc:'PPTX + PDF 存隨身碟與筆電；12/14 下午先順路勘察 2F Sumire 場地。', done:false },
+  { id:'c_tax', title:'出發前先在台灣註冊 J-TaxRefund 與 JPrefund 並備好英文地址', desc:'先綁好收款卡免漫遊收不到簡訊 OTP；J-TaxRefund 的「登入 ID」會寄到 Email 務必存下！買完立刻拍 QR 與序號；12/21 KIX 務必先海關確認再託運。', done:false },
   { id:'c_flight', title:'12/11 起飛前 48 小時辦星宇 JX1834 網路報到（12/19 辦回程 JX821）', desc:'同時留意三間飯店免費取消期限：神戶 12/11、大阪 12/14、京都 12/16（日本時間 23:59）。', done:false },
   { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
   { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
@@ -2633,7 +2743,7 @@ function renderTodayView(animateNext = false) {
         <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'已去・下一站'}</button>
         <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
         ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
-        ${cur.extraUrl ? `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>` : ''}
+        ${cur.extraUrl ? (cur.extraUrl === '#tax-guide' ? `<button type="button" class="link-ul accent" onclick="openTaxGuideTab()">${cur.extraLabel || '退稅指南'} ↗</button>` : `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>`) : ''}
       </div>
       <div class="next-backup">
         <div class="next-backup-lbl">錯過時的備案</div>
@@ -2942,7 +3052,7 @@ function buildDayView(dayKey) {
             <span class="tl-actions">
               ${detailBtn}
               ${it.officialUrl ? `<a class="nav-ext" href="${it.officialUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.officialLabel || '官網'} ↗</a>` : ''}
-              ${it.extraUrl ? `<a class="nav-ext" href="${it.extraUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.extraLabel || '介紹'} ↗</a>` : ''}
+              ${it.extraUrl ? (it.extraUrl === '#tax-guide' ? `<button type="button" class="nav-ext" style="color:var(--accent);border-color:var(--accent);" onclick="event.stopPropagation();openTaxGuideTab()">${it.extraLabel || '退稅指南'} ↗</button>` : `<a class="nav-ext" href="${it.extraUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.extraLabel || '介紹'} ↗</a>`) : ''}
               <a class="nav-ext" href="${it.navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航 ↗</a>
             </span>
           </div>
@@ -3368,6 +3478,10 @@ window.openQuickPhraseTab = function() {
   switchView('guide');
   document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]').click();
 };
+window.openTaxGuideTab = function() {
+  switchView('guide');
+  document.querySelector('#guide-sub-tabs [data-sub="tax-sub"]').click();
+};
 window.closeShowCard = function() {
   document.getElementById('show-overlay').close();
 };
@@ -3458,7 +3572,7 @@ document.querySelectorAll('.fare-btn').forEach(btn => {
 });
 
 // ===== Checklist & Real Trip Log Summary =====
-const STORAGE_KEY = 'kansai_2026_checklist_v4';
+const STORAGE_KEY = 'kansai_2026_checklist_v5';
 let checklist = [];
 try {
   const saved = localStorage.getItem(STORAGE_KEY);
