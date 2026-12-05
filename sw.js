@@ -1,10 +1,24 @@
-const CACHE_NAME = 'kyoto-nara-2026-v31';
+const CACHE_NAME = 'kyoto-nara-2026-v36';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './travel-ui.css',
+  './kit.js',
+  './css/kit.css',
+  './css/00-tokens.css',
+  './css/01-base.css',
+  './css/02-shell.css',
+  './css/03-components.css',
+  './css/view-overview.css',
+  './css/view-today.css',
+  './css/view-day.css',
+  './css/view-weather.css',
+  './css/view-booking.css',
+  './css/view-decision.css',
+  './css/view-transit.css',
+  './css/view-guide.css',
+  './css/view-prep.css',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -95,7 +109,8 @@ self.addEventListener('fetch', event => {
     url.hostname === 'unpkg.com' ||
     url.hostname === 'fonts.googleapis.com' ||
     url.hostname === 'fonts.gstatic.com' ||
-    url.hostname === 'cyberjapandata.gsi.go.jp'
+    url.hostname === 'cyberjapandata.gsi.go.jp' ||
+    url.hostname === 'tile.openstreetmap.org'
   ) {
     event.respondWith((async () => {
       const cache = await caches.open(RUNTIME_CACHE);

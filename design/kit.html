@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>版面模板示範</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+JP:wght@500;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/kit.css">
+</head>
+<body class="has-bar">
+<div class="wrap stack-0">
+  <header class="top"><b>關西九日</b>
+    <nav class="top-nav"><a href="#">總覽</a><a href="#" aria-current="page">今日</a><a href="#">每日路線</a><a href="#">天氣</a><a href="#">航班與住宿</a><a href="#">交通</a><a href="#">指南</a><a href="#">清單</a></nav>
+    <a class="top-menu" href="#">全部頁面</a></header>
+  <div id="app" class="stack"></div>
+</div>
+<nav class="bar"><a href="#">總覽</a><a href="#" aria-current="page">今日</a><a href="#">路線</a><a href="#">換匯</a><a href="#">回飯店</a></nav>
+<script src="../kit.js"></script>
+<script>
+/* This page contains no layout code: only data handed to the kit. ?v=flight | ride | stay */
+const days = [['13','日','circle'],['14','月','circle'],['15','火','circle'],['16','水','diamond'],['17','木','diamond'],['18','金','triangle'],['19','土','triangle'],['20','日','square'],['21','月','triangle']]
+  .map(([n, wd, shape]) => ({ id: 'd12' + n, n, wd, shape }));
+const v = new URLSearchParams(location.search).get('v') || 'flight';
+const stay = K.ticket({ kind: 'eki', ja: true, from: 'ブレンザホテル', band: true, sideHtml: K.link({ label: '地圖' }),
+  ends: [{ cap: '◀ 三宮　走 4 分' }, { cap: '入住 15:00–24:00' }] });
+const wx = K.strip([{ k: '有霧', v: '11–16', unit: '°C' }, { k: '降雨', v: '34', unit: '%' }, { k: '日落', v: '16:49' }]);
+
+const views = {
+  flight: () => K.page({
+    main: [
+      K.hero({ figure: '08:20', suffix: '発', name: '星宇 JX1834' }),
+      K.ticket({ kind: 'pass', from: 'TPE', to: 'UKB', mid: { icon: 'plane', text: '2h 25m' },
+        ends: [{ big: '08:20', cap: '桃園　第 1 航廈' }, { big: '11:45', cap: '神戶　第 2 航廈' }],
+        fields: [{ k: '日期', v: '12/13 日' }, { k: '航班', v: 'JX1834' }, { k: '機型', v: 'A321neo' }, { k: '艙等', v: '經濟艙' }],
+        acts: [{ label: '導航', primary: true }, { label: '已到' }, { label: '略過' }] }),
+      K.note({ html: '最晚 <b>06:20</b> 前完成託運與安檢', link: { label: '提醒' } }),
+    ],
+    side: [K.sec({ title: '接下來', note: '第 1 站，共 7 站', link: { label: '完整時刻與地圖' }, bodyHtml: K.rail({ oneLine: true, items: [
+      { time: '11:45', title: '機場到飯店寄行李', via: { code: 'P', color: '#0a76c2', line: 'Port Liner', note: '18 分 ¥340' } },
+      { time: '13:05', title: '三宮午餐與咖啡' },
+      { time: '15:00', title: 'BRENZA HOTEL 入住' }] }) })],
+    aside: [wx, stay],
+  }),
+  ride: () => K.page({
+    main: [
+      K.hero({ figure: '07:40', suffix: '発', label: '下一班', labelNow: true, name: '往會場' }),
+      K.ticket({ kind: 'kippu', ja: true, head: '乗車券', headJa: true, headRightHtml: '<span>之後 07:45　07:51</span>', from: '三宮', to: '市民広場',
+        fields: [{ k: '経由', vHtml: K.via({ code: 'P', color: '#0a76c2', line: 'Port Liner' }) }, { k: '時間', v: '11 分' }, { k: '班距', v: '每 2–3 分' }, { k: '票價', v: '¥250' }],
+        acts: [{ label: '導航', primary: true }, { label: '已到' }, { label: '略過' }] }),
+      K.note({ text: '07:25 退房寄行李，多留 15 分緩衝', link: { label: '提醒與備案' } }),
+    ],
+    side: [K.sec({ title: '接下來', note: '第 1 站，共 10 站', link: { label: '完整時刻與地圖' }, bodyHtml: K.rail({ items: [
+      { time: '08:30', title: '我的報告 AIoT-15', state: 'now', sub: '2F Sumire，建議 08:15 前到場' },
+      { time: '10:40', title: '舞子公園明石海峽大橋與三宮神戶牛午餐', via: { code: 'A', color: '#0072bc', line: 'JR 神戶線', note: '20–24 分 ¥320' } },
+      { time: '13:10', title: 'Hotel It', via: { code: 'A', color: '#0072bc', line: 'JR 新快速', note: '21 分 ¥420' } }] }) })],
+    aside: [K.strip([{ k: '陰天', v: '3–9', unit: '°C' }, { k: '降雨', v: '18', unit: '%' }, { k: '日落', v: '16:48' }]),
+      K.ticket({ kind: 'eki', ja: true, from: 'ホテル イット 大阪新町', band: true, sideHtml: K.link({ label: '地圖' }), ends: [{ cap: '◀ 西長堀　地鐵　走 5 分' }, { cap: '入住 15:00–24:00' }] })],
+  }),
+  stay: () => K.page({
+    main: [
+      K.hero({ figure: '10:55', name: '午餐' }),
+      K.ticket({ kind: 'eki', ja: true, from: '錦市場', sub: 'にしきいちば　Nishiki Market', band: true,
+        ends: [{ cap: '◀ 烏丸 Karasuma' }, { cap: '四条 Shijō ▶' }],
+        acts: [{ label: '導航', primary: true }, { label: '已到' }, { label: '略過' }] }),
+      K.note({ text: '最晚 12:05 從錦市場東口出發', link: { label: '提醒與美食' } }),
+    ],
+    side: [K.sec({ title: '接下來', note: '第 2 站，共 9 站', link: { label: '完整時刻與地圖' }, bodyHtml: K.rail({ oneLine: true, items: [
+      { time: '12:05', title: '錦市場到三十三間堂', via: { code: 'KH', color: '#1d2088', line: '京阪', note: '2–4 分 ¥180' } },
+      { time: '12:45', title: '三十三間堂' },
+      { time: '13:25', title: '往清水寺', via: { code: '206', color: '#1b7a3e', line: '市巴士', note: '7 分 ¥230' } }] }) })],
+    aside: [K.strip([{ k: '陰天', v: '1–11', unit: '°C' }, { k: '降雨', v: '26', unit: '%' }, { k: '日落', v: '16:47' }]),
+      K.ticket({ kind: 'eki', ja: true, from: 'Tabist kiki HOTEL', band: true, sideHtml: K.link({ label: '地圖' }), ends: [{ cap: '◀ 烏丸御池　出口 3-2　走 5 分' }, { cap: '入住 15:00–22:00' }] })],
+  }),
+};
+const cur = { flight: 'd1213', ride: 'd1216', stay: 'd1218' }[v];
+document.getElementById('app').innerHTML = K.trip({ days, current: cur }) + views[v]();
+</script>
+</body></html>

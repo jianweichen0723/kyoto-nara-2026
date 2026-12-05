@@ -1,0 +1,188 @@
+/* 03-components.css — components still shared by pages not yet moved onto the layout kit.
+   The today page and every new page use kit.css / kit.js (K.*) only: the nine-day line, hero, tickets
+   (pass / kippu / eki), fields, rail, steps, strip, sections, folds and the map frame live there.
+   What remains here: the vertical caption, tables, the Leaflet map box and popups,
+   the restaurant fold, the old transfer strip (.gm-strip), the timetable (.jikoku), the compass dial
+   drawing, and legacy aliases. */
+
+/* renderHeading(): a name, a time range or a code kept on one line inside a title */
+.heading-unit {
+  white-space: nowrap;
+}
+
+/* ======================================================================
+   Vertical caption (.tate): dates and cities set vertically, beside a figure
+   ====================================================================== */
+.tate {
+  writing-mode: vertical-rl;
+  font: 500 var(--fs-cap)/1 var(--ja);
+  letter-spacing: .24em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* ======================================================================
+   Tables: no rules, no zebra; head in caption size; numbers right; dates as group titles
+   ====================================================================== */
+th {
+  font-size: var(--fs-cap);
+  font-weight: 700;
+  color: var(--ink-2);
+  padding: 0 16px 6px 0;
+}
+td {
+  padding: 6px 16px 6px 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.num,
+th.num,
+td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+tbody th[scope="rowgroup"],
+.row-group th {
+  font-size: var(--fs-name);
+  font-weight: 800;
+  color: var(--ink);
+  padding-top: 16px;
+}
+
+/* Leaflet text (every map is drawn by the kit's .annai frame; the old .map-box, offline list and popups are gone) */
+.leaflet-container {
+  font: 400 var(--fs-cap)/1.5 var(--font);
+}
+
+/* ======================================================================
+   Restaurant picks (順路 10 選): the fold that holds them on today / daily route (rows are K.items)
+   ====================================================================== */
+.food-panel {
+  display: none;
+}
+.food-panel.open {
+  display: block;
+  margin-top: 12px;
+}
+
+/* ======================================================================
+   Transfer strip (.gm-strip): Google-Maps-style steps kept from the old site.
+   walk icon 5 分 › train icon [P] Port Liner 11 分 › walk icon 3 分.  renderStrip()
+   Height 24, 13px 700; route-code square in the line's colour, the line name in ink (no pill);
+   never wraps, scrolls sideways.
+   ====================================================================== */
+.gm-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  white-space: nowrap;
+  max-width: 100%;
+  min-width: 0;
+}
+.gm-strip::-webkit-scrollbar {
+  display: none;
+}
+.gm-item,
+.gm-segment {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.gm-svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ink);
+}
+.gm-walk {
+  color: var(--ink);
+}
+.gm-item .code {
+  margin-right: 0;
+  vertical-align: 0;
+}
+.gm-name {
+  color: var(--ink);
+}
+.gm-chev,
+.gm-dot,
+.gm-or {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ======================================================================
+   Timetable (.jikoku): hour column on --tint, minutes or sessions to the right. renderJikoku()
+   ====================================================================== */
+.jikoku {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+}
+.jikoku dt {
+  background: var(--tint);
+  font-size: var(--fs-name);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  padding: 6px 0;
+  color: var(--ink);
+}
+.jikoku dd {
+  padding: 6px 0 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+.jikoku dd b {
+  font-weight: 800;
+  font-size: var(--fs-text);
+}
+.jikoku dd .is-mine {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ======================================================================
+   Legacy aliases still emitted by pages not yet rebuilt (remove as pages are redone):
+   .link-ul / .nav-ext = ordinary link, .btn-primary-line = .btn, .btn-outline-line = .text-link
+   ====================================================================== */
+.link-ul,
+.nav-ext {
+  display: inline-block;
+  padding: 11px 0;
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 6px;
+}
+.btn-primary-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 32px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.btn-outline-line {
+  display: inline-block;
+  padding: 12px 0;
+  font-weight: 700;
+  text-decoration: underline 2px var(--ink);
+  text-underline-offset: 6px;
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>設計稿 v6｜今日（一屏）</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+JP:wght@500;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f6f1e4; --plate:#fffefa; --ink:#2a241f; --ink-2:#6b6157; --rule:#ddd2c0;
+  --accent:#a63224; --line:var(--accent); --portliner:#0a76c2;
+  --font:"Figtree","Noto Sans TC",system-ui,sans-serif; --ja:"Noto Sans JP","Noto Sans TC",sans-serif;
+  --fs-figure:60px; --fs-iata:34px; --fs-name:19px; --fs-text:15px; --fs-cap:12px;
+  --gap:16px; --air:20px; --bar:52px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs-text)/1.5 var(--font);font-variant-numeric:tabular-nums;line-break:strict;-webkit-font-smoothing:antialiased;padding-bottom:var(--bar)}
+a{color:inherit;text-decoration:none}
+.cap{font-size:var(--fs-cap);line-height:1.35;color:var(--ink-2)}
+.nb{white-space:nowrap}
+[lang=ja]{font-family:var(--ja)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gap)}
+.top{display:flex;justify-content:space-between;align-items:center;height:40px;font-size:var(--fs-cap);color:var(--ink-2)}
+.top b{color:var(--ink);font-size:14px}
+.top-nav{display:none}
+
+.trip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin:0 -4px}
+.d{--c:var(--ink);position:relative;display:grid;justify-items:center;align-content:start;gap:4px;padding-top:3px;min-height:46px}
+.d::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:var(--c)}
+.d:first-child::before{left:50%}.d:last-child::before{right:50%}
+.d svg{position:relative;width:18px;height:18px;overflow:visible}
+.d svg *{fill:var(--paper);stroke:var(--ink);stroke-width:3;stroke-linejoin:miter}
+.d[aria-current] svg{transform:scale(1.35)}
+.d[aria-current] svg *{fill:var(--accent);stroke:var(--accent)}
+.d em{font:500 11px/1 var(--ja);font-style:normal;color:var(--ink-2);height:11px;white-space:nowrap}
+.d b{font-size:13px;font-weight:600;line-height:1;color:var(--ink-2)}
+.d small{font:500 10px/1 var(--ja);color:var(--ink-2)}
+
+.d[aria-current] b{color:var(--ink);font-weight:800}
+
+/* hero: figure left, what/where right — one row */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:end;margin-top:10px}
+.figure{font-size:var(--fs-figure);font-weight:800;line-height:.9;letter-spacing:-.04em;margin-left:-.03em}
+.figure small{font:900 .28em/1 var(--ja);letter-spacing:0;margin-left:.15em}
+.hero-what{padding-bottom:4px}
+.hero-what strong{display:block;font-size:var(--fs-cap);color:var(--accent)}
+.hero-what b{display:block;font-size:var(--fs-name);line-height:1.2;font-weight:800}
+
+/* boarding pass, compact */
+.pass{margin-top:14px;border-top:2px solid var(--ink);padding-top:10px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px}
+.iata{font-size:var(--fs-iata);font-weight:800;line-height:1;letter-spacing:-.01em}
+.pass-route .mid{display:grid;justify-items:center;font-size:var(--fs-cap);color:var(--ink-2);position:relative}
+.pass-route .mid::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dotted var(--rule)}
+.pass-route .mid svg{position:relative;width:18px;height:18px;color:var(--ink);background:var(--paper);padding:0 3px;box-sizing:content-box}
+.pass-ends{display:flex;justify-content:space-between;margin-top:2px}
+.pass-ends div:last-child{text-align:right}
+.pass-ends b{font-size:var(--fs-name);font-weight:800}
+.fields{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.fields dd{font-size:var(--fs-text);font-weight:800;white-space:nowrap}
+.perf{position:relative;border-top:2px dashed var(--rule);margin:10px 0 0}
+.perf::before,.perf::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--paper)}
+.perf::before,.perf::after{display:none}
+.go{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:10px 0}
+.btn{display:grid;place-items:center;min-height:44px;background:var(--ink);color:var(--paper);font-weight:700}
+.go a:not(.btn){display:grid;place-items:center;min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px;text-decoration-thickness:2px}
+
+.remind{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.remind b{color:var(--ink);font-weight:700}
+.remind a{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+
+/* next: one line per stop */
+.sec{margin-top:var(--air)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sec-head h2{font-size:var(--fs-cap);font-weight:700}
+.sec-head a{font-size:var(--fs-cap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.route{list-style:none;padding:0}
+.stop{display:grid;grid-template-columns:3.6em 13px minmax(0,1fr) auto;column-gap:10px;align-items:baseline;min-height:32px}
+.stop time{font-size:var(--fs-name);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.rail{position:relative;align-self:stretch}
+.rail::before{content:"";position:absolute;left:5px;top:16px;bottom:-16px;width:3px;background:var(--rule)}
+.stop:last-child .rail::before{display:none}
+.rail::after{content:"";position:absolute;left:0;top:8px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.stop h3{font-size:var(--fs-text);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stop .via{font-size:var(--fs-cap);font-weight:700;white-space:nowrap}
+.stop .via i{display:inline-grid;place-items:center;width:17px;height:17px;background:var(--seg);color:#fff;font:800 11px/1 var(--font);font-style:normal;margin-right:5px;vertical-align:1px}
+.stop .via span{color:var(--ink-2);font-weight:500;margin-left:4px}
+
+/* one-line facts */
+.strip{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:var(--air)}
+.strip div{white-space:nowrap}
+.strip dd{display:inline;font-size:var(--fs-name);font-weight:800;letter-spacing:-.02em}
+.strip dd small{font-size:12px;font-weight:600}
+.strip dt{display:inline;margin-right:4px}
+.stay{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;margin-top:var(--air)}
+.stay b{font:900 var(--fs-name)/1.2 var(--ja)}
+.stay a{font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;white-space:nowrap}
+.band{height:5px;background:var(--ink);margin:6px 0 4px;grid-column:1/-1}
+.stay .cap{grid-column:1/-1;display:flex;justify-content:space-between}
+
+.bar{position:fixed;inset:auto 0 0 0;height:var(--bar);background:var(--paper);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr)}
+.bar a{display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--ink-2);position:relative}
+.bar a[aria-current]{color:var(--ink);font-weight:800}
+.bar a[aria-current]::before{content:"";position:absolute;top:-1px;left:30%;right:30%;height:3px;background:var(--line)}
+.fold{position:absolute;left:0;right:0;top:844px;border-top:1px dashed #c8321e;pointer-events:none}
+
+@media (min-width:861px){
+  :root{--fs-figure:112px;--fs-iata:56px;--fs-name:22px;--fs-text:15px;--fs-cap:12px;--gap:40px;--air:28px}
+  body{padding-bottom:24px}
+  .bar,.top-menu,.fold{display:none}
+  .top{height:56px}
+  .top-nav{display:flex;gap:24px}
+  .top-nav a[aria-current]{color:var(--ink);font-weight:700;border-bottom:3px solid var(--line);padding-bottom:3px}
+  .trip{max-width:520px;margin:0}
+  .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr) minmax(0,3fr);column-gap:56px;align-items:start;margin-top:8px}
+  .pass{padding-top:16px}
+  .go{grid-template-columns:auto auto auto;justify-content:start;column-gap:28px;padding:14px 0 18px}
+  .btn{padding:0 32px}
+  .col .sec:first-child,.col .strip:first-child{margin-top:16px}
+  .stop{min-height:40px;grid-template-columns:4.2em 13px minmax(0,1fr) auto}
+  .strip{display:grid;grid-template-columns:1fr;gap:6px}
+  .strip dd{font-size:30px}
+}
+</style></head>
+<body>
+<div class="fold"></div>
+<div class="wrap">
+  <header class="top"><b>關西九日</b>
+    <nav class="top-nav"><a href="#">總覽</a><a href="#" aria-current="page">今日</a><a href="#">每日路線</a><a href="#">天氣</a><a href="#">航班與住宿</a><a href="#">交通</a><a href="#">指南</a><a href="#">清單</a></nav>
+    <a class="top-menu" href="#">全部頁面</a></header>
+  <nav class="trip">
+    <a class="d" href="#" aria-current="date"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/></svg><b>13</b><small lang="ja">日</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/></svg><b>14</b><small lang="ja">月</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/></svg><b>15</b><small lang="ja">火</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.200 L15.800 9 L9 15.800 L2.200 9 Z"/></svg><b>16</b><small lang="ja">水</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.200 L15.800 9 L9 15.800 L2.200 9 Z"/></svg><b>17</b><small lang="ja">木</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.500 L16 14.500 H2 Z"/></svg><b>18</b><small lang="ja">金</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.500 L16 14.500 H2 Z"/></svg><b>19</b><small lang="ja">土</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3.500" y="3.500" width="11" height="11"/></svg><b>20</b><small lang="ja">日</small></a>
+    <a class="d" href="#"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.500 L16 14.500 H2 Z"/></svg><b>21</b><small lang="ja">月</small></a>
+  </nav>
+
+  <div class="grid">
+    <div class="col">
+      <div class="hero">
+        <p class="figure">08:20<small lang="ja">発</small></p>
+        <div class="hero-what"><b>星宇 JX1834</b></div>
+      </div>
+      <div class="pass">
+        <div class="pass-route">
+          <p class="iata">TPE</p>
+          <div class="mid"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12c0-.8-.7-1.500-1.500-1.500H14.800L9.500 3H7.500l2.600 7.500H5.500L4 8.500H2.500l1 3.500-1 3.500H4l1.500-2h4.600L7.500 21h2l5.300-7.500h4.700c.8 0 1.500-.7 1.500-1.500z"/></svg>2h 25m</div>
+          <p class="iata">UKB</p>
+        </div>
+        <div class="pass-ends"><div><b>08:20</b><p class="cap">桃園　第 1 航廈</p></div><div><b>11:45</b><p class="cap">神戶　第 2 航廈</p></div></div>
+        <dl class="fields"><div><dt class="cap">日期</dt><dd>12/13 日</dd></div><div><dt class="cap">航班</dt><dd>JX1834</dd></div><div><dt class="cap">機型</dt><dd>A321neo</dd></div><div><dt class="cap">艙等</dt><dd>經濟艙</dd></div></dl>
+        <div class="perf"></div>
+        <div class="go"><a class="btn" href="#">導航</a><a href="#">已到</a><a href="#">略過</a></div>
+      </div>
+      <p class="remind"><span>最晚 <b>06:20</b> 前完成託運與安檢</span><a href="#">提醒與備案</a></p>
+    </div>
+
+    <div class="col">
+      <section class="sec">
+        <div class="sec-head"><h2>接下來　<span style="font-weight:400;color:var(--ink-2)">第 1 站，共 7 站</span></h2><a href="#">完整時刻與地圖</a></div>
+        <ol class="route">
+          <li class="stop" style="--seg:var(--portliner)"><time>11:45</time><span class="rail"></span><h3>機場到飯店寄行李</h3><span class="via"><i>P</i>Port Liner<span>18 分 ¥340</span></span></li>
+          <li class="stop"><time>13:05</time><span class="rail"></span><h3>三宮午餐與咖啡</h3><span class="via"></span></li>
+          <li class="stop"><time>15:00</time><span class="rail"></span><h3>BRENZA HOTEL 入住</h3><span class="via"></span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="col">
+      <dl class="strip">
+        <div><dt class="cap">有霧</dt><dd>11–16<small>°C</small></dd></div>
+        <div><dt class="cap">降雨</dt><dd>34<small>%</small></dd></div>
+        <div><dt class="cap">日落</dt><dd>16:49</dd></div>
+      </dl>
+      <div class="stay">
+        <b lang="ja">ブレンザホテル</b><a href="#">地圖</a>
+        <div class="band"></div>
+        <p class="cap"><span>◀ 三宮　走 4 分</span><span>入住 15:00–24:00</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+<nav class="bar"><a href="#">總覽</a><a href="#" aria-current="page">今日</a><a href="#">路線</a><a href="#">換匯</a><a href="#">回飯店</a></nav>
+</body></html>

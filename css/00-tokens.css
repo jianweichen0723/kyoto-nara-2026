@@ -1,0 +1,24 @@
+/* 00-tokens.css — tokens that kit.css (the layout kit) does not define. The colours, type sizes and spacing
+   of the site live in kit.css :root; do not repeat them here. */
+
+:root {
+  --tint: #ece4d3;    /* the hour column of a timetable (.jikoku) only */
+  /* weather condition colours (weather chart data points only) */
+  --wx-sunny: #976115;
+  --wx-cloudy: #596474;
+  --wx-rain: #176887;
+  --wx-snow: #72548a;
+  --wx-unknown: #625c53;
+  /* names still used by pages not yet moved onto the kit */
+  --font-ja: var(--ja);
+  --fs-iata: var(--fs-big);
+  --measure: 30em;
+  --top: 44px;
+  --ease: 150ms ease;
+}
+
+/* --fs-scale: every kit size is multiplied by it. Phones stay at 1 (the earlier 1.08): the kit's sizes and gaps
+   are calibrated so the today page's first screen ends at ≤ 792px at scale 1; at 1.08 it measured 816–818px. */
+@media (min-width: 861px) {
+  :root { --top: 56px; }
+}

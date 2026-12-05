@@ -1,0 +1,74 @@
+/* 01-base.css — element defaults that kit.css (which holds the reset, body type and links) does not cover.
+   No layout, no components. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+body {
+  min-height: 100vh;
+}
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+code {
+  font: 600 .92em/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+input, select, textarea {
+  border-radius: 0;
+}
+:focus:not(:focus-visible),
+[tabindex="-1"]:focus {
+  outline: none;
+}
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  font-weight: inherit;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto;
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+    transition-duration: 0s;
+  }
+}
+@media print {
+  html, body { background: #fff; }
+  body { padding: 0; font-size: 11pt; }
+}

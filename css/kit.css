@@ -1,0 +1,586 @@
+/* ============================================================
+   kit.css — the layout kit. Every page is assembled from these
+   pieces. Rules, not hand placement:
+   1. Spacing comes only from `gap` on a parent (.page, .stack,
+      .row, .fields). Children never carry margins.
+   2. Alignment comes only from grid/flex. No offsets, no negative
+      margins, no absolutely positioned decoration.
+   3. Every size is a token. No literal px for type or spacing
+      outside :root.
+   4. Lines and markers are real flex children, so they stay
+      centred whatever the font size or line count.
+   ============================================================ */
+
+:root {
+  --paper: #f6f1e4;
+  --ink: #2a241f;
+  --ink-2: #6b6157;
+  --rule: #ddd2c0;
+  --accent: #a63224;
+
+  --font: "Figtree", "Noto Sans TC", system-ui, sans-serif;
+  --ja: "Noto Sans JP", "Noto Sans TC", sans-serif;
+
+  --k: var(--fs-scale, 1);
+  --fs-figure: calc(60px * var(--k));
+  --fs-big: calc(34px * var(--k));
+  --fs-name: calc(19px * var(--k));
+  --fs-text: calc(15px * var(--k));
+  --fs-cap: calc(12px * var(--k));
+
+  --gap: 16px;            /* page gutter, column gap */
+  --air: 20px;            /* between sections */
+  --s1: 4px; --s2: 8px; --s3: 12px;   /* inside a section */
+  --row: calc(24px * var(--k));        /* one list row: shared line box */
+  --row-gap: 6px;
+  --mark: 13px;           /* station marker */
+  --track: 3px;           /* line weight */
+  --tap: 44px;
+  --bar: 52px;
+}
+@media (min-width: 861px) {
+  :root {
+    --fs-figure: calc(112px * var(--k));
+    --fs-big: calc(56px * var(--k));
+    --fs-name: calc(22px * var(--k));
+    --gap: 40px; --air: 28px;
+    --row: calc(26px * var(--k)); --row-gap: 10px;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 var(--fs-text)/1.5 var(--font); font-variant-numeric: tabular-nums; line-break: strict; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-size: inherit; font-weight: 700; }
+[lang="ja"] { font-family: var(--ja); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- text roles (the only four sizes besides the figure) ---------- */
+.cap { font-size: var(--fs-cap); line-height: 1.35; color: var(--ink-2); }
+.name { font-size: var(--fs-name); line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+.big { font-size: var(--fs-big); line-height: 1; font-weight: 800; letter-spacing: -0.01em; }
+.big[lang="ja"] { font-weight: 900; letter-spacing: 0.04em; }
+.nb { white-space: nowrap; }
+.r { text-align: right; }
+.now { color: var(--accent); }
+
+/* ---------- layout primitives ---------- */
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--gap); }   /* width: also inside a flex column */
+.stack { display: flex; flex-direction: column; gap: var(--air); }
+.stack-s { display: flex; flex-direction: column; gap: var(--s2); }
+.stack-0 { display: flex; flex-direction: column; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); }
+.row > * { min-width: 0; }
+.row > .link { flex: none; white-space: nowrap; }   /* a link beside a sentence never breaks */
+
+/* the page: one column on a phone; main | side | aside on a desktop */
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--air); align-items: start; }
+@media (min-width: 861px) { .page { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: 56px; } .page > .col-aside { grid-column: 2; } }
+@media (min-width: 1100px) { .page { grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 3fr); } .page > .col-aside { grid-column: auto; } }
+/* .col-after: after the first screen — last on a phone; under the main column on a desktop
+   (the side columns span both rows; the extra height goes to row 2) */
+@media (min-width: 861px) {
+  .page:has(> .col-after) { grid-template-rows: auto 1fr; }
+  .page > .col-main { grid-row: 1; }
+  .page > .col-after { grid-column: 1; grid-row: 2; }
+}
+@media (min-width: 1100px) { .page > .col-side, .page > .col-aside { grid-row: 1 / span 2; } }
+.col { display: flex; flex-direction: column; gap: var(--air); min-width: 0; }
+
+/* ---------- section head ---------- */
+.sec { display: flex; flex-direction: column; gap: var(--s2); }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); font-size: var(--fs-cap); }
+.sec-h h2 { font-weight: 700; }
+.sec-h h2 span { font-weight: 400; color: var(--ink-2); }
+.link { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.sec-h .link { color: var(--ink-2); white-space: nowrap; }
+
+/* ---------- the figure: one per page ---------- */
+/* the name sits beside the figure when it fits whole; a longer name drops under the figure instead of being
+   split inside a word (only the name's width decides: the caption line is contained) */
+.hero { display: flex; flex-wrap: wrap; column-gap: var(--s3); row-gap: var(--s1); align-items: flex-end; }
+.hero > .figure { flex: none; }
+.hero > .hero-b { flex: 1 0 auto; max-width: 100%; }
+.hero-b > .cap { contain: inline-size; }
+.figure { font-size: var(--fs-figure); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap; }
+.figure small { font: 900 0.28em/1 var(--ja); letter-spacing: 0; }
+/* a dash inside the figure (a range): the figure is set tight, so the dash gets its own air on both sides */
+.fig-sep { margin-inline: 0.1em; }
+/* Keep the date and weekday on one line as the heading column narrows. */
+.hero:has(.fig-tail) { container-type: inline-size; }
+.figure:has(.fig-tail) { font-size: min(var(--fs-figure), 20cqi); }
+.fig-tail {
+  margin-inline-start: 0.14em;
+  letter-spacing: 0;
+  font-weight: 700;
+  font-size: calc(var(--figure-weekday-scale, 0.8) * 1em);
+  vertical-align: calc(var(--figure-weekday-lift, 0.07) * 1em);
+}
+.hero-b { display: flex; flex-direction: column; gap: var(--s1); padding-bottom: var(--s1); }
+.hero-b .name { word-break: keep-all; }   /* a name drops to the next line whole, never split inside */
+.hero-b .cap b { color: var(--ink); }
+.hero-b .cap b.now { color: var(--accent); }
+
+/* ---------- the nine-day line ---------- */
+.trip { display: grid; grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr)); }
+.trip-d { display: flex; flex-direction: column; align-items: stretch; gap: var(--s1); min-height: var(--tap); text-align: center; }
+.trip-m { display: flex; align-items: center; height: 22px; }
+.trip-m::before, .trip-m::after { content: ""; flex: 1; height: var(--track); background: var(--ink); }
+.trip-d:first-child .trip-m::before, .trip-d:last-child .trip-m::after { background: none; }
+.trip-m svg { flex: none; width: 18px; height: 18px; overflow: visible; }
+.trip-m svg * { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.trip-d b { font-size: calc(13px * var(--k)); line-height: 1; font-weight: 600; color: var(--ink-2); }
+.trip-d small { font: 500 calc(10px * var(--k))/1 var(--font); color: var(--ink-2); }
+.trip-d[aria-current] .trip-m svg { width: 24px; height: 24px; }
+.trip-d[aria-current] .trip-m svg * { fill: var(--accent); stroke: var(--accent); }
+.trip-d[aria-current] b { color: var(--ink); font-weight: 800; }
+
+/* ---------- ticket: a record under an ink rule ---------- */
+.ticket { display: flex; flex-direction: column; gap: var(--s3); border-top: 2px solid var(--ink); padding-top: var(--s3); }
+.ticket-big { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); }
+.ticket-big.solo { grid-template-columns: minmax(0, 1fr) auto; }
+.ticket-mid { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-cap); color: var(--ink-2); white-space: nowrap; }
+.ticket-mid::before, .ticket-mid::after { content: ""; flex: 1; border-top: 2px dotted var(--rule); }
+.ticket-mid svg { flex: none; width: 18px; height: 18px; color: var(--ink); }
+.ticket-band { height: 5px; background: var(--ink); }
+/* a ticket in the narrow column, or marked small, sets its big line one step down */
+.ticket.s .big, .col-aside .ticket .big { font-size: var(--fs-name); line-height: 1.25; }
+.ticket .row { flex-wrap: wrap; }
+.ticket .row > * { white-space: nowrap; }
+.ticket-name { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.fields { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--gap); }
+.fields > div { display: flex; flex-direction: column; min-width: 0; }
+.fields dd { font-weight: 800; white-space: nowrap; }
+.ticket-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; border-top: 2px dashed var(--rule); padding-top: var(--s3); }
+.btn, .act { display: grid; place-items: center; min-height: var(--tap); font-weight: 700; white-space: nowrap; }
+.btn { background: var(--ink); color: var(--paper); }
+.act span { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (min-width: 861px) { .ticket-acts { grid-auto-columns: max-content; justify-content: start; column-gap: var(--air); } .btn { padding-inline: var(--gap); } }
+
+/* ---------- rail: a route, one stop per row ---------- */
+.rail { display: flex; flex-direction: column; }
+.rail-i { display: grid; grid-template-columns: calc(var(--fs-name) * 2.9) var(--mark) minmax(0, 1fr) auto; column-gap: var(--s3); align-items: start; }
+.rail-i > time { font-size: var(--fs-name); line-height: var(--row); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.rail-t { align-self: stretch; display: flex; flex-direction: column; align-items: center; }
+.rail-t::before { content: ""; flex: none; width: var(--track); height: calc((var(--row) - var(--mark)) / 2); background: var(--rule); }
+.rail-t::after { content: ""; flex: 1; width: var(--track); background: var(--rule); }
+.rail-t i { flex: none; width: var(--mark); height: var(--mark); border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); }
+.rail-i:first-child .rail-t::before, .rail-i:last-child .rail-t::after { background: none; }
+.rail-b { display: flex; flex-direction: column; padding-bottom: var(--row-gap); min-width: 0; }
+.rail-b h3 { font-size: var(--fs-text); font-weight: 700; line-height: var(--row); word-break: keep-all; }   /* every page: a stop's title is text size; only the time column is in the name size */   /* break at spaces and → only, never inside a name (overflow-wrap is the fallback) */
+.rail-b.one h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-x { display: flex; align-items: center; height: var(--row); font-size: var(--fs-cap); white-space: nowrap; }
+.rail-i.is-now .rail-t i { background: var(--accent); border-color: var(--accent); }
+.rail-i.is-done { color: var(--ink-2); }
+.rail-i.is-done .rail-t i { background: var(--ink-2); border-color: var(--ink-2); }
+.rail-i.is-next .rail-t i { background: var(--ink); }
+.rail-i > time.t-text { font-size: var(--fs-cap); font-weight: 700; letter-spacing: 0; white-space: normal; }
+
+/* ---------- line code: the only place a line colour appears ---------- */
+.via { display: inline-flex; align-items: flex-start; gap: 0.4em; white-space: nowrap; }
+.via-c { flex: none; display: flex; align-items: center; height: 1lh; }   /* (B) the code square's one-line cell: centred on the name's first line */
+.code { flex: none; display: grid; place-items: center; min-width: 1.5em; height: 1.5em; padding-inline: 0.25em; background: var(--seg, var(--ink)); color: #fff; font: 800 0.8em/1 var(--font); }
+.via b { font-weight: 700; }
+.via span { color: var(--ink-2); }
+
+/* ---------- steps: how to connect (Google-Maps style) ---------- */
+.steps { display: flex; align-items: center; gap: var(--s2); overflow-x: auto; scrollbar-width: none; white-space: nowrap; font-size: var(--fs-cap); font-weight: 700; }
+.steps svg { flex: none; width: 16px; height: 16px; }
+.steps .sep { color: var(--ink-2); font-weight: 400; }
+
+.step { display: inline-flex; align-items: center; gap: var(--s1); }
+.steps .code { font-size: var(--fs-cap); }
+
+/* ---------- links in a wrapping row; plain lists ---------- */
+.links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--air); font-size: var(--fs-cap); }
+.links > a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.list { display: flex; flex-direction: column; gap: var(--s1); max-width: 30em; }
+
+/* ---------- facts on one line ---------- */
+.strip { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); }
+.strip > div { display: flex; align-items: baseline; gap: var(--s1); white-space: nowrap; }
+.strip dd { font-size: var(--fs-name); font-weight: 800; letter-spacing: -0.02em; }
+.strip dd small { font-size: var(--fs-cap); font-weight: 600; }
+@media (min-width: 1100px) { .col-aside .strip { flex-direction: column; } }
+
+/* ---------- key/value list ---------- */
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s2) var(--s3); align-items: baseline; }
+.kv dd { font-weight: 600; }
+
+/* ---------- table ---------- */
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th { font-size: var(--fs-cap); font-weight: 400; color: var(--ink-2); text-align: left; padding-block: var(--s1); }
+.tbl td { padding-block: var(--s2); border-top: 1px solid var(--rule); vertical-align: baseline; }
+.tbl .num { text-align: right; font-weight: 800; white-space: nowrap; }
+.tbl .grp td { border-top: 2px solid var(--ink); font-size: var(--fs-name); font-weight: 800; padding-top: var(--s3); }
+
+/* ---------- disclosure ---------- */
+details > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: var(--tap); }
+details > summary::-webkit-details-marker { display: none; }
+details > summary span { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+
+/* ---------- shell ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 40px; font-size: var(--fs-cap); color: var(--ink-2); }
+.top b { color: var(--ink); font-size: calc(14px * var(--k)); }
+.top-nav { display: none; gap: var(--air); }
+.top-nav a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: 0 3px 0 var(--accent); }
+.bar { position: fixed; inset: auto 0 0 0; height: var(--bar); background: var(--paper); border-top: 1px solid var(--rule); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.bar a, .bar button { display: grid; place-items: center; font-size: calc(13px * var(--k)); font-weight: 500; color: var(--ink-2); background: none; border: 0; font-family: inherit; }
+.bar [aria-current] { color: var(--ink); font-weight: 800; box-shadow: inset 0 3px 0 var(--accent); }
+body.has-bar { padding-bottom: calc(var(--bar) + var(--air)); }
+@media (min-width: 861px) { .bar, .top-menu { display: none; } .top-nav { display: flex; } .top { min-height: 56px; } body.has-bar { padding-bottom: var(--air); } }
+
+/* ---------- map frame (Leaflet is set up by the page; this is its frame) ---------- */
+.map-sum { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s3); }
+.map-sum > .cap { grid-column: 2; }
+.map-sum p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s2); font-size: var(--fs-cap); }
+.map-sum .name small { font-size: var(--fs-cap); font-weight: 600; }
+.dir-a { flex: none; width: var(--fs-name); height: var(--fs-name); color: var(--ink); }
+.map-sum .dir-a { grid-row: 1 / span 2; width: var(--tap); height: var(--tap); }
+.dirs { display: flex; flex-direction: column; font-size: var(--fs-cap); }
+.dirs li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); min-height: calc(var(--row) + var(--row-gap)); }
+.dirs i { display: grid; place-items: center; width: calc(var(--mark) * 1.7); height: calc(var(--mark) * 1.7); border-radius: 50%; border: 2px solid var(--ink); font-style: normal; font-weight: 800; line-height: 1; }
+/* the next stop is a solid disc, same size and border as the others, so its number stays centred */
+.dirs .is-on i { background: var(--ink); color: var(--paper); }
+.dirs .is-on b { font-weight: 800; }
+.dirs span { font-weight: 800; white-space: nowrap; }
+.dirs small { font-weight: 500; color: var(--ink-2); padding-inline-end: var(--s2); }
+.map-tools { display: inline-flex; flex-wrap: wrap; column-gap: var(--s3); }
+.map > .row { flex-wrap: wrap; }   /* a narrow column puts the tools under the caption, never splits a word (A) */
+.map-tools button { white-space: nowrap; min-height: var(--tap); background: none; border: 0; font: inherit; font-size: var(--fs-cap); color: var(--ink-2); text-decoration: underline 1px var(--rule); text-underline-offset: 4px; cursor: pointer; }
+.map-tools button[aria-pressed="true"] { color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--ink); }
+.map-tools[hidden], .annai-map[hidden], .annai-dial[hidden] { display: none; }
+.annai-map { position: relative; z-index: 0; aspect-ratio: 1 / 1; width: 100%; background: var(--rule); cursor: pointer; }
+.annai-map.is-live { cursor: grab; }
+.annai-map .leaflet-tile-pane { filter: sepia(.18) saturate(.8) brightness(1.03) contrast(.94); }
+.annai-map .leaflet-control-attribution { font-size: var(--fs-cap); }
+/* the north mark is a map overlay: Leaflet controls are positioned the same way */
+.map-north { position: absolute; z-index: 500; inset: var(--s2) var(--s2) auto auto; display: grid; justify-items: center; gap: 2px; padding: var(--s1); background: var(--paper); font: 900 var(--fs-cap)/1 var(--ja); }
+.map-north svg { width: 12px; height: 16px; }
+.annai-dial svg { display: block; width: 100%; max-width: 420px; height: auto; }
+/* Leaflet marker contents (placed by Leaflet's own anchors) */
+.annai-here { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--paper); }
+.annai-pt { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); font: 700 var(--fs-cap)/1 var(--font); }
+.annai-pt.on { background: var(--ink); color: var(--paper); font-weight: 900; }   /* solid, same border: the number stays centred */
+.annai-lbl { display: inline-block; font: 700 var(--fs-cap)/1.2 var(--ja); white-space: nowrap; text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper); }
+.annai-lbl.is-left { position: absolute; right: 0; }
+.annai-lbl.is-here { color: var(--accent); font-weight: 900; }
+.annai-km { display: inline-block; padding: 2px 4px; background: var(--paper); color: var(--accent); font: 800 var(--fs-cap)/1 var(--font); white-space: nowrap; }
+
+/* ---------- hit areas ----------
+   A text link shorter than a fingertip gets an invisible hit area exactly --tap tall, centred on it.
+   It draws nothing and moves nothing (the inset is computed from the link's own height). */
+.link, .rail-b h3 a { position: relative; }
+.link::after, .rail-b h3 a::after { content: ""; position: absolute; inset: calc((var(--tap) - 100%) / -2) 0; }
+
+/* ============================================================
+   Two roles, one language.
+   Phone  = a tool in the middle of the trip: the essentials in one
+            screen; the rest folded or cut to the next few items.
+   Desktop = the briefing before the trip: everything laid out, no
+            folding, no truncation, the whole day and the map visible.
+   Same pieces, same tokens; only how much is shown differs.
+   ============================================================ */
+@media (max-width: 860px) {
+  .only-d { display: none; }
+  .rail.m3 > .rail-i:nth-child(n+4) { display: none; }      /* phone: next three stops */
+  .rail.m3 > .rail-i:nth-child(3) .rail-t::after { background: none; }
+  .only-d.rail-i { display: none; }
+  .rail-i.m-first .rail-t::before, .rail-i.m-last .rail-t::after { background: none; }   /* ends of the phone's window */
+}
+@media (min-width: 861px) {
+  .only-m { display: none; }
+  .rail-b.one h3 { white-space: normal; overflow: visible; }  /* desktop: never truncate */
+  details.more > summary { display: none; }                   /* desktop: opened by K.sync(), no toggle */
+}
+
+/* ---------- hero label in --accent on a phone only (A) ----------
+   K.hero({ labelNow: 'm' }): e.g. 「下一班」 — the phone's one "now" mark; ink on a desktop, where the page
+   already has its three accents (tab, today, this stop). */
+.hero-b .cap b.now-m { color: var(--accent); }
+@media (min-width: 861px) { .hero-b .cap b.now-m { color: var(--ink); } }
+
+/* ============================================================
+   (C) tabs · field · toggles · items · checks · choice · cols · sheet
+   ============================================================ */
+
+/* ---------- tabs: the sub-pages of one page (C) ----------
+   K.tabs(): words only; the current tab bold with an accent underline (like the top navigation). */
+.tabs { display: flex; flex-wrap: wrap; column-gap: var(--air); }
+.tab { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; font: inherit; color: var(--ink-2); white-space: nowrap; cursor: pointer; text-decoration: underline 3px transparent; text-underline-offset: 8px; }
+.tab[aria-selected="true"] { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); }
+@media (max-width: 860px) { .tabs.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
+
+/* ---------- field: a form input on one ink underline (C) ---------- */
+.fld { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.fld-row { display: flex; align-items: baseline; gap: var(--s2); }
+.fld-in { flex: 1; width: 100%; min-width: 0; min-height: var(--tap); padding: 0; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; color: inherit; font: 700 var(--fs-name)/1.25 var(--font); font-variant-numeric: tabular-nums; appearance: none; }
+.fld-in::placeholder { color: var(--ink-2); font-weight: 400; }
+.fld-in::-webkit-inner-spin-button, .fld-in::-webkit-outer-spin-button { appearance: none; }
+.fld-in[type="number"] { -moz-appearance: textfield; }
+.fld-big .fld-in { font-size: var(--fs-big); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.fld-figure .fld-in { font-size: var(--fs-figure); font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+/* a large typed number starts on the label's left edge: proportional digits (a tabular 1 sits inside a wide cell) */
+:is(.fld-figure, .fld-big) .fld-in { font-variant-numeric: proportional-nums; }
+.fld-u { flex: none; font-size: var(--fs-cap); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.fld-row > .act { flex: none; }
+.fld-inline { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--s2); }
+.fld-inline .fld-in { flex: none; width: 7ch; }
+
+/* ---------- toggles: on/off words in a row (C) ---------- pressed = bold with an ink underline */
+.toggles { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--air); }
+.tgl { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; background: none; border: 0; font: inherit; color: var(--ink-2); white-space: nowrap; cursor: pointer; text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+.tgl[aria-pressed="true"] { color: var(--ink); font-weight: 800; text-decoration: underline 3px var(--ink); }
+
+/* ---------- items: a plain list, one thing per row (C) ----------
+   the actions share the title's first line box (height --row), so they centre on it whatever the font size */
+.items { display: flex; flex-direction: column; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); align-items: start; padding-block: var(--s2); border-top: 1px solid var(--rule); }
+.items.no .item { grid-template-columns: calc(var(--fs-cap) * 2) minmax(0, 1fr) auto; }
+.item-no { font-size: var(--fs-cap); line-height: var(--row); font-weight: 700; color: var(--ink-2); }
+.item-b { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.item-b h3 { line-height: var(--row); }
+.item-b > p.only-d { max-width: 30em; }
+.item-x { display: flex; align-items: center; column-gap: var(--s3); height: var(--row); font-size: var(--fs-cap); white-space: nowrap; }
+.item-x .tgl { min-height: 0; position: relative; }
+.item-x .tgl::after { content: ""; position: absolute; inset: calc((var(--tap) - 100%) / -2) 0; }
+
+/* ---------- checks: a checklist drawn as a route (C) ----------
+   the same track as .rail: line above | stop | line below; the stop is the checkbox, solid when checked */
+.checks { display: flex; flex-direction: column; }
+.check { display: grid; grid-template-columns: var(--mark) minmax(0, 1fr); column-gap: var(--s3); min-height: var(--tap); cursor: pointer; }
+.check-t { display: flex; flex-direction: column; align-items: center; }
+.check-t::before { content: ""; flex: none; width: var(--track); height: calc((var(--row) - var(--mark)) / 2); background: var(--rule); }
+.check-t::after { content: ""; flex: 1; width: var(--track); background: var(--rule); }
+.checks > li:first-child .check-t::before, .checks > li:last-child .check-t::after { background: none; }
+.check input { flex: none; width: var(--mark); height: var(--mark); margin: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); appearance: none; cursor: pointer; }
+.check input:checked { background: var(--ink); }
+.check-b { display: flex; flex-direction: column; padding-bottom: var(--row-gap); min-width: 0; }
+.check-b b { line-height: var(--row); }
+.check-b .cap { max-width: 30em; }
+.check-b b { font-size: var(--fs-text); font-weight: 700; }
+.check:has(input:checked) .check-b { color: var(--ink-2); }
+@media (max-width: 860px) { .check:has(input:checked) .check-b .cap { display: none; } }
+/* .checks.todo: the box is a square (route stops are round) and only the box ticks (a --tap hit area centred on it);
+   the title is the summary of its caption: a phone shows the whole title (never cut) and opens the caption on a
+   tap; a desktop lays every caption open */
+.checks.todo .check input { border-radius: 0; }
+.checks.todo .check-t { position: relative; cursor: pointer; }
+.check-hit { position: absolute; top: calc((var(--row) - var(--tap)) / 2); left: calc((var(--mark) - var(--tap)) / 2); width: var(--tap); height: var(--tap); }
+.checks.todo details.check-b > summary { display: block; min-height: 0; }
+.checks.todo .check-b .cap { display: block; }
+@media (min-width: 861px) { .checks.todo details.check-b > summary { pointer-events: none; cursor: default; } }
+/* .checks.flow: a wide desktop runs the route on into a second column (each stop draws its own track) */
+@media (min-width: 1100px) { .checks.flow { display: block; column-count: 2; column-gap: 56px; } .checks.flow > li { break-inside: avoid; } }
+/* .page.wide-main (C): two columns on a desktop, the main the wide one; the side spans both rows */
+@media (min-width: 861px) {
+  .page.wide-main { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); }
+  .page.wide-main > .col-side { grid-row: 1 / span 2; }
+}
+
+/* ---------- choice: two answers side by side (C) ---------- the chosen one bold with a solid marker */
+.choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+.choice-o { display: grid; grid-template-columns: var(--mark) minmax(0, 1fr); column-gap: var(--s2); align-items: start; min-height: var(--tap); padding: 0; background: none; border: 0; font: 400 var(--fs-text)/1.5 var(--font); color: inherit; text-align: left; cursor: pointer; }
+.choice-m { display: flex; align-items: center; height: 1lh; }
+.choice-m i { flex: none; width: var(--mark); height: var(--mark); border: 3px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.choice:has([aria-pressed="true"]) .choice-o { color: var(--ink-2); }
+.choice .choice-o[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+.choice-o[aria-pressed="true"] .choice-m i { background: var(--ink); }
+
+/* ---------- cols: equal pieces side by side (C) ---------- */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--air); align-items: start; }
+@media (min-width: 861px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap) 56px; } }
+@media (min-width: 1100px) { .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- sheet: a full-screen dialog on the paper (C) ---------- */
+dialog.sheet { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: var(--paper); color: var(--ink); }
+dialog.sheet::backdrop { background: var(--paper); }
+.sheet-in { display: flex; flex-direction: column; gap: var(--air); padding-block: var(--gap); }
+.sheet .ticket .big { line-height: 1.3; }
+
+/* ---------- ticket.thin (C): a plain record under a 1px rule (K.ticket({ thin: true })) ---------- */
+.ticket.thin { border-top: 1px solid var(--rule); }
+.ticket.thin .big { line-height: 1.4; }
+
+/* ---------- head (C): K.head() — a name-size heading, its caption beside it when it fits ---------- */
+.head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); row-gap: var(--s1); }
+.head .name { word-break: keep-all; }
+
+/* ---------- tabs.index (C): an index of tabs on a grid (desktop); one scrolling line on a phone ---------- */
+.tab-h { display: none; }
+@media (min-width: 861px) {
+  .tabs.index { display: grid; grid-template-columns: max-content; grid-auto-columns: max-content; column-gap: var(--air); align-items: center; }
+  .tabs.index > * { grid-row: var(--r); grid-column: var(--c, 1); }
+  .tab-h { display: block; font-weight: 700; color: var(--ink); }
+}
+
+/* ---------- folds (C): a fold's toggle is ordinary text-size link text wherever it sits ---------- */
+details.more > summary { font: 400 var(--fs-text)/1.5 var(--font); color: var(--ink); }
+details.more > summary span { text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+
+/* ---------- page.side-wide (C): main (the figure, a short list) narrow | side wide (e.g. tickets two by two) ---------- */
+@media (min-width: 861px) { .page.side-wide > .col-side { grid-row: 1 / span 2; } }
+@media (min-width: 1100px) { .page.side-wide { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); } }
+
+/* ---------- print (C): ink on white, the active page only; folds open, controls gone ---------- */
+@media print {
+  /* one sheet of A4: the same sizes, one step down */
+  :root { --fs-figure: 44px; --fs-big: 22px; --fs-name: 13px; --fs-text: 10px; --fs-cap: 8px; --air: 10px; --gap: 12px; --row: 16px; --tap: 0px; }
+  html body { background: #fff; font-size: var(--fs-text); }
+  .tabs, .no-print { display: none; }
+  .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--air); }
+}
+
+/* ============================================================
+   (B) page layouts · cols n2 · checks.opt · rail number · table · chart · key
+   ============================================================ */
+
+/* ---------- page layouts (B) ----------
+   .page.two: main | side in two equal columns from 861px (no third column at 1100px).
+   .page.wide-side: two columns from 1240px (the container's full width), the side the wide one (a summary beside
+     its table); below that the summary sits over the table, so a full table never has to squeeze.
+   The side column spans both rows, so .col-after sits right under the main column.
+   .page.sticky: on a desktop the main column stays in view while the side scrolls (sticky, not absolute). */
+@media (min-width: 861px) {
+  .page.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .page.two > .col-side { grid-row: 1 / span 2; }
+  .page.wide-side { grid-template-columns: minmax(0, 1fr); }
+  .page.wide-side > :is(.col-main, .col-side) { grid-row: auto; }
+}
+@media (min-width: 1240px) {
+  .page.wide-side { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .page.wide-side > .col-main { grid-row: 1; }
+  .page.wide-side > .col-side { grid-row: 1 / span 2; }
+  .page.sticky > .col-main { position: sticky; top: var(--air); }
+}
+
+/* ---------- cols n2 (B): K.cols(list, 2) stays two columns on a wide desktop ---------- */
+@media (min-width: 1100px) { .cols.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cols > .end { align-self: end; }   /* (B) a piece that shares the baseline of the row's tallest piece (e.g. facts beside the figure) */
+
+/* ---------- checks.opt (B): a list of options (K.checks({ opt: true })) ----------
+   no track; the title bold only when checked; a checked option stays ink and keeps its caption */
+.checks.opt .check-t::before, .checks.opt .check-t::after { background: none; }
+.checks.opt .check-b b { font-weight: 400; }
+.checks.opt .check:has(input:checked) .check-b { color: var(--ink); }
+.checks.opt .check:has(input:checked) .check-b b { font-weight: 800; }
+@media (max-width: 860px) { .checks.opt .check:has(input:checked) .check-b .cap { display: block; } }
+.checks.opt .check input { border-radius: 0; }   /* several may be chosen: a square (K.choice, one of two, keeps the circle) */
+
+/* ---------- rail number (B): rail item rightNum — the right column is a number in the name size ---------- */
+.rail-x.is-num { font-size: var(--fs-name); font-weight: 800; letter-spacing: -0.02em; }
+
+/* ---------- table (B): K.table() on .tbl ----------
+   columns are separated by padding on the cell after the first (no borders); a header over a number is plain. */
+.tbl :is(th, td) + :is(th, td) { padding-inline-start: var(--s3); }
+.tbl th.num { font-weight: 400; }
+.tbl .link { white-space: nowrap; }
+/* the table's own switch (K.table only 'd' / 'm'): full columns from 600px, one compact line per row below */
+@media (max-width: 599px) { .tbl .t-wide { display: none; } }
+@media (min-width: 600px) { .tbl .t-narrow { display: none; } }
+/* .nb-w: kept whole while the table has room (≥760px); a 600–759px table may break it between words */
+@media (min-width: 760px) { .tbl .nb-w { white-space: nowrap; } }
+/* in a narrow cell the name and note wrap beside the code square, at their spaces only */
+.tbl .via > :not(.via-c) { min-width: 0; white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+
+/* ---------- fields on a grid (B): K.fields(list, { cols }) / K.ticket({ fieldCols }) ----------
+   fixed columns, so neighbouring tickets share their column lines; the last field right-aligned; a value breaks at
+   its spaces only; a caption under a value (e.g. 月台 7, WEST QR) on its own line */
+.fields.g { display: grid; justify-content: stretch; column-gap: var(--s3); }
+.fields.g > div:last-child { align-items: flex-end; text-align: right; }
+.fields.g dd { white-space: normal; word-break: keep-all; overflow-wrap: normal; }
+.fields dd .cap { display: block; font-weight: 400; }
+.fields.g .via { flex-wrap: nowrap; white-space: normal; }
+.fields.g .via b { min-width: 0; word-break: normal; }   /* a Japanese line name too long for its column wraps (large type only) */
+
+/* ---------- one action (B): a ticket's action row with a single link starts at the left ---------- */
+.ticket-acts:has(> :only-child) { grid-auto-columns: max-content; justify-content: start; }
+
+/* a caption inside a K.choice answer (B): its own line, regular weight */
+.choice-o .cap { display: block; font-weight: 400; }
+
+/* ---------- chart (B): K.chart() — a fixed-height frame; the canvas and its message share one grid cell ---------- */
+.chart { position: relative; display: grid; height: calc(var(--row) * 9); }
+.chart > * { grid-area: 1 / 1; min-width: 0; }
+.chart > p { align-self: center; }
+.chart > p[hidden] { display: none; }
+
+/* ---------- key (B): K.key() — a chart legend; the marks are real flex children ---------- */
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--air); font-size: var(--fs-cap); color: var(--ink-2); }
+.key > span { display: inline-flex; align-items: center; gap: var(--s2); white-space: nowrap; }
+.key i { flex: none; width: calc(var(--mark) * 1.5); border-top: 2px solid var(--ink); }
+.key i.dash { border-top-style: dashed; border-top-color: var(--ink-2); }
+.key i.dot { width: var(--s2); height: var(--s2); border: 0; border-radius: 50%; background: var(--c, var(--ink)); }
+
+/* ============================================================
+   (A) page.route · stop body · key dots
+   ============================================================ */
+
+/* ---------- page.route (A): a long route | a side that stays in view ----------
+   K.page({ layout: 'route' }). The side (map first) is sticky; when it is taller than the window it scrolls
+   inside itself, so its foot is never out of reach. */
+@media (min-width: 861px) {
+  .page.route { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .page.route > .col-side { grid-row: 1 / span 2; position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; padding-bottom: var(--air); }
+}
+
+/* ---------- stop body (A): K.stop() — what one stop of a route says, under its title ---------- */
+.stop-b { display: flex; flex-direction: column; gap: var(--s3); padding-block: var(--s2) var(--air); max-width: 40em; }
+.stop-b > p:not([class]) { max-width: 34em; }
+.stop-b form[hidden], .stop-b [hidden] { display: none; }
+.stop-b.apart { padding-bottom: calc(var(--air) * 2); }
+@media (max-width: 860px) { .stop-b.only-d { display: none; } }
+/* a phone has no room for four fixed columns inside a route: the fields of a stop's ticket flow as usual there, so a
+   value (Port Liner, 20–24 分) is never split; the fixed grid lines up the tickets on a desktop */
+@media (max-width: 860px) {
+  .stop-b .fields.g { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--gap); }
+  .stop-b .fields.g dd { white-space: nowrap; }
+  .stop-b .fields.g > div:last-child { align-items: flex-start; text-align: left; }
+}
+@media (min-width: 861px) { .stop-b.only-m { display: none; } }
+
+/* ---------- figure wrap (A): K.hero({ wrap: true }) — a date range breaks after its dash, never inside a date ---------- */
+.hero-b:not(:has(> .name)) > .cap { contain: none; }   /* (A) a hero with a caption and no name: the caption sizes itself */
+.hero > .figure.fig-brk { flex: 0 1 auto; min-width: 0; white-space: normal; overflow-wrap: normal; }
+
+/* ---------- rail fold (A): K.rail item fold — the whole row is the toggle ----------
+   the summary holds the title line (title | ›) and its captions; the › turns when open. A desktop shows the row open
+   with the summary still in place (no › there). */
+.rail-b > details.rail-more > summary { display: flex; flex-direction: column; align-items: stretch; min-height: var(--tap); cursor: pointer; }
+.rail-b > details.rail-more > summary span { text-decoration: none; }   /* the row is the toggle, not a link: no underline */
+.rail-sum { display: flex; align-items: flex-start; justify-content: space-between; column-gap: var(--s3); }
+.rail-chev { flex: none; font: 800 var(--fs-name)/var(--row) var(--font); font-style: normal; color: var(--ink); transition: transform .15s; }
+.rail-more[open] .rail-chev { transform: rotate(90deg); }
+@media (min-width: 861px) {
+  .rail-b > details.rail-more > summary { cursor: default; }
+  .rail-chev { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rail-chev { transition: none; } }
+
+/* ---------- steps on a desktop (A): wrap whole, never cut or scrolled (a phone keeps one scrolling line) ---------- */
+@media (min-width: 861px) {
+  .steps { flex-wrap: wrap; overflow: visible; white-space: normal; row-gap: var(--s1); }
+  .steps .step { white-space: nowrap; }
+}
+
+/* ---------- lines · seq (A): long text as structure (DESIGN §6.5) ----------
+   K.lines: one sentence per line, one left edge, no bullets, at most 30em. K.seq: steps that move whole, the line
+   breaks only between steps (the arrow opens the next step); .seq-t: steps with a time become time | what. */
+.lines-w { display: flex; flex-direction: column; gap: var(--s1); }
+.lines { display: flex; flex-direction: column; gap: var(--s1); max-width: 30em; }
+.lines.cap { font-size: var(--fs-cap); color: var(--ink-2); }
+.seq { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); max-width: 30em; }
+.seq-s { flex: 0 1 auto; display: flex; align-items: baseline; gap: var(--s2); max-width: 100%; }   /* a step that does not fit moves down whole; one longer than the line wraps inside itself */
+.seq-c { min-width: 0; }   /* the step's own text is ordinary inline flow, whatever markup it carries (bold names, links) */
+.seq-a { flex: none; color: var(--ink-2); }
+.seq-t { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: baseline; max-width: 30em; }
+.seq-t > li { display: contents; }
+.seq-t time { font-weight: 700; white-space: nowrap; }
+@media (max-width: 860px) { .lines-w.only-d { display: none; } }
+@media (min-width: 861px) { .lines-w.only-m { display: none; } }
+
+/* ---------- key dots (A): K.key mark 'dots' — a dotted line (walking on a route map) ---------- */
+.key i.dots { border-top: 3px dotted var(--ink); }

@@ -1,0 +1,123 @@
+/* 02-shell.css — what the page frame needs beyond kit.css (.wrap .top .top-nav .bar .trip live there):
+   the brand link, the phone "全部頁面" menu, view switching and print. */
+
+.shell {
+  position: relative;
+  z-index: 8;
+}
+
+/* ---------- header: .top / .top-nav / .bar come from kit.css; here only the brand link, the phone
+   menu button and the opened phone menu ---------- */
+.top-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: calc(14px * var(--fs-scale, 1));
+  white-space: nowrap;
+}
+.top-menu {
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.top-menu[aria-expanded="true"] {
+  font-weight: 800;
+}
+
+/* phone: the nav is a full-height list opened by "全部頁面" (kit.css shows / hides .top-nav and .top-menu) */
+@media (max-width: 860px) {
+  .top-menu { display: inline-flex; }
+}
+.top-nav.is-open {
+  position: fixed;
+  inset: var(--top) 0 0 0;
+  z-index: 20;
+  display: grid;
+  align-content: start;
+  padding: 12px var(--gap) calc(var(--bar) + 24px);
+  background: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.top-nav.is-open a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: var(--fs-name);
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+.top-nav.is-open a[aria-current] {
+  color: var(--ink);
+  font-weight: 800;
+}
+.top-nav.is-open a[aria-current]::before {
+  content: "";
+  width: 4px;
+  align-self: stretch;
+  margin: 12px 14px 12px 0;
+  background: var(--accent);
+}
+
+@media (min-width: 861px) {
+  .top-nav.is-open {
+    position: static;
+    display: flex;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    white-space: nowrap;
+  }
+  .top-nav.is-open a[aria-current]::before {
+    content: none;
+  }
+}
+
+/* ---------- views ---------- */
+.view-panel {
+  display: none;
+}
+.view-panel.active {
+  display: block;
+}
+.view-panel:focus {
+  outline: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view-panel.active {
+    animation: view-in 150ms ease-out;
+  }
+}
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- print: the active view only, ink on white ---------- */
+@media print {
+  .shell,
+  .bar,
+  .no-print,
+  .show-overlay {
+    display: none;
+  }
+  .wrap {
+    max-width: none;
+    padding: 0;
+  }
+  .view-panel.active {
+    animation: none;
+  }
+  a {
+    border-bottom: 0;
+  }
+}
