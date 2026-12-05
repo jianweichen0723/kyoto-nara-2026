@@ -595,7 +595,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=25">
+<link rel="stylesheet" href="./travel-ui.css?v=27">
 </head>
 <body>
 
@@ -613,6 +613,7 @@
       <a class="nav-tab active" data-view="overview" href="#overview">總覽</a>
       <a class="nav-tab" data-view="today" href="#today">今日行程</a>
       <a class="nav-tab" data-view="d1213" data-daily-link href="#d1213">每日路線</a>
+      <a class="nav-tab" data-view="weather" href="#weather">九日天氣</a>
       <a class="nav-tab" data-view="booking" href="#booking">航班・住宿・議程</a>
       <a class="nav-tab" data-view="decision" href="#decision">行前決策</a>
       <a class="nav-tab" data-view="transit" href="#transit">交通總表</a>
@@ -663,9 +664,12 @@
         <dd><button type="button" onclick="openExchangeTool()">日圓 ⇄ 台幣 <span aria-hidden="true">→</span></button></dd>
       </div>
     </dl>
-    <div class="section-head">
+    <div class="section-head overview-route-heading">
       <h2>九日全程與會議路線</h2>
-      <span id="wx-status-line" class="overview-weather">讀取四城天氣預報…</span>
+      <div class="overview-weather">
+        <span id="wx-status-line">讀取四城天氣預報…</span>
+        <a class="weather-link" href="#weather">九日天氣 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div id="overview-days"></div>
 
@@ -698,6 +702,40 @@
       <a href="#guide" onclick="event.preventDefault();openFoodGuideZone();">順路美食與咖啡甜點 <span aria-hidden="true">→</span></a>
       <a href="#guide" onclick="event.preventDefault();openTaxGuideTab();">退稅指南 <span aria-hidden="true">→</span></a>
     </nav>
+  </section>
+
+  <!-- ==================== VIEW: TRIP WEATHER ==================== -->
+  <section id="view-weather" class="view-panel" aria-labelledby="wx-page-title">
+    <header class="weather-header">
+      <div>
+        <p class="kicker">12/13–12/21 ・ 神戶、大阪、京都、奈良</p>
+        <h1 id="wx-page-title" class="display-h2">九日天氣與氣溫變化</h1>
+      </div>
+      <p id="wx-page-status" class="weather-note" role="status">讀取四城天氣預報…</p>
+    </header>
+    <div class="weather-layout">
+      <div class="weather-chart-section">
+        <h2 class="weather-subtitle">每日氣溫範圍 <span>°C</span></h2>
+        <div id="wx-plot"></div>
+      </div>
+      <div>
+        <table class="weather-table">
+          <caption class="weather-subtitle">每日天氣預報</caption>
+          <thead>
+            <tr>
+              <th scope="col">日期</th>
+              <th scope="col">城市</th>
+              <th scope="col">最低</th>
+              <th scope="col">最高</th>
+              <th scope="col">天氣</th>
+              <th scope="col">降水</th>
+            </tr>
+          </thead>
+          <tbody id="wx-daily-rows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="weather-note weather-source">跨城日採表列城市的預報。降水機率採當日各時段的最高值。<a href="https://open-meteo.com/en/docs">資料來源：Open-Meteo</a></p>
   </section>
 
   <!-- ==================== VIEW: FLIGHTS, LODGING & CONFERENCE AGENDA ==================== -->
@@ -2671,16 +2709,18 @@ function refreshStopUI(dayKey, itemId) {
 // Weather State (4 Cities: Kobe, Osaka, Kyoto, Nara — Explicit Status!)
 // ============================================================================
 function wmoText(code) {
-  if (code === null || code === undefined) return '';
+  if (!Number.isFinite(code)) return '';
   if (code === 0) return '晴朗';
   if (code <= 2) return '多雲時晴';
   if (code === 3) return '陰天';
   if (code <= 48) return '有霧';
   if (code <= 57) return '毛毛雨';
   if (code <= 67) return '有雨';
-  if (code <= 77) return '降雪／雨夾雪';
+  if (code <= 77) return '降雪';
   if (code <= 82) return '陣雨';
-  return '雨勢較大';
+  if (code <= 86) return '陣雪';
+  if (code === 96 || code === 99) return '雷雨冰雹';
+  return '雷雨';
 }
 
 function outfitAdvice(tmin, tmax, rain) {
@@ -2762,25 +2802,73 @@ function formatDayWeather(w) {
   };
 }
 
+function renderWeatherPlot(days) {
+  const temperatures = days.flatMap(({ tmin, tmax }) => [tmin, tmax]).filter(Number.isFinite);
+  if (!temperatures.length) {
+    return '<p class="weather-note weather-empty">目前沒有可繪製的氣溫，請查看各日預報狀態。</p>';
+  }
+
+  const floor = Math.floor(Math.min(...temperatures) / 5) * 5;
+  const step = Math.max(5, Math.ceil((Math.max(...temperatures) - floor) / 10) * 5);
+  const position = value => ((value - floor) / (2 * step)) * 100;
+  const ticks = [0, 1, 2].map(index =>
+    `<div class="weather-gridline" style="--position:${index * 50}%"><span>${floor + index * step}</span></div>`).join('');
+  const columns = days.map(({ date, tmax, tmin }) => {
+    const high = Number.isFinite(tmax) ? position(tmax) : null;
+    const low = Number.isFinite(tmin) ? position(tmin) : null;
+    return `<div class="weather-plot-day">
+      ${high === null || low === null ? '' : `<span class="weather-range" style="--position:${low}%;--range:${high - low}%"></span>`}
+      ${high === null ? '' : `<span class="weather-point weather-high" style="--position:${high}%"></span>`}
+      ${low === null ? '' : `<span class="weather-point weather-low" style="--position:${low}%"></span>`}
+      <span class="weather-plot-date">${date.split('/')[1]}</span>
+    </div>`;
+  }).join('');
+  return `
+    <div class="weather-legend" aria-hidden="true"><span class="weather-key-high">最高溫</span><span class="weather-key-low">最低溫</span></div>
+    <div class="weather-plot" aria-hidden="true">${ticks}${columns}</div>
+    ${days.some(day => !Number.isFinite(day.tmin) || !Number.isFinite(day.tmax))
+      ? '<p class="weather-note">未取得的氣溫留白。</p>' : ''}`;
+}
+
+function renderWeatherOverview(coverage, updatedAt = '') {
+  const days = DAY_ORDER.map(key => ({ key, date: DAYS[key].date, ...weatherState[key] }));
+  const temperature = value => Number.isFinite(value) ? `${Math.round(value)}°` : '—';
+  document.getElementById('wx-page-status').textContent = [coverage, updatedAt && `日本時間 ${updatedAt} 取得`].filter(Boolean).join(' · ');
+  document.getElementById('wx-plot').innerHTML = renderWeatherPlot(days);
+  document.getElementById('wx-daily-rows').innerHTML = days.map(day => {
+    const { key, date, city, state, tmin, tmax, code, rain } = day;
+    const hasForecast = state === 'live' || state === 'partial';
+    return `<tr>
+      <th scope="row"><a class="weather-date-link" href="#${key}" aria-label="${date} ${city}行程">${date}</a></th>
+      <td>${city}</td>
+      ${hasForecast ? `
+        <td class="weather-number">${temperature(tmin)}</td>
+        <td class="weather-number weather-max">${temperature(tmax)}</td>
+        <td>${wmoText(code) || '—'}</td>
+        <td class="weather-number">${Number.isFinite(rain) ? `${rain}%` : '—'}</td>
+      ` : `<td colspan="4" class="weather-note">${formatDayWeather(day).statusTag}</td>`}
+    </tr>`;
+  }).join('');
+}
+
 function renderWeatherAll() {
   const forecasts = Object.values(weatherState);
   const completeCount = forecasts.filter(w => w.state === 'live').length;
   const partialCount = forecasts.filter(w => w.state === 'partial').length;
-  const statusEl = document.getElementById('wx-status-line');
-  if (statusEl) {
-    if (completeCount === forecasts.length) {
-      statusEl.textContent = `四城預報 · ${forecasts[0].updatedAt} 更新`;
-    } else if (completeCount > 0 || partialCount > 0) {
-      const parts = [];
-      if (completeCount) parts.push(`${completeCount}/${forecasts.length} 天完整預報`);
-      if (partialCount) parts.push(`${partialCount} 天部分預報`);
-      statusEl.textContent = parts.join(' · ');
-    } else if (forecasts.every(w => w.state === 'offline' || w.state === 'unavailable')) {
-      statusEl.textContent = '連線或預報服務暫不可用';
-    } else {
-      statusEl.textContent = '旅遊日期尚無可用預報';
-    }
+  const updatedAt = forecasts.find(w => w.state === 'live' || w.state === 'partial')?.updatedAt;
+  let coverage;
+  if (completeCount || partialCount) {
+    const parts = [];
+    if (completeCount) parts.push(`${completeCount}/${forecasts.length} 天完整預報`);
+    if (partialCount) parts.push(`${partialCount} 天部分預報`);
+    coverage = parts.join(' · ');
+  } else if (forecasts.every(w => w.state === 'offline' || w.state === 'unavailable')) {
+    coverage = '連線或預報服務暫不可用';
+  } else {
+    coverage = '旅遊日期尚無可用預報';
   }
+  document.getElementById('wx-status-line').textContent = coverage;
+  renderWeatherOverview(coverage, updatedAt);
 
   DAY_ORDER.forEach(k => {
     const w = weatherState[k];
@@ -2968,6 +3056,7 @@ function renderTodayView(animateNext = false) {
         <div class="kicker">當日天氣與穿搭（${wx.statusTag}）</div>
         <div style="font-size:13px;font-weight:700;margin-bottom:3px;">${wx.headline}</div>
         <div style="font-size:12.4px;color:var(--muted);">${wx.advice}</div>
+        <a class="weather-link" href="#weather">九日天氣 <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -4265,6 +4354,7 @@ document.addEventListener('click', event => {
 window.addEventListener('popstate', () => showView(viewFromHash()));
 
 window.addEventListener('DOMContentLoaded', () => {
+  renderWeatherOverview('讀取四城天氣預報…');
   showView(viewFromHash());
   fetchLiveWeather();
   fetchLiveFx();
