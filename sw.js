@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyoto-nara-2026-v14';
+const CACHE_NAME = 'kyoto-nara-2026-v15';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [
@@ -61,7 +61,7 @@ self.addEventListener('fetch', event => {
 
   // Navigation & same-origin HTML: Network-First so online users always see the latest version, with instant offline fallback
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.css') || url.pathname.endsWith('/')) {
       event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
         try {
