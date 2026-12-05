@@ -595,7 +595,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=24">
+<link rel="stylesheet" href="./travel-ui.css?v=25">
 </head>
 <body>
 
@@ -1503,7 +1503,7 @@ const headingUnits = [
   String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s+JR 快速)?`,
   String.raw`\d{1,2}/\d{1,2}|[¥￥]\s*\d[\d,]*`,
   String.raw`搭\s*\d+\s*站`,
-  '落地三宮|先入住換裝|入住換裝|寄行李|早點補眠|傍晚直攻|傍晚|摩耶山|百萬夜景|大阪新町|獅子殿|御堂筋北段|梅田夜景|奈良公園|順走一圈|走回祇園|京都車站|近鐵奈良站',
+  '落地三宮|先入住換裝|入住換裝|寄行李|早點補眠|傍晚直攻|傍晚|摩耶山夜景|摩耶山|百萬夜景|大阪新町|難波八阪|大阪夜景|獅子殿|御堂筋北段|梅田夜景|奈良公園|順走一圈|走回祇園|京都車站|近鐵奈良站',
 ];
 const headingUnitPattern = new RegExp(String.raw`(?:[→⇄]\s*)?(?:${headingUnits.join('|')})`, 'gu');
 
@@ -3076,10 +3076,7 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
           </div>
           <div class="day-card-copy">
             <h3 class="ov-route">
-              <a class="day-card-link" href="#${key}">
-                <span>${renderHeading(day.ovTitle)}</span>
-                <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span>
-              </a>
+              <a class="day-card-link" href="#${key}" aria-label="${day.ovTitle}，查看時刻與地圖">${renderHeading(day.ovTitle)}<span class="ov-route-action" aria-hidden="true">&#8288;↗</span></a>
             </h3>
             <p class="ov-short-route">${day.shortRoute}</p>
           </div>
