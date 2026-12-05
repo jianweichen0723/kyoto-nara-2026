@@ -597,6 +597,11 @@ details.more > summary span { text-decoration: underline 1px var(--rule); text-u
 .rail-b > details.rail-more > summary { display: flex; flex-direction: column; align-items: stretch; min-height: var(--tap); cursor: pointer; }
 .rail-b > details.rail-more > summary span { text-decoration: none; }   /* the row is the toggle, not a link: no underline */
 .rail-sum { display: flex; align-items: flex-start; justify-content: space-between; column-gap: var(--s3); }
+.travel-times { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); color: var(--ink); }
+.travel-times > span { max-width: 100%; }
+@media (max-width: 860px) {
+  .travel-times + .only-m { display: inline-block; margin-block-start: var(--s1); }
+}
 .rail-chev { flex: none; font: 800 var(--fs-name)/var(--row) var(--font); font-style: normal; color: var(--ink); transition: transform .15s; }
 .rail-more[open] .rail-chev { transform: rotate(90deg); }
 @media (min-width: 861px) {
