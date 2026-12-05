@@ -176,7 +176,34 @@
 }
 .overview-map-heading p { margin: 6px 0 0; color: var(--muted); font-size: calc(max(12px, var(--fs-min, 0px)) * var(--fs-scale, 1)); }
 .overview-map-body { grid-column: 2; grid-row: 1 / span 2; min-width: 0; }
-.overview-map-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.overview-map-toolbar { display: grid; gap: 7px; padding-bottom: 10px; }
+.overview-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.overview-map-actions .map-reset-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-bottom: 2px solid transparent;
+}
+.overview-map-actions .map-reset-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.overview-map-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(max(12px, var(--fs-min, 0px)) * var(--fs-scale, 1));
+  line-height: 1.5;
+}
+.overview-map-radii { color: var(--ink); white-space: nowrap; }
 #map-overview { height: 460px; min-height: 0; }
 #overview-region-list .region-row { width: 100%; text-align: left; color: var(--ink); }
 #overview-region-list .region-row-top { gap: 10px; align-items: baseline; }
@@ -307,6 +334,12 @@
 .phrase-row { display: block; width: 100%; min-height: 50px; text-align: left; }
 .phrase-jp, .phrase-zh { display: block; }
 .phrase-open-hint { color: var(--accent); }
+.guide-phrases { max-width: 740px; }
+#exchange-title { scroll-margin-top: calc(62px + env(safe-area-inset-top, 0px)); }
+
+@media screen and (width > 1180px) {
+  #sub-tools-sub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
 
 .show-overlay {
   display: none;
@@ -518,7 +551,6 @@ body:has(.show-overlay[open]) { overflow: hidden; }
     padding-top: 14px;
   }
   .overview-map-body { grid-area: auto; }
-  .overview-map-actions { gap: 4px 8px; }
   #map-overview { height: clamp(280px, 50vh, 380px); }
   #map-overview .overview-place-label { font-size: 12.5px; }
   .region-row { padding: 12px 0; }

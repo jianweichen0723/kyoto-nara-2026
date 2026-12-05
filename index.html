@@ -596,7 +596,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=21">
+<link rel="stylesheet" href="./travel-ui.css?v=22">
 </head>
 <body>
 
@@ -669,7 +669,7 @@
       <a href="#booking">航班、三地飯店與完整議程 <span aria-hidden="true">↗</span></a>
       <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
       <a href="#transit">全程交通總表 <span aria-hidden="true">↗</span></a>
-      <a href="#guide">指南・日文指差卡・匯率 <span aria-hidden="true">↗</span></a>
+      <a href="#guide">指南・換匯・日文卡 <span aria-hidden="true">↗</span></a>
       <a href="#guide" onclick="event.preventDefault();openFoodGuideZone();">順路美食 10 選 ＆ 咖啡甜點 <span aria-hidden="true">↗</span></a>
       <a href="#guide" onclick="event.preventDefault();openTaxGuideTab();">2026 新制退稅指南 <span aria-hidden="true">↗</span></a>
       <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
@@ -678,18 +678,18 @@
     <div class="overview-map-layout">
       <div class="overview-map-heading">
         <h2 class="display-h2">四城同心圓 ＆ 據點總覽</h2>
-        <p id="overview-map-desc">神戶、大阪、京都、奈良四地皆以核心飯店／車站為圓心繪製等距同心圓；切換城市即可檢視周邊直線距離與交通。</p>
+        <p>同心圓表示距飯店或車站的直線距離。點地名可看交通與導航。</p>
       </div>
       <div class="overview-map-body">
-        <div class="map-toolbar">
-          <span id="overview-map-caption">四城同心圓全覽</span>
-          <div class="overview-map-actions" id="overview-preset-bar">
-            <button type="button" class="map-reset-btn" data-preset="kobe" onclick="focusOverviewPreset('kobe')">神戶 2/5/8km</button>
-            <button type="button" class="map-reset-btn" data-preset="osaka" onclick="focusOverviewPreset('osaka')">大阪 1.5/3/5km</button>
-            <button type="button" class="map-reset-btn" data-preset="kyoto" onclick="focusOverviewPreset('kyoto')">京都 3/6/9km</button>
-            <button type="button" class="map-reset-btn" data-preset="nara" onclick="focusOverviewPreset('nara')">奈良 0.5/1/2km</button>
-            <button type="button" class="map-reset-btn" data-preset="kansai" onclick="focusOverviewPreset('kansai')">關西全覽</button>
+        <div class="overview-map-toolbar">
+          <div class="overview-map-actions" id="overview-preset-bar" role="group" aria-label="選擇地圖區域">
+            <button type="button" class="map-reset-btn" data-preset="kansai" aria-pressed="true" onclick="focusOverviewPreset('kansai')">關西全覽</button>
+            <button type="button" class="map-reset-btn" data-preset="kobe" aria-pressed="false" onclick="focusOverviewPreset('kobe')">神戶</button>
+            <button type="button" class="map-reset-btn" data-preset="osaka" aria-pressed="false" onclick="focusOverviewPreset('osaka')">大阪</button>
+            <button type="button" class="map-reset-btn" data-preset="kyoto" aria-pressed="false" onclick="focusOverviewPreset('kyoto')">京都</button>
+            <button type="button" class="map-reset-btn" data-preset="nara" aria-pressed="false" onclick="focusOverviewPreset('nara')">奈良</button>
           </div>
+          <p id="overview-map-caption" class="overview-map-caption" aria-live="polite">圖上標出四城的同心圓與關西機場。</p>
         </div>
         <div id="map-overview" class="map-box"></div>
         <div id="offline-overview" class="offline-map-fallback"></div>
@@ -1041,29 +1041,22 @@
   <!-- ==================== VIEW: GUIDE & TOOLS ==================== -->
   <section id="view-guide" class="view-panel">
     <div class="kicker">現場助手 ＆ 實戰指南</div>
-    <h1 class="display-h1" style="margin-bottom:14px;">三城指差大字卡、匯率、2026 新制退稅與 27 吋行李攻略</h1>
+    <h1 class="display-h1" style="margin-bottom:14px;">日圓換匯、日文卡與旅行指南</h1>
     <div class="inline-tabs" id="guide-sub-tabs">
-      <button class="inline-tab active" data-sub="tools-sub">隨身工具（日文大字卡・匯率・雨備）</button>
+      <button class="inline-tab active" data-sub="tools-sub">日圓換匯・雨天備案</button>
       <button class="inline-tab" data-sub="food-sub">順路美食 10 選 ＆ 咖啡甜點</button>
       <button class="inline-tab" data-sub="tax-sub">2026 新制退稅指南（J-TaxRefund・JPrefund・KIX）</button>
       <button class="inline-tab" data-sub="luggage-sub">27 吋行李・訂位・四城乘車攻略</button>
+      <button class="inline-tab" data-sub="phrases-sub">日文指差卡</button>
     </div>
 
     <!-- Sub-panel A: Pocket Tools -->
     <div id="sub-tools-sub" class="spread-3col">
       <div class="spread-col">
-        <div class="spread-kicker">01｜日文指差大字卡（2 位）</div>
-        <h2 class="spread-title">點一下全螢幕放大，直接給司機／店員看</h2>
-        <div id="phrase-list"></div>
-      </div>
-
-      <div class="spread-col">
-        <div class="spread-kicker">02｜日圓速算 ＆ 2026 免稅新制</div>
-        <h2 class="spread-title">買東西算台幣，吃飯一鍵查附近</h2>
+        <h2 class="spread-title" id="exchange-title" tabindex="-1">日圓 ⇄ 台幣換算</h2>
         <div class="ed-block">
           <div class="conv-rate-row">
-            <span><strong>日圓 ⇄ 台幣換算</strong></span>
-            <span>1 JPY = <input id="fx-rate" class="conv-rate-input" type="number" step="0.0001" value="0.2055"> TWD</span>
+            <label for="fx-rate">1 JPY = <input id="fx-rate" class="conv-rate-input" type="number" step="0.0001" value="0.2055"> TWD</label>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:-4px 0 10px;">
             <span id="fx-status">讀取即時匯率…</span>
@@ -1100,8 +1093,7 @@
       </div>
 
       <div class="spread-col">
-        <div class="spread-kicker">03｜四城雨天備案 ＆ 緊急聯絡</div>
-        <h2 class="spread-title">遇冬雨或強風這樣調最輕鬆</h2>
+        <h2 class="spread-title">四城雨天備案與緊急聯絡</h2>
         <div class="ed-block">
           <div class="ed-h"><span>12/13 神戶（舞子・摩耶山）雨風備案</span><span class="ed-tag">留意停駛</span></div>
           <p class="ed-p">摩耶空中纜車遇強風可能暫停行駛（出發前先查官網運行狀況）。若下雨或起霧能見度差，可改逛<strong>三宮地下街（Santica）、神戶港 umie／Mosaic</strong> 或 <strong>神戶動物王國（全室內，Port Liner 直達）</strong>。</p>
@@ -1123,6 +1115,12 @@
           <div class="emerg-row" style="border-bottom:none;"><span>駐大阪辦事處急難救助</span><span class="emerg-num">+81-90-8794-4568</span></div>
         </div>
       </div>
+    </div>
+
+    <div id="sub-phrases-sub" class="guide-phrases" style="display:none;">
+      <h2 class="spread-title">日文指差卡（2 位）</h2>
+      <p class="ed-p">點一下全螢幕放大，直接給司機或店員看。</p>
+      <div id="phrase-list"></div>
     </div>
 
     <!-- Sub-panel B: 14-Meal En-Route 10-Pick Restaurant Hub -->
@@ -1378,7 +1376,7 @@
   <a class="mb-btn" data-view="overview" href="#overview"><span class="quick-icon" aria-hidden="true">▦</span>總覽</a>
   <a class="mb-btn" data-view="today" href="#today"><span class="quick-icon" aria-hidden="true">◷</span>今日</a>
   <a class="mb-btn" data-view="d1213" data-daily-link href="#d1213"><span class="quick-icon" aria-hidden="true">☷</span>每日路線</a>
-  <button class="mb-btn" data-view="guide" type="button" onclick="openQuickPhraseTab()"><span class="quick-icon icon-jp" aria-hidden="true">あ</span>日文卡</button>
+  <button class="mb-btn" id="exchange-shortcut" data-view="guide" type="button" onclick="openExchangeTool()">換匯</button>
   <button class="mb-btn" type="button" onclick="openBackToHotelCard()"><span class="quick-icon" aria-hidden="true">⌂</span>回飯店</button>
 </nav>
 
@@ -1512,7 +1510,6 @@ const CITY_MAP_CONFIG = {
   kobe: {
     hotelKey: 'kobe',
     title: '神戶｜以 BRENZA HOTEL（三宮）為圓心',
-    caption: '神戶同心圓：直線距離 2／5／8 公里（圓心：BRENZA HOTEL）',
     rings: [2000, 5000, 8000],
     ringLabels: ['2 km', '5 km', '8 km'],
     ringAngleDeg: 270,
@@ -1537,7 +1534,6 @@ const CITY_MAP_CONFIG = {
   osaka: {
     hotelKey: 'osaka',
     title: '大阪｜以 Hotel It Osaka Shinmachi（西區新町）為圓心',
-    caption: '大阪同心圓：直線距離 1.5／3／5 公里（圓心：Hotel It 新町）',
     rings: [1500, 3000, 5000],
     ringLabels: ['1.5 km', '3 km', '5 km'],
     ringAngleDeg: 0,
@@ -1564,7 +1560,6 @@ const CITY_MAP_CONFIG = {
   kyoto: {
     hotelKey: 'kyoto',
     title: '京都｜以 Tabist Kiki Hotel（三條高倉）為圓心',
-    caption: '京都同心圓：直線距離 3／6／9 公里（圓心：Tabist Kiki 三條高倉）',
     rings: [3000, 6000, 9000],
     ringLabels: ['3 km', '6 km', '9 km'],
     ringAngleDeg: 220,
@@ -1591,7 +1586,6 @@ const CITY_MAP_CONFIG = {
   nara: {
     center: { city:'奈良', name:'近鐵奈良站（東向商店街）', jpAddr:'〒630-8215 奈良県奈良市東向中町29', nights:'12/20 奈良核心樞紐', url: gmapsPlace('近鉄奈良駅'), lat: 34.6841, lon: 135.8275 },
     title: '奈良｜以近鐵奈良站（公園入口）為圓心',
-    caption: '奈良同心圓：直線距離 0.5／1／2 公里（圓心：近鐵奈良站）',
     rings: [500, 1000, 2000],
     ringLabels: ['0.5 km', '1 km', '2 km'],
     ringAngleDeg: 315,
@@ -3540,14 +3534,11 @@ function renderOverviewMapLayer(preset) {
   activeOverviewPreset = preset;
 
   document.querySelectorAll('#overview-preset-bar .map-reset-btn').forEach(btn => {
-    const isAct = btn.dataset.preset === preset;
-    btn.style.color = isAct ? 'var(--accent)' : '';
-    btn.style.borderColor = isAct ? 'var(--accent)' : '';
+    btn.setAttribute('aria-pressed', String(btn.dataset.preset === preset));
   });
 
   renderOverviewRegionList(preset);
   const cap = document.getElementById('overview-map-caption');
-  const desc = document.getElementById('overview-map-desc');
 
   if (preset === 'kansai') {
     // Show ALL FOUR cities' concentric rings equally in Kansai overview!
@@ -3566,8 +3557,7 @@ function renderOverviewMapLayer(preset) {
         </div>`
     }));
     overviewMap.fitBounds([[34.36, 134.96], [35.10, 135.92]], { padding: [36, 36], animate: !reduceMotion.matches });
-    if (cap) cap.textContent = '四城同心圓全覽（神戶・大阪・京都・奈良・KIX）';
-    if (desc) desc.textContent = '神戶（2/5/8 km）、大阪（1.5/3/5 km）、京都（3/6/9 km）、奈良（0.5/1/2 km）皆繪製等距同心圓；點上方按鈕切換單城細節。';
+    cap.textContent = '圖上標出四城的同心圓與關西機場。';
     return;
   }
 
@@ -3591,8 +3581,10 @@ function renderOverviewMapLayer(preset) {
   const outerBounds = rings.at(-1).getBounds();
   const zoom = overviewMap.getBoundsZoom(outerBounds, false, L.point(34, 40));
   overviewMap.setView([center.lat, center.lon], zoom, { animate: !reduceMotion.matches });
-  if (cap) cap.textContent = cfg.caption;
-  if (desc) desc.textContent = `${cfg.title}。左側距離皆由圓心直線計算，點地名可看交通與一鍵導航。`;
+  const radiiKm = cfg.rings.map(radius => radius / 1000).join('／');
+  cap.innerHTML = `
+    <span>同心圓半徑 <strong class="overview-map-radii">${radiiKm} 公里</strong></span>
+    <span>圓心 ${center.name}</span>`;
 }
 
 window.focusOverviewPreset = function(preset) {
@@ -3643,6 +3635,14 @@ window.focusOverviewRegion = function(index, openDetails = true) {
 
 // ===== Guide Sub-tabs =====
 const guideTabs = document.querySelectorAll('#guide-sub-tabs .inline-tab');
+const exchangeTab = document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]');
+const exchangeShortcut = document.getElementById('exchange-shortcut');
+function syncExchangeShortcut() {
+  const active = currentActiveView === 'guide' && exchangeTab.classList.contains('active');
+  exchangeShortcut.classList.toggle('active', active);
+  if (active) exchangeShortcut.setAttribute('aria-current', 'page');
+  else exchangeShortcut.removeAttribute('aria-current');
+}
 guideTabs.forEach(button => {
   button.addEventListener('click', () => {
     if (button.classList.contains('active')) return;
@@ -3653,6 +3653,7 @@ guideTabs.forEach(button => {
       pane.style.display = active ? '' : 'none';
       pane.classList.toggle('guide-pane-enter', active);
     });
+    syncExchangeShortcut();
     if (button.dataset.sub === 'food-sub') revealRailSelection(document.getElementById('food-zone-tabs'));
   });
 });
@@ -3715,17 +3716,25 @@ window.openBackToHotelCard = function() {
   openHotelTaxiCard(hKey);
 };
 
-window.openQuickPhraseTab = function() {
+function openGuideTab(tab) {
   switchView('guide');
-  document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]').click();
+  document.querySelector(`#guide-sub-tabs [data-sub="${tab}"]`).click();
+}
+
+window.openExchangeTool = function() {
+  openGuideTab('tools-sub');
+  const title = document.getElementById('exchange-title');
+  title.scrollIntoView({ block: 'start', behavior: 'instant' });
+  title.focus({ preventScroll: true });
+};
+window.openQuickPhraseTab = function() {
+  openGuideTab('phrases-sub');
 };
 window.openTaxGuideTab = function() {
-  switchView('guide');
-  document.querySelector('#guide-sub-tabs [data-sub="tax-sub"]').click();
+  openGuideTab('tax-sub');
 };
 window.openFoodGuideZone = function(zoneKey) {
-  switchView('guide');
-  document.querySelector('#guide-sub-tabs [data-sub="food-sub"]').click();
+  openGuideTab('food-sub');
   if (zoneKey) {
     activeFoodHubZone = zoneKey;
     renderFoodHub();
@@ -4168,7 +4177,7 @@ function showView(viewId, moveFocus = false) {
     lastDailyView = viewId;
     activeTodayKey = viewId;
   }
-  document.querySelectorAll('nav [data-view]').forEach(control => {
+  document.querySelectorAll('nav [data-view]:not(#exchange-shortcut)').forEach(control => {
     if (control.hasAttribute('data-daily-link')) {
       control.dataset.view = lastDailyView;
       control.hash = lastDailyView;
@@ -4178,6 +4187,7 @@ function showView(viewId, moveFocus = false) {
     if (active) control.setAttribute('aria-current', 'page');
     else control.removeAttribute('aria-current');
   });
+  syncExchangeShortcut();
   document.querySelectorAll('.view-panel').forEach(view => view.classList.toggle('active', view === panel));
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (moveFocus || menuWasOpen) {
