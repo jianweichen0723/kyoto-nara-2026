@@ -151,6 +151,8 @@ h1, h2, h3 { font-size: inherit; font-weight: 700; }
 .ticket.s .big, .col-aside .ticket .big { font-size: var(--fs-name); line-height: 1.25; }
 .ticket .row { flex-wrap: wrap; }
 .ticket .row > * { white-space: nowrap; }
+.ticket-pass > .ticket-big + .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.ticket-pass > .ticket-big + .row > div { white-space: normal; }
 .ticket-name { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
 .fields { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--gap); }
 .fields > div { display: flex; flex-direction: column; min-width: 0; }
