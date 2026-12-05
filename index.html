@@ -438,15 +438,10 @@
   .pop-link { font-size: calc(max(12px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--ink); }
 
   /* ===== TRANSIT TABLE & SPREADS ===== */
-  .transit-3col { display: grid; grid-template-columns: 240px 230px 1fr; gap: 0; align-items: start; }
-  .tr-col1 { padding-right: 24px; }
-  .tr-col2 { padding: 0 24px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
-  .tr-col3 { padding-left: 24px; }
   .fare-big { font-size: 48px; font-weight: 700; line-height: 1.04; margin: 10px 0 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .fare-unit { font-size: calc(max(15px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 500; color: var(--muted); margin-left: 4px; }
   .fare-toggle { display: flex; flex-direction: column; gap: 6px; margin: 14px 0 16px; border-top: 1px solid var(--rule); padding-top: 10px; }
   .fare-btn { text-align: left; font-size: calc(max(12.8px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted); padding: 4px 0; }
-  .fare-btn.active { color: var(--accent); font-weight: 700; }
   .inline-tabs { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 16px; }
   .inline-tab { font-size: calc(max(13.5px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted); padding-bottom: 4px; border-bottom: 2px solid transparent; }
   .inline-tab.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
@@ -563,8 +558,8 @@
     .col-left { position: static; max-height: none; padding-right: 0; grid-column: 1; }
     .col-mid { grid-column: 1; padding: 0; border: none; }
     .col-right { grid-column: 2; grid-row: 1 / span 2; padding-left: 0; }
-    .today-3col, .transit-3col, .prep-3col, .spread-3col { grid-template-columns: 1fr; gap: 22px; }
-    .today-c1, .today-c2, .today-c3, .tr-col1, .tr-col2, .tr-col3, .prep-c1, .prep-c2, .prep-c3, .spread-col { padding: 0 !important; border-right: none; border-left: none; }
+    .today-3col, .prep-3col, .spread-3col { grid-template-columns: 1fr; gap: 22px; }
+    .today-c1, .today-c2, .today-c3, .prep-c1, .prep-c2, .prep-c3, .spread-col { padding: 0 !important; border-right: none; border-left: none; }
   }
   @media (max-width: 860px) {
     body { padding-bottom: 64px; }
@@ -601,7 +596,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=20">
+<link rel="stylesheet" href="./travel-ui.css?v=21">
 </head>
 <body>
 
@@ -989,16 +984,19 @@
         <div style="font-size:12px;color:var(--muted);">九日全程交通費試算（每人）</div>
         <div class="fare-big"><span id="fare-total-val">13,870</span><span class="fare-unit">日圓</span></div>
         <div class="fare-toggle">
-          <button class="fare-btn active" data-fare="13870">● 全程基本（含摩耶纜車＋Haruka WEST QR）</button>
-          <button class="fare-btn" data-fare="14370">○ ＋12/18 阪急 PRiVACE 指定席（+¥500）</button>
-          <button class="fare-btn" data-fare="14390">○ ＋12/20 近鐵直達特急（+¥520）</button>
-          <button class="fare-btn" data-fare="14890">○ PRiVACE ＋ 近鐵特急 全加（+¥1,020）</button>
-          <button class="fare-btn" data-fare="14560">○ 若 Haruka 現場買原價（+¥690）</button>
-          <button class="fare-btn" data-fare="16220">○ 12/17 改買大阪周遊卡 1 日券（+¥2,350，含大阪城/歷史館/遊船門票！）</button>
-          <button class="fare-btn" data-fare="4060">○ 僅看 12/18–20 京奈三日（含新町出發）</button>
+          <button class="fare-btn" data-fare="13870" aria-pressed="true"><span>全程基本<span class="fare-option-note">含摩耶纜車與 <span class="transit-unit">Haruka WEST QR</span></span></span></button>
+          <button class="fare-btn" data-fare="14370" aria-pressed="false"><span><span class="transit-unit">＋12/18</span> <span class="transit-unit">阪急 PRiVACE 指定席</span> <span class="transit-unit">（+¥500）</span></span></button>
+          <button class="fare-btn" data-fare="14390" aria-pressed="false"><span><span class="transit-unit">＋12/20</span> <span class="transit-unit">近鐵直達特急</span> <span class="transit-unit">（+¥520）</span></span></button>
+          <button class="fare-btn" data-fare="14890" aria-pressed="false"><span><span class="transit-unit">PRiVACE ＋ 近鐵特急全加</span> <span class="transit-unit">（+¥1,020）</span></span></button>
+          <button class="fare-btn" data-fare="14560" aria-pressed="false"><span><span class="transit-unit">若 Haruka 現場買原價</span> <span class="transit-unit">（+¥690）</span></span></button>
+          <button class="fare-btn" data-fare="16220" aria-pressed="false"><span><span class="transit-unit">12/17</span> <span class="transit-unit">改買大阪周遊卡 1 日券</span> <span class="transit-unit">（+¥2,350）</span><span class="fare-option-note">含大阪城、歷史館、遊船門票</span></span></button>
+          <button class="fare-btn" data-fare="4060" aria-pressed="false"><span>僅看 <span class="transit-unit">12/18–20 京奈三日</span> <span class="transit-unit">（含新町出發）</span></span></button>
         </div>
-        <p style="font-size:12.6px;color:var(--muted);margin:0;">
-          除摩耶纜車（¥1,560 來回）與 Haruka WEST QR（¥2,700）外，其餘鐵道／地鐵／公車皆可刷 ICOCA / Suica。12/17 若購買<strong>大阪周遊卡 1 日券（¥3,500）</strong>，當天地鐵（¥1,150）與大阪城（¥1,200）、大阪歷史博物館（¥600）、道頓堀遊船（¥2,000）全免費，一般成人現省 ¥1,450 以上！
+        <p class="fare-explanation">
+          除 <span class="transit-unit">摩耶纜車（¥1,560 來回）</span> 與 <span class="transit-unit">Haruka WEST QR（¥2,700）</span> 外，其餘鐵道、地鐵、公車皆可刷 <span class="transit-unit">ICOCA / Suica</span>。
+        </p>
+        <p class="fare-explanation">
+          12/17 若買 <strong class="transit-unit">大阪周遊卡 1 日券（¥3,500）</strong>，已包含當日 <span class="transit-unit">地鐵（¥1,150）</span>、<span class="transit-unit">大阪城（¥1,200）</span>、<span class="transit-unit">大阪歷史博物館（¥600）</span> 和 <span class="transit-unit">道頓堀遊船（¥2,000）</span>。成人可省 <span class="transit-unit">¥1,450 以上</span>。
         </p>
       </div>
       <div class="tr-col2">
@@ -1016,6 +1014,12 @@
         <p class="fact-note">三組會議往返各合併成一列。摩耶纜車依來回套票計價。</p>
         <div class="table-scroll">
         <table class="ed-table">
+          <colgroup>
+            <col class="transit-compact">
+            <col class="transit-stations">
+            <col>
+            <col span="4" class="transit-compact">
+          </colgroup>
           <thead>
             <tr>
               <th>日期</th>
@@ -3968,6 +3972,14 @@ document.getElementById('transit-legend').innerHTML = [
   [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'JR 特急 Haruka（京都→KIX）', pillBg:'#0072BC' }],
 ].map(t => `<div class="gm-strip" style="margin:0 0 8px;">${renderStrip(t,'none')}</div>`).join('');
 
+function renderTransitText(value) {
+  const noteAt = value.search(/[（(]/);
+  const main = noteAt === -1 ? value : value.slice(0, noteAt).trimEnd();
+  const parts = main.split(/ (?=[→⇄] )/);
+  if (noteAt !== -1) parts.push(value.slice(noteAt));
+  return parts.map(part => `<span class="transit-unit">${part}</span>`).join(' ');
+}
+
 function renderTransitTable(filterKey = 'all') {
   const rows = filterKey === 'all' ? TRANSIT_LEGS : TRANSIT_LEGS.filter(x => x.group === filterKey);
   let lastDay = '';
@@ -3978,11 +3990,11 @@ function renderTransitTable(filterKey = 'all') {
     return `
       <tr class="${isStart ? 'day-start' : ''}">
         <td class="day-cell">${dayText}</td>
-        <td>${r.seg}</td>
+        <td>${renderTransitText(r.seg)}</td>
         <td><div class="gm-strip" style="margin:0;">${renderStrip(r.tokens,'none')}</div></td>
-        <td>${r.dur}</td>
-        <td style="color:var(--muted);">${r.freq}</td>
-        <td class="num-col">${r.fare}</td>
+        <td class="transit-duration">${r.dur}</td>
+        <td class="transit-frequency" style="color:var(--muted);">${r.freq}</td>
+        <td class="num-col">${renderTransitText(r.fare)}</td>
         <td><a class="nav-ext" href="${gmapsDir(r.orig, r.dest, 'transit')}" target="_blank" rel="noopener">路線 ↗</a></td>
       </tr>`;
   }).join('');
@@ -4000,11 +4012,8 @@ document.querySelectorAll('#transit-day-filters .inline-tab').forEach(btn => {
 document.querySelectorAll('.fare-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.fare-btn').forEach(b => {
-      b.classList.remove('active');
-      b.textContent = b.textContent.replace('●', '○');
+      b.setAttribute('aria-pressed', String(b === btn));
     });
-    btn.classList.add('active');
-    btn.textContent = btn.textContent.replace('○', '●');
     document.getElementById('fare-total-val').textContent = Number(btn.dataset.fare).toLocaleString();
   });
 });
