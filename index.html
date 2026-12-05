@@ -214,25 +214,7 @@
   .wx-rail-state { font-size: calc(max(11px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--faint); margin-bottom: 3px; }
   .wx-rail-advice { font-size: calc(max(12px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--accent); font-weight: 500; margin-top: 3px; }
 
-  /* ===== OVERVIEW: 3-Column Day Spread + Regional Map ===== */
-  .overview-3col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule-dark); }
-  .ov-day-col {
-    padding: 22px 24px 24px 0; border-right: 1px solid var(--rule);
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .ov-day-col:not(:first-child) { padding-left: 24px; }
-  .ov-day-col:last-child { border-right: none; padding-right: 0; }
-  .ov-date-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-  .ov-date { font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
-  .ov-sub { font-size: calc(max(12px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted); }
-  .ov-route { font-size: calc(max(15px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; margin: 0 0 6px; }
-  .ov-spots { font-size: calc(max(12.8px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted); margin: 0 0 10px; }
-  .ov-foot {
-    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule);
-    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: calc(max(12.5px, var(--fs-min, 0px)) * var(--fs-scale, 1));
-  }
-  .ov-key { color: var(--accent); font-weight: 700; }
-
+  /* ===== REGIONAL MAP ===== */
   .region-list { border-top: 1px solid var(--rule-dark); }
   .region-row { padding: 9px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: padding-left 0.12s ease; }
   .region-row:hover { padding-left: 5px; }
@@ -567,8 +549,8 @@
     .nav-tabs { width: 100%; gap: 15px; }
     .nav-tab { padding: 9px 2px; font-size: calc(max(13px, var(--fs-min, 0px)) * var(--fs-scale, 1)); }
     .main-wrap { padding: 16px 14px 72px; }
-    .overview-3col, .decision-grid { grid-template-columns: 1fr; gap: 16px; }
-    .ov-day-col, .dec-cell { padding: 14px 0 !important; border-right: none; border-bottom: 1px solid var(--rule); }
+    .decision-grid { grid-template-columns: 1fr; gap: 16px; }
+    .dec-cell { padding: 14px 0 !important; border-right: none; border-bottom: 1px solid var(--rule); }
     /* Mobile Day View: Compact header -> Map toggle (default collapsed) -> Timeline FIRST -> Notes below! */
     .day-3col { display: flex; flex-direction: column; gap: 10px; }
     .col-left { order: 1; }
@@ -595,7 +577,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=27">
+<link rel="stylesheet" href="./travel-ui.css?v=28">
 </head>
 <body>
 
@@ -644,12 +626,15 @@
         <p class="trip-edition"><time datetime="2026-12-13">2026.12.13</time><span aria-hidden="true">—</span><time datetime="2026-12-21">12.21</time><span class="trip-countdown" id="trip-countdown"></span></p>
         <h1 class="trip-title">神戶・大阪・京都・奈良<span>九日行程與 IEEE AIoT 會議手冊</span></h1>
       </div>
-      <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
+      <div class="masthead-actions">
+        <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
+        <a class="weather-link" href="#weather">九日天氣 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <dl class="trip-facts" aria-label="航班住宿、報告與交通">
       <div class="trip-hotel">
         <dt>航班與三地住宿</dt>
-        <dd><a href="#booking"><span class="fact-link-full">去 12/13 08:20 JX1834（桃園→神戶）｜回 12/21 12:20 JX821（關西→桃園）</span><span class="fact-link-short">航班住宿</span> <span class="fact-link-arrow" aria-hidden="true">↗</span></a><span class="fact-note">12/13 11:45 抵神戶 T2・12/21 14:40 抵桃園 T1｜BRENZA（3晚）→ Hotel It（2晚）→ Tabist（3晚）</span></dd>
+        <dd><a href="#booking"><span class="fact-link-full"><span class="heading-unit">去 12/13 08:20 JX1834（桃園→神戶）</span> <span class="heading-unit">回 12/21 12:20 JX821（關西→桃園）</span></span><span class="fact-link-short">航班住宿</span><span class="fact-link-arrow" aria-hidden="true">&#8288;↗</span></a><span class="fact-note">12/13 11:45 抵神戶 T2・12/21 14:40 抵桃園 T1｜BRENZA（3晚）→ Hotel It（2晚）→ Tabist（3晚）</span></dd>
       </div>
       <div>
         <dt>我的報告｜IEEE AIoT 2026</dt>
@@ -666,10 +651,7 @@
     </dl>
     <div class="section-head overview-route-heading">
       <h2>九日全程與會議路線</h2>
-      <div class="overview-weather">
-        <span id="wx-status-line">讀取四城天氣預報…</span>
-        <a class="weather-link" href="#weather">九日天氣 <span aria-hidden="true">→</span></a>
-      </div>
+      <span id="wx-status-line" class="overview-weather">讀取四城天氣預報…</span>
     </div>
     <div id="overview-days"></div>
 
@@ -715,8 +697,18 @@
     </header>
     <div class="weather-layout">
       <div class="weather-chart-section">
-        <h2 class="weather-subtitle">每日氣溫範圍 <span>°C</span></h2>
-        <div id="wx-plot"></div>
+        <h2 class="weather-subtitle">每日高低溫 <span>°C</span></h2>
+        <p id="wx-chart-message" class="weather-note">讀取氣溫預報…</p>
+        <div id="wx-chart-content" hidden>
+          <div class="weather-legend" aria-hidden="true">
+            <span class="weather-key-high">最高溫</span>
+            <span class="weather-key-low">最低溫</span>
+          </div>
+          <div class="weather-chart-frame">
+            <canvas id="wx-chart" role="img" aria-label="每日高低溫折線圖，完整文字資料見下方預報表"></canvas>
+          </div>
+          <div id="wx-condition-legend" class="weather-legend weather-condition-legend" aria-hidden="true"></div>
+        </div>
       </div>
       <div>
         <table class="weather-table">
@@ -1684,9 +1676,9 @@ const KANSAI_HUBS = [
 const DAY_ORDER = ['d1213', 'd1214', 'd1215', 'd1216', 'd1217', 'day1', 'day2', 'day3', 'd1221'];
 
 const CHAPTERS = [
-  { title: '第一段｜神戶抵達 ＆ IEEE AIoT 2026 會議', hotel: '住：神戶 BRENZA HOTEL（3 晚）', days: ['d1213', 'd1214', 'd1215'] },
-  { title: '第二段｜神戶報告 → 大阪 ＆ 京都東山', hotel: '住：大阪 Hotel It（2 晚）→ 京都 Tabist（3 晚）', days: ['d1216', 'd1217', 'day1'] },
-  { title: '第三段｜京都・奈良巡禮 ＆ 關西機場返台', hotel: '住：京都 Tabist Kiki Hotel → 12/21 JX821 返台', days: ['day2', 'day3', 'd1221'] },
+  { title: '神戶抵達與會議', hotel: '住：神戶 BRENZA HOTEL（3 晚）', days: ['d1213', 'd1214', 'd1215'] },
+  { title: '大阪、京都東山', hotel: '住：大阪 Hotel It（2 晚）→ 京都 Tabist（3 晚）', days: ['d1216', 'd1217', 'day1'] },
+  { title: '京都、奈良與返台', hotel: '住：京都 Tabist Kiki Hotel → 12/21 JX821 返台', days: ['day2', 'day3', 'd1221'] },
 ];
 
 const DAYS = {
@@ -2802,39 +2794,123 @@ function formatDayWeather(w) {
   };
 }
 
-function renderWeatherPlot(days) {
-  const temperatures = days.flatMap(({ tmin, tmax }) => [tmin, tmax]).filter(Number.isFinite);
-  if (!temperatures.length) {
-    return '<p class="weather-note weather-empty">目前沒有可繪製的氣溫，請查看各日預報狀態。</p>';
+const weatherConditions = { sunny: '晴朗', cloudy: '多雲・陰・霧', rain: '雨・雷雨', snow: '降雪', unknown: '天氣待更新' };
+
+function weatherKind(code) {
+  if (!Number.isFinite(code)) return 'unknown';
+  if (code === 0) return 'sunny';
+  if (code <= 48) return 'cloudy';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  return 'rain';
+}
+
+function weatherConditionLabel(code) {
+  const label = wmoText(code);
+  return label ? `<span class="weather-condition is-${weatherKind(code)}">${label}</span>` : '';
+}
+
+let weatherChartLibrary;
+function loadWeatherChart() {
+  if (!weatherChartLibrary) {
+    weatherChartLibrary = new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/chart.js@4.5.1/dist/chart.umd.min.js';
+      script.integrity = 'sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ';
+      script.crossOrigin = 'anonymous';
+      script.onload = () => resolve(window.Chart);
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+  }
+  return weatherChartLibrary;
+}
+
+async function renderWeatherPlot() {
+  const panel = document.getElementById('view-weather');
+  const canvas = document.getElementById('wx-chart');
+  if (!panel.classList.contains('active') || window.Chart?.getChart(canvas)) return;
+
+  const days = DAY_ORDER.map(key => ({ date: DAYS[key].date, ...weatherState[key] }));
+  const message = document.getElementById('wx-chart-message');
+  if (days.every(day => day.state === 'loading')) return;
+  if (!days.some(day => Number.isFinite(day.tmin) || Number.isFinite(day.tmax))) {
+    message.textContent = '目前沒有可繪製的氣溫。';
+    return;
+  }
+  message.textContent = '載入氣溫圖表…';
+  const Chart = await loadWeatherChart();
+  if (!panel.classList.contains('active') || Chart?.getChart(canvas)) return;
+  if (!Chart) {
+    message.textContent = '暫時無法載入圖表，氣溫可在每日預報表查看。';
+    return;
   }
 
-  const floor = Math.floor(Math.min(...temperatures) / 5) * 5;
-  const step = Math.max(5, Math.ceil((Math.max(...temperatures) - floor) / 10) * 5);
-  const position = value => ((value - floor) / (2 * step)) * 100;
-  const ticks = [0, 1, 2].map(index =>
-    `<div class="weather-gridline" style="--position:${index * 50}%"><span>${floor + index * step}</span></div>`).join('');
-  const columns = days.map(({ date, tmax, tmin }) => {
-    const high = Number.isFinite(tmax) ? position(tmax) : null;
-    const low = Number.isFinite(tmin) ? position(tmin) : null;
-    return `<div class="weather-plot-day">
-      ${high === null || low === null ? '' : `<span class="weather-range" style="--position:${low}%;--range:${high - low}%"></span>`}
-      ${high === null ? '' : `<span class="weather-point weather-high" style="--position:${high}%"></span>`}
-      ${low === null ? '' : `<span class="weather-point weather-low" style="--position:${low}%"></span>`}
-      <span class="weather-plot-date">${date.split('/')[1]}</span>
-    </div>`;
-  }).join('');
-  return `
-    <div class="weather-legend" aria-hidden="true"><span class="weather-key-high">最高溫</span><span class="weather-key-low">最低溫</span></div>
-    <div class="weather-plot" aria-hidden="true">${ticks}${columns}</div>
-    ${days.some(day => !Number.isFinite(day.tmin) || !Number.isFinite(day.tmax))
-      ? '<p class="weather-note">未取得的氣溫留白。</p>' : ''}`;
+  const content = document.getElementById('wx-chart-content');
+  content.hidden = false;
+  message.hidden = true;
+  const styles = getComputedStyle(canvas);
+  const color = token => styles.getPropertyValue(token).trim();
+  const pointColors = days.map(day => color(`--wx-${weatherKind(day.code)}`));
+  const dataset = (label, key, low) => ({
+    label,
+    data: days.map(day => Number.isFinite(day[key]) ? day[key] : null),
+    borderColor: color(low ? '--muted' : '--ink'),
+    borderWidth: 1.5,
+    borderDash: low ? [4, 4] : [],
+    pointRadius: 4,
+    pointHoverRadius: 6,
+    pointBorderWidth: 2,
+    pointBorderColor: pointColors,
+    pointBackgroundColor: low ? color('--bg') : pointColors,
+    spanGaps: false
+  });
+
+  const hasUnknown = days.some(day => !Number.isFinite(day.code) && (Number.isFinite(day.tmin) || Number.isFinite(day.tmax)));
+  document.getElementById('wx-condition-legend').innerHTML = Object.entries(weatherConditions)
+    .filter(([kind]) => kind !== 'unknown' || hasUnknown)
+    .map(([kind, label]) => `<span class="weather-condition is-${kind}">${label}</span>`).join('');
+  new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels: days.map(day => day.date.split('/')[1]),
+      datasets: [dataset('最高溫', 'tmax', false), dataset('最低溫', 'tmin', true)]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: 'index', axis: 'x', intersect: false },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: color('--muted'), autoSkip: false, maxRotation: 0 } },
+        y: { grid: { color: color('--rule') }, ticks: { color: color('--muted'), precision: 0 } }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          filter: item => Number.isFinite(item.raw),
+          callbacks: {
+            title: ([item]) => {
+              if (!item) return '';
+              const day = days[item.dataIndex];
+              return [`${day.date} ${day.city}`, wmoText(day.code)].filter(Boolean).join(' · ');
+            },
+            label: item => `${item.dataset.label} ${Math.round(item.raw)}°C`,
+            footer: ([item]) => {
+              const rain = item && days[item.dataIndex].rain;
+              return Number.isFinite(rain) ? `降水機率 ${rain}%` : '';
+            }
+          }
+        }
+      }
+    }
+  });
 }
 
 function renderWeatherOverview(coverage, updatedAt = '') {
   const days = DAY_ORDER.map(key => ({ key, date: DAYS[key].date, ...weatherState[key] }));
   const temperature = value => Number.isFinite(value) ? `${Math.round(value)}°` : '—';
   document.getElementById('wx-page-status').textContent = [coverage, updatedAt && `日本時間 ${updatedAt} 取得`].filter(Boolean).join(' · ');
-  document.getElementById('wx-plot').innerHTML = renderWeatherPlot(days);
+  renderWeatherPlot();
   document.getElementById('wx-daily-rows').innerHTML = days.map(day => {
     const { key, date, city, state, tmin, tmax, code, rain } = day;
     const hasForecast = state === 'live' || state === 'partial';
@@ -2844,7 +2920,7 @@ function renderWeatherOverview(coverage, updatedAt = '') {
       ${hasForecast ? `
         <td class="weather-number">${temperature(tmin)}</td>
         <td class="weather-number weather-max">${temperature(tmax)}</td>
-        <td>${wmoText(code) || '—'}</td>
+        <td>${weatherConditionLabel(code) || '—'}</td>
         <td class="weather-number">${Number.isFinite(rain) ? `${rain}%` : '—'}</td>
       ` : `<td colspan="4" class="weather-note">${formatDayWeather(day).statusTag}</td>`}
     </tr>`;
@@ -2875,6 +2951,15 @@ function renderWeatherAll() {
     const fmt = formatDayWeather(w);
     const ovEl = document.getElementById(`wx-ov-${k}`);
     if (ovEl) ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}`;
+    const glance = document.getElementById(`wx-glance-${k}`);
+    if (w.state === 'live' || w.state === 'partial') {
+      const condition = weatherConditionLabel(w.code);
+      const temperature = Number.isFinite(w.tmin) || Number.isFinite(w.tmax) ? fmt.tempShort : '';
+      glance.hidden = !(condition || temperature);
+      glance.innerHTML = [condition, temperature].filter(Boolean).join(' ');
+    } else {
+      glance.hidden = true;
+    }
     const railEl = document.getElementById(`wx-rail-${k}`);
     if (railEl) {
       railEl.innerHTML = `
@@ -3145,44 +3230,48 @@ window.pickDecision = function(decId, idx) {
 renderDecisions();
 
 // ============================================================================
-// OVERVIEW (3 Chapters × 3 Days = Full 9-Day Grid) & OFFLINE SVG SCHEMATIC
+// OVERVIEW ITINERARY & OFFLINE MAP
 // ============================================================================
 document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
-  <div class="chapter-head">
-    <strong>${ch.title}</strong>
-    <span class="chapter-hotel">${ch.hotel}</span>
-  </div>
-  <div class="overview-3col">
-    ${ch.days.map(key => {
-      const day = DAYS[key];
-      return `
-        <article class="ov-day-col ${key}">
-          <div class="ov-date-row">
-            <span class="ov-date">${day.date}</span>
-            <span class="ov-sub">${day.weekday.split('・')[0]}</span>
-            <span class="ov-city-tag ${day.isConf ? 'conf' : ''}">${day.cityTag}</span>
-          </div>
-          <div class="day-card-copy">
-            <h3 class="ov-route">
-              <a class="day-card-link" href="#${key}" aria-label="${day.ovTitle}，查看時刻與地圖">${renderHeading(day.ovTitle)}<span class="ov-route-action" aria-hidden="true">&#8288;↗</span></a>
-            </h3>
-            <p class="ov-short-route">${day.shortRoute}</p>
-          </div>
-          <details class="disclosure ov-day-details">
-            <summary>交通・天氣・重點</summary>
-            <div class="ov-detail-content">
-              <p class="ov-spots">${day.spotsSummary}</p>
-              <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
-              <div class="ov-foot">
-                <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
-                <div class="ov-key">${day.keyTime}</div>
-                <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
-              </div>
+  <section class="overview-chapter">
+    <header class="chapter-head">
+      <p class="chapter-dates">${DAYS[ch.days[0]].date}–${DAYS[ch.days.at(-1)].date.slice(3)}</p>
+      <h3>${ch.title}</h3>
+      <p class="chapter-hotel">${ch.hotel}</p>
+    </header>
+    <div class="chapter-days">
+      ${ch.days.map(key => {
+        const day = DAYS[key];
+        return `
+          <article class="ov-day-col ${key}">
+            <div class="ov-date-row">
+              <time class="ov-date" datetime="2026-${day.date.replace('/', '-')}">${day.date}</time>
+              <span class="ov-sub">${day.weekday.split('・')[0]}</span>
+              <span class="ov-city-tag ${day.isConf ? 'conf' : ''}">${day.cityTag}</span>
             </div>
-          </details>
-        </article>`;
-    }).join('')}
-  </div>
+            <span class="ov-weather-glance" id="wx-glance-${key}" hidden></span>
+            <div class="day-card-copy">
+              <h4 class="ov-route">
+                <a class="day-card-link" href="#${key}" aria-label="${day.ovTitle}，查看時刻與地圖">${renderHeading(day.ovTitle)}<span class="ov-route-action" aria-hidden="true">&#8288;↗</span></a>
+              </h4>
+              <p class="ov-short-route">${day.shortRoute}</p>
+              <details class="disclosure ov-day-details">
+                <summary>交通・天氣・重點</summary>
+                <div class="ov-detail-content">
+                  <p class="ov-spots">${day.spotsSummary}</p>
+                  <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
+                  <div class="ov-foot">
+                    <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
+                    <div class="ov-key">${day.keyTime}</div>
+                    <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>`;
+      }).join('')}
+    </div>
+  </section>
 `).join('');
 
 const phoneLayout = window.matchMedia('(max-width: 860px)');
@@ -4321,6 +4410,8 @@ function showView(viewId, moveFocus = false) {
   if (viewId === 'overview') {
     initOverviewMap();
     if (overviewMap) setTimeout(() => overviewMap.invalidateSize(), 60);
+  } else if (viewId === 'weather') {
+    renderWeatherPlot();
   } else if (isDailyView) {
     refreshVisibleDayMap(viewId);
   } else if (viewId === 'today') {
