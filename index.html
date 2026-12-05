@@ -182,7 +182,6 @@
     padding-top: 12px; border-top: 1px solid var(--rule-dark);
     font-size: calc(max(13.2px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--ink);
   }
-  .next-backup-lbl { font-size: calc(max(11.5px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 4px; }
 
   .upnext-row {
     padding: 12px 0; border-bottom: 1px solid var(--rule);
@@ -596,7 +595,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=23">
+<link rel="stylesheet" href="./travel-ui.css?v=24">
 </head>
 <body>
 
@@ -659,6 +658,10 @@
         <dt>全程交通試算</dt>
         <dd><a href="#transit"><span class="fact-link-full">36 段大眾運輸・基本 ¥13,870／人</span><span class="fact-link-short">交通試算</span> <span class="fact-link-arrow" aria-hidden="true">↗</span></a><span class="fact-note">含摩耶纜車來回與 Haruka WEST QR（¥2,700 省 ¥690）</span></dd>
       </div>
+      <div class="trip-desktop-exchange">
+        <dt>換匯</dt>
+        <dd><button type="button" onclick="openExchangeTool()">日圓 ⇄ 台幣 <span aria-hidden="true">→</span></button></dd>
+      </div>
     </dl>
     <div class="section-head">
       <h2>九日全程與會議路線</h2>
@@ -690,13 +693,10 @@
 
     <nav class="overview-index" aria-labelledby="overview-resources-title">
       <h2 class="display-h2" id="overview-resources-title">行前資料與工具</h2>
-      <a class="overview-index-repeat" href="#booking">航班、住宿與議程 <span aria-hidden="true">→</span></a>
-      <a class="overview-index-repeat" href="#transit">全程交通總表 <span aria-hidden="true">→</span></a>
       <a href="#decision">行前決策 <span aria-hidden="true">→</span></a>
       <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">→</span></a>
       <a href="#guide" onclick="event.preventDefault();openFoodGuideZone();">順路美食與咖啡甜點 <span aria-hidden="true">→</span></a>
       <a href="#guide" onclick="event.preventDefault();openTaxGuideTab();">退稅指南 <span aria-hidden="true">→</span></a>
-      <a class="overview-index-repeat" href="#guide">換匯與旅行指南 <span aria-hidden="true">→</span></a>
     </nav>
   </section>
 
@@ -704,7 +704,7 @@
   <section id="view-booking" class="view-panel">
     <div class="kicker">全程 2026.12.13 — 12.21</div>
     <h1 class="display-h1 page-heading">航班、住宿與會議</h1>
-    <nav class="phone-only-nav phone-tab-row" aria-label="跳到航班、住宿、跨城交通或議程">
+    <nav class="section-nav phone-tab-row" aria-label="跳到航班、住宿、跨城交通或議程">
       <button type="button" data-section-jump="booking-flights">航班</button>
       <button type="button" data-section-jump="booking-hotels">住宿</button>
       <button type="button" data-section-jump="booking-transfers">跨城交通</button>
@@ -984,10 +984,9 @@
     <div class="kicker">12/13–21 · 36 段大眾運輸與纜車</div>
     <h1 class="display-h1 page-heading">交通總表</h1>
     <div class="transit-3col">
-      <details class="tr-col1 phone-disclosure" open>
+      <details class="tr-col1 disclosure transit-disclosure" open>
         <summary><span>交通費試算</span><strong id="fare-summary-val">¥13,870／人</strong></summary>
-        <div style="font-size:12px;color:var(--muted);">九日全程交通費試算（每人）</div>
-        <div class="fare-big"><span id="fare-total-val">13,870</span><span class="fare-unit">日圓</span></div>
+        <div class="fare-big"><span id="fare-total-val">13,870</span><span class="fare-unit">日圓／人</span></div>
         <div class="fare-toggle">
           <button class="fare-btn" data-fare="13870" aria-pressed="true"><span>全程基本<span class="fare-option-note">含摩耶纜車與 <span class="transit-unit">Haruka WEST QR</span></span></span></button>
           <button class="fare-btn" data-fare="14370" aria-pressed="false"><span><span class="transit-unit">＋12/18</span> <span class="transit-unit">阪急 PRiVACE 指定席</span> <span class="transit-unit">（+¥500）</span></span></button>
@@ -1004,9 +1003,8 @@
           12/17 若買 <strong class="transit-unit">大阪周遊卡 1 日券（¥3,500）</strong>，已包含當日 <span class="transit-unit">地鐵（¥1,150）</span>、<span class="transit-unit">大阪城（¥1,200）</span>、<span class="transit-unit">大阪歷史博物館（¥600）</span> 和 <span class="transit-unit">道頓堀遊船（¥2,000）</span>。成人可省 <span class="transit-unit">¥1,450 以上</span>。
         </p>
       </details>
-      <details class="tr-col2 phone-disclosure" open>
+      <details class="tr-col2 disclosure transit-disclosure" open>
         <summary>路線色標對照</summary>
-        <div style="font-size:12.5px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--rule-dark);margin-bottom:12px;">路線色標對照</div>
         <div id="transit-legend"></div>
       </details>
       <div class="tr-col3">
@@ -1342,7 +1340,7 @@
           <span>行前準備進度</span>
           <strong id="prep-progress-big" class="prep-progress-big" aria-live="polite">0 / 13</strong>
         </div>
-        <details class="phone-disclosure prep-reminders" open>
+        <details class="disclosure prep-reminders">
           <summary>航班、交通卡與必帶物品</summary>
           <dl>
             <dt>航班</dt><dd>星宇 JX1834 / JX821</dd>
@@ -1492,11 +1490,25 @@ function renderToken(t) {
 function renderStrip(tokens, sep = 'chev') {
   return tokens.map((t, i) => {
     const html = renderToken(t);
-    if (i === tokens.length - 1) return html;
-    const next = tokens[i + 1];
-    if (t.type === 'or' || next.type === 'or' || sep === 'none') return html;
-    return html + (sep === 'dot' ? `<span class="gm-dot">·</span>` : `<span class="gm-chev">${SVG_CHEV}</span>`);
+    const previous = tokens[i - 1];
+    if (!previous || t.type === 'or' || previous.type === 'or' || sep === 'none') return html;
+    const separator = sep === 'dot' ? '<span class="gm-dot">·</span>' : `<span class="gm-chev">${SVG_CHEV}</span>`;
+    return `<span class="gm-segment">${separator}${html}</span>`;
   }).join('');
+}
+
+const headingUnits = [
+  String.raw`(?:桃園|神戶|關西)(?:機場)?\s*T[12](?:\s*[（(](?:\d{1,2}:\d{2}|[A-Z]{2}\d{3,4})[）)])?`,
+  String.raw`\b(?:BRENZA HOTEL|Tabist Kiki Hotel|Hotel It|Port Liner|Haruka \d+|IEEE AIoT(?: 2026)?|[A-Z]{2}\d{3,4})\b`,
+  String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s+JR 快速)?`,
+  String.raw`\d{1,2}/\d{1,2}|[¥￥]\s*\d[\d,]*`,
+  String.raw`搭\s*\d+\s*站`,
+  '落地三宮|先入住換裝|入住換裝|寄行李|早點補眠|傍晚直攻|傍晚|摩耶山|百萬夜景|大阪新町|獅子殿|御堂筋北段|梅田夜景|奈良公園|順走一圈|走回祇園|京都車站|近鐵奈良站',
+];
+const headingUnitPattern = new RegExp(String.raw`(?:[→⇄]\s*)?(?:${headingUnits.join('|')})`, 'gu');
+
+function renderHeading(text) {
+  return text.replace(headingUnitPattern, '<span class="heading-unit">$&</span>');
 }
 
 function gmapsDir(orig, dest, mode = 'transit') {
@@ -2908,12 +2920,12 @@ function renderTodayView(animateNext = false) {
   const stripHtml = cur.tokens ? `<div class="gm-strip" style="margin:10px 0;">${renderStrip(cur.tokens)}</div>` : '';
   const curLog = getStopLog(cur.id);
   const priorBackup = document.querySelector('#today-body .next-backup');
-  const showBackup = !phoneLayout.matches || (priorBackup?.open && priorBackup.dataset.stop === cur.id);
+  const showBackup = priorBackup?.open && priorBackup.dataset.stop === cur.id;
 
   const upcomingHtml = upcoming.length ? upcoming.map(it => `
     <button type="button" class="upnext-row" onclick="jumpToDayStop('${d.id}','${it.id}')">
       <span class="upnext-time">${it.time}</span>
-      <span class="upnext-title">${it.title}</span>
+      <span class="upnext-title">${renderHeading(it.title)}</span>
       <span class="upnext-meta">${it.latest || it.meta}</span>
     </button>
   `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程，辛苦了！需要回飯店可點右下角或底部「回飯店」。</p>`;
@@ -2922,30 +2934,29 @@ function renderTodayView(animateNext = false) {
     <div class="today-c1${animateNext ? ' next-updated' : ''}">
       <div class="kicker">${allDone ? '本日已全部記錄' : `${d.date} ${d.city} · 下一站（第 ${nextIdx + 1} 段）`}</div>
       <div class="next-time-big">${cur.time}</div>
-      <h2 class="next-title" tabindex="-1">${cur.title}</h2>
+      <h2 class="next-title" tabindex="-1">${renderHeading(cur.title)}</h2>
       ${stripHtml}
       <div class="next-deadline">時間提醒 <strong>${cur.latest || cur.time}</strong></div>
-      <p class="next-description">${cur.desc}</p>
       <div class="next-actions">
         <div class="next-primary">
-        <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener"><span><span class="next-maps-label">Google Maps </span>導航 ↗</span></a>
-        <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'已去・下一站'}</button>
+          <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener"><span><span class="next-maps-label">Google Maps </span>導航 ↗</span></a>
+          <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'已去・下一站'}</button>
         </div>
         <div class="next-secondary">
-        <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
-        ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-food-panel" data-open-lbl="▾ 收合 10 選餐廳" data-close-lbl="▸ 順路 10 選餐廳" onclick="toggleFoodPanel(event,'today-food-panel','${cur.foodZone}',this)">▸ 順路 10 選餐廳</button>` : ''}
-        ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-cafe-panel" data-open-lbl="▾ 收合咖啡・甜點" data-close-lbl="▸ 順路咖啡・甜點" onclick="toggleFoodPanel(event,'today-cafe-panel','${cur.cafeZone}',this)">▸ 順路咖啡・甜點</button>` : ''}
-        ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
-        ${cur.extraUrl ? (cur.extraUrl === '#tax-guide' ? `<button type="button" class="link-ul accent" onclick="openTaxGuideTab()">${cur.extraLabel || '退稅指南'} ↗</button>` : `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>`) : ''}
+          <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
+          ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-food-panel" data-open-lbl="▾ 收合 10 選餐廳" data-close-lbl="▸ 順路 10 選餐廳" onclick="toggleFoodPanel(event,'today-food-panel','${cur.foodZone}',this)">▸ 順路 10 選餐廳</button>` : ''}
+          ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-cafe-panel" data-open-lbl="▾ 收合咖啡・甜點" data-close-lbl="▸ 順路咖啡・甜點" onclick="toggleFoodPanel(event,'today-cafe-panel','${cur.cafeZone}',this)">▸ 順路咖啡・甜點</button>` : ''}
+          ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
+          ${cur.extraUrl ? (cur.extraUrl === '#tax-guide' ? `<button type="button" class="link-ul accent" onclick="openTaxGuideTab()">${cur.extraLabel || '退稅指南'} ↗</button>` : `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>`) : ''}
         </div>
       </div>
-      <details class="next-backup phone-disclosure" data-stop="${cur.id}" ${showBackup ? 'open' : ''}>
-        <summary>錯過時的備案</summary>
-        <div class="next-backup-lbl">錯過時的備案</div>
-        <div>${cur.backup || d.notes[0]}</div>
-      </details>
       ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<div class="food-panel" id="today-food-panel" data-fzone="${cur.foodZone}"></div>` : ''}
       ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<div class="food-panel" id="today-cafe-panel" data-fzone="${cur.cafeZone}"></div>` : ''}
+      <p class="next-description">${cur.desc}</p>
+      <details class="disclosure next-backup" data-stop="${cur.id}" ${showBackup ? 'open' : ''}>
+        <summary>錯過時的備案</summary>
+        <div>${cur.backup || d.notes[0]}</div>
+      </details>
     </div>
 
     <div class="today-c2">
@@ -3032,7 +3043,7 @@ function renderDecisions() {
     return `
       <div class="dec-cell">
         <div class="dec-num">${dec.num.split('｜').at(-1)}</div>
-        <h2 class="dec-q">${dec.q}</h2>
+        <h2 class="dec-q">${renderHeading(dec.q)}</h2>
         ${bodyHtml}
         <p class="dec-note">${dec.note}</p>
       </div>`;
@@ -3066,13 +3077,13 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
           <div class="day-card-copy">
             <h3 class="ov-route">
               <a class="day-card-link" href="#${key}">
-                <span>${day.ovTitle}</span>
+                <span>${renderHeading(day.ovTitle)}</span>
                 <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span>
               </a>
             </h3>
             <p class="ov-short-route">${day.shortRoute}</p>
           </div>
-          <details class="ov-day-details" open>
+          <details class="disclosure ov-day-details">
             <summary>交通・天氣・重點</summary>
             <div class="ov-detail-content">
               <p class="ov-spots">${day.spotsSummary}</p>
@@ -3090,13 +3101,15 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
 `).join('');
 
 const phoneLayout = window.matchMedia('(max-width: 860px)');
-function syncResponsiveDetails() {
-  document.querySelectorAll('.ov-day-details, .day-brief, .phone-disclosure').forEach(details => {
-    details.open = !phoneLayout.matches;
+const compactTransitLayout = window.matchMedia('(width < 1024px)');
+function syncTransitDetails() {
+  document.querySelectorAll('#view-transit .transit-disclosure').forEach(details => {
+    details.open = !compactTransitLayout.matches;
   });
 }
+syncTransitDetails();
+compactTransitLayout.addEventListener('change', syncTransitDetails);
 phoneLayout.addEventListener('change', () => {
-  syncResponsiveDetails();
   revealSelectedDate(document.querySelector('.view-panel.active'));
   if (dailyViews.has(currentActiveView)) refreshVisibleDayMap(currentActiveView);
 });
@@ -3292,7 +3305,7 @@ function buildDayView(dayKey) {
       <div class="tl-row ${stCls}" id="row-${dayKey}-${idx}" onclick="focusDayItem('${dayKey}', ${idx})">
         <div class="tl-time">${it.time}</div>
         <div>
-          <div class="tl-title">${numPrefix}${it.title}</div>
+          <div class="tl-title">${numPrefix}${renderHeading(it.title)}</div>
           ${stripHtml}
           <p class="tl-desc">${it.desc}</p>
           <div class="tl-meta-line">
@@ -3335,12 +3348,13 @@ function buildDayView(dayKey) {
     <nav class="daily-nav" aria-label="切換九日行程">${dates}</nav>
     <div class="day-3col">
       <aside class="col-left">
-        <div class="kicker day-kicker">${d.kicker}</div>
-        <h1 class="display-h2">${d.title}</h1>
+        <div class="kicker day-kicker"><time datetime="${d.iso}">${d.date}</time> · ${d.weekday}</div>
+        <h1 class="display-h2">${renderHeading(d.title)}</h1>
         <div class="focal-clock">${d.focalClock}</div>
-        <div class="focal-sub">${d.focalSub}</div>
-        <details class="day-brief" open>
+        <div class="focal-sub">${renderHeading(d.focalSub)}</div>
+        <details class="disclosure day-brief">
           <summary>出發・住宿・天氣</summary>
+          <p class="day-route-context">${d.kicker}</p>
           <div class="day-facts">
             <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
             <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
@@ -3354,10 +3368,10 @@ function buildDayView(dayKey) {
         </button>
         <div class="zone-nav-label">地圖分區聚焦（同步跳轉時刻）</div>
         <div class="zone-list">${zonesHtml}</div>
-        <div class="field-notes">
-          <div class="field-notes-label">${d.date} 現場筆記</div>
+        <details class="disclosure field-notes daily-notes">
+          <summary>現場筆記</summary>
           ${notesHtml}
-        </div>
+        </details>
       </aside>
 
       <div class="col-mid">
@@ -3393,7 +3407,6 @@ function buildDayView(dayKey) {
 }
 
 DAY_ORDER.forEach(buildDayView);
-syncResponsiveDetails();
 
 window.toggleStepDetail = function(ev, panelId, btn) {
   ev.stopPropagation();
