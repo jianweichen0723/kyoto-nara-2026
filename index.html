@@ -279,10 +279,9 @@
   .day-facts .fact-v.accent { color: var(--accent); }
 
   .zone-nav-label { font-size: calc(max(11px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin: 12px 0 5px; }
-  .zone-list { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+  .zone-list { display: flex; flex-direction: column; gap: 2px; }
   .zone-btn {
-    text-align: left; padding: 7px 0; font-size: calc(max(12.6px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted);
-    border-bottom: 1px solid var(--rule);
+    text-align: left; padding: 6px 0; font-size: calc(max(12.6px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted);
     display: flex; justify-content: space-between; align-items: center;
   }
   .zone-btn:hover { color: var(--ink); }
@@ -577,7 +576,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=29">
+<link rel="stylesheet" href="./travel-ui.css?v=31">
 </head>
 <body>
 
@@ -654,15 +653,18 @@
         <dd><button type="button" onclick="openExchangeTool()">日圓 ⇄ 台幣 <span aria-hidden="true">→</span></button></dd>
       </div>
     </dl>
-    <div class="section-head overview-route-heading">
-      <h2>九日全程與會議路線</h2>
-      <span id="wx-status-line" class="overview-weather">讀取四城天氣預報…</span>
-    </div>
-    <div id="overview-days"></div>
+    <div class="overview-workspace">
+      <section aria-labelledby="overview-route-title">
+        <div class="section-head overview-route-heading">
+          <h2 id="overview-route-title">九日全程與會議路線</h2>
+          <span id="wx-status-line" class="overview-weather">讀取四城天氣預報…</span>
+        </div>
+        <div id="overview-days"></div>
+      </section>
 
-    <div class="overview-map-layout">
+      <section class="overview-map-layout" aria-labelledby="overview-map-title">
       <div class="overview-map-heading">
-        <h2 class="display-h2">四城同心圓 ＆ 據點總覽</h2>
+        <h2 class="display-h2" id="overview-map-title">四城同心圓 ＆ 據點總覽</h2>
         <p>同心圓表示直線距離。點地名可看交通與導航。</p>
       </div>
       <div class="overview-map-body">
@@ -680,6 +682,7 @@
         <div id="offline-overview" class="offline-map-fallback"></div>
       </div>
       <div id="overview-region-list" class="region-list"></div>
+      </section>
     </div>
 
     <nav class="overview-index" aria-labelledby="overview-resources-title">
@@ -718,6 +721,13 @@
       <div>
         <table class="weather-table">
           <caption class="weather-subtitle">每日天氣預報</caption>
+          <colgroup>
+            <col class="weather-date-col">
+            <col class="weather-city-col">
+            <col class="weather-temp-col" span="2">
+            <col>
+            <col class="weather-rain-col">
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">日期</th>
@@ -1105,18 +1115,18 @@
               <label class="conv-label" for="jpy-in">日圓（JPY ¥）</label>
               <input id="jpy-in" class="conv-input" type="number" value="5500" inputmode="numeric">
             </div>
-            <div style="padding-bottom:10px;color:var(--muted);font-weight:700;">⇄</div>
+            <div class="conv-direction" aria-hidden="true">⇄</div>
             <div>
               <label class="conv-label" for="twd-in">台幣（TWD NT$）</label>
               <input id="twd-in" class="conv-input" type="number" value="1130" inputmode="numeric">
             </div>
           </div>
           <div class="quick-jpy">
-            <button class="quick-btn" onclick="setJpy(500)">¥500</button>
-            <button class="quick-btn" onclick="setJpy(1000)">¥1,000</button>
-            <button class="quick-btn" onclick="setJpy(2700)">¥2,700</button>
-            <button class="quick-btn" onclick="setJpy(5500)">¥5,500</button>
-            <button class="quick-btn" onclick="setJpy(10000)">¥10,000</button>
+            <button type="button" class="quick-btn" data-jpy="500" aria-pressed="false">¥500</button>
+            <button type="button" class="quick-btn" data-jpy="1000" aria-pressed="false">¥1,000</button>
+            <button type="button" class="quick-btn" data-jpy="2700" aria-pressed="false">¥2,700</button>
+            <button type="button" class="quick-btn" data-jpy="5500" aria-pressed="true">¥5,500</button>
+            <button type="button" class="quick-btn" data-jpy="10000" aria-pressed="false">¥10,000</button>
           </div>
           <div class="tax-note">
             <strong>2026/11/1 起日本免稅新制<span class="heading-unit">（先付含稅、出境退稅）</span></strong><br>
@@ -1413,8 +1423,8 @@
 <nav class="mobile-bottom-bar" aria-label="快捷工具列">
   <a class="mb-btn" data-view="overview" href="#overview"><span class="quick-icon" aria-hidden="true">▦</span>總覽</a>
   <a class="mb-btn" data-view="today" href="#today"><span class="quick-icon" aria-hidden="true">◷</span>今日</a>
-  <a class="mb-btn" data-view="d1213" data-daily-link href="#d1213"><span class="quick-icon" aria-hidden="true">☷</span>每日路線</a>
-  <button class="mb-btn" id="exchange-shortcut" data-view="guide" type="button" onclick="openExchangeTool()">換匯</button>
+  <a class="mb-btn" data-view="d1213" data-daily-link href="#d1213"><span class="quick-icon" aria-hidden="true">▤</span>每日路線</a>
+  <button class="mb-btn" id="exchange-shortcut" data-view="guide" type="button" onclick="openExchangeTool()"><span class="quick-icon" aria-hidden="true">⇄</span>換匯</button>
   <button class="mb-btn" type="button" onclick="openBackToHotelCard()"><span class="quick-icon" aria-hidden="true">⌂</span>回飯店</button>
 </nav>
 
@@ -1536,10 +1546,10 @@ function renderStrip(tokens, sep = 'chev') {
 
 const headingUnits = [
   String.raw`(?:桃園|神戶|關西)(?:機場)?\s*T[12](?:\s*[（(](?:\d{1,2}:\d{2}|[A-Z]{2}\d{3,4})[）)])?`,
-  String.raw`星宇航空\s+[A-Z]{2}\d{3,4}|稻荷\s*\d+\s*號月台`,
+  String.raw`星宇航空\s+[A-Z]{2}\d{3,4}|稻荷\s*\d+\s*號月台|京都 Tabist|大阪 Hotel It|神戶 BRENZA HOTEL`,
   String.raw`\b(?:BRENZA HOTEL|Tabist Kiki Hotel|Hotel It|Port Liner|WEST QR Haruka|Haruka \d+|IEEE AIoT(?: 2026)?|[A-Z]{2}\d{3,4})\b`,
   String.raw`[（(]\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?[）)]`,
-  String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s*(?:結束|入住)|\s+JR 快速)?`,
+  String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s*(?:結束|(?:新町)?入住)|\s+JR 快速)?`,
   String.raw`\d{1,2}/\d{1,2}|[¥￥]\s*\d[\d,]*`,
   String.raw`搭\s*\d+\s*站`,
   '落地三宮|先入住換裝|入住換裝|寄行李|早點補眠|傍晚直攻|傍晚|摩耶山夜景|摩耶山|百萬夜景|大阪新町|難波八阪|大阪夜景|獅子殿|御堂筋北段|梅田夜景|奈良公園|順走一圈|走回祇園|京都車站|近鐵奈良站',
@@ -1686,9 +1696,9 @@ const KANSAI_HUBS = [
 const DAY_ORDER = ['d1213', 'd1214', 'd1215', 'd1216', 'd1217', 'day1', 'day2', 'day3', 'd1221'];
 
 const CHAPTERS = [
-  { title: '神戶抵達與會議', hotel: '住：神戶 BRENZA HOTEL（3 晚）', days: ['d1213', 'd1214', 'd1215'] },
-  { title: '大阪、京都東山', hotel: '住：大阪 Hotel It（2 晚）→ 京都 Tabist（3 晚）', days: ['d1216', 'd1217', 'day1'] },
-  { title: '京都、奈良與返台', hotel: '住：京都 Tabist Kiki Hotel → 12/21 JX821 返台', days: ['day2', 'day3', 'd1221'] },
+  { title: '神戶抵達與會議', stays: ['神戶 BRENZA（3 晚）'], days: ['d1213', 'd1214', 'd1215'] },
+  { title: '大阪、京都東山', stays: ['大阪 Hotel It（2 晚）', '京都 Tabist Kiki（3 晚）'], days: ['d1216', 'd1217', 'day1'] },
+  { title: '京都、奈良與返台', stays: ['京都 Tabist Kiki（3 晚）', '12/21 JX821 返台'], days: ['day2', 'day3', 'd1221'] },
 ];
 
 const DAYS = {
@@ -1894,7 +1904,7 @@ const DAYS = {
     ovTitle: 'AIoT-15 報告 → 難波八阪 → 大阪夜景', cityTag: '報告→大阪', isConf: true,
     kicker: '12/16（三）・AIoT-15 報告 → 神戶赴大阪入住 → 難波八阪神社 → 中之島＆梅田夜景',
     title: '上午報告後輕裝赴大阪，傍晚獅子殿→搭 2 站接御堂筋北段點燈→梅田夜景',
-    focalClock: '08:30', focalSub: '★ 我的報告 AIoT-15（10:30 結束｜15:00 新町入住）',
+    focalClock: '08:30', focalSub: '我的報告 AIoT-15 · 10:30 結束，15:00 新町入住',
     shortRoute: 'BRENZA 退房 → AIoT-15 → 舞子＆午餐 → 新町入住 → 難波八阪 → 本町御堂筋 → 中之島 → 梅田藍天',
     spotsSummary: '07:25 退房寄行李、08:30–10:30 AIoT-15 報告、舞子大橋與三宮神戶牛午餐、15:00 新町入住、難波八阪神社（巨大獅子殿）、本町走御堂筋點燈至中之島光之文藝復興、梅田晚餐與藍天大廈空中庭園。',
     departLabel: '07:25 退房出發', ridesLabel: '10 段・¥2,610（含舞子）', keyTime: '08:30 報告｜17:00 八阪關門',
@@ -2891,8 +2901,8 @@ async function renderWeatherPlot() {
       animation: false,
       interaction: { mode: 'index', axis: 'x', intersect: false },
       scales: {
-        x: { grid: { display: false }, ticks: { color: color('--muted'), autoSkip: false, maxRotation: 0 } },
-        y: { grid: { color: color('--rule') }, ticks: { color: color('--muted'), precision: 0 } }
+        x: { grid: { display: false }, border: { display: false }, ticks: { color: color('--muted'), autoSkip: false, maxRotation: 0 } },
+        y: { grid: { color: color('--rule') }, border: { display: false }, ticks: { color: color('--muted'), precision: 0, maxTicksLimit: 5 } }
       },
       plugins: {
         legend: { display: false },
@@ -2953,7 +2963,9 @@ function renderWeatherAll() {
   } else {
     coverage = '旅遊日期尚無可用預報';
   }
-  document.getElementById('wx-status-line').textContent = coverage;
+  const overviewCoverage = document.getElementById('wx-status-line');
+  overviewCoverage.textContent = completeCount || partialCount ? `預報 ${completeCount + partialCount}/${forecasts.length} 天` : coverage;
+  overviewCoverage.setAttribute('aria-label', coverage);
   renderWeatherOverview(coverage, updatedAt);
 
   DAY_ORDER.forEach(k => {
@@ -2962,14 +2974,12 @@ function renderWeatherAll() {
     const ovEl = document.getElementById(`wx-ov-${k}`);
     if (ovEl) ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}`;
     const glance = document.getElementById(`wx-glance-${k}`);
-    if (w.state === 'live' || w.state === 'partial') {
-      const condition = weatherConditionLabel(w.code);
-      const temperature = Number.isFinite(w.tmin) || Number.isFinite(w.tmax) ? fmt.tempShort : '';
-      glance.hidden = !(condition || temperature);
-      glance.innerHTML = [condition, temperature].filter(Boolean).join(' ');
-    } else {
-      glance.hidden = true;
-    }
+    const condition = weatherConditionLabel(w.code);
+    const temperature = Number.isFinite(w.tmin) || Number.isFinite(w.tmax) ? fmt.tempShort : '';
+    glance.innerHTML = condition || temperature
+      ? `${condition}${temperature ? `<span class="ov-weather-temp">${temperature}</span>` : ''}`
+      : `<span class="ov-weather-state">${fmt.tempShort}</span>`;
+    glance.setAttribute('aria-label', `${DAYS[k].date} ${w.city}，${[wmoText(w.code), temperature || fmt.tempShort].filter(Boolean).join('，')}。查看九日天氣。`);
     const railEl = document.getElementById(`wx-rail-${k}`);
     if (railEl) {
       railEl.innerHTML = `
@@ -3139,9 +3149,10 @@ function renderTodayView(animateNext = false) {
 
   document.getElementById('today-body').innerHTML = `
     <div class="today-c1${animateNext ? ' next-updated' : ''}">
+      <section class="next-focus" aria-labelledby="next-stop-title">
       <div class="kicker">${allDone ? '本日已全部記錄' : `<span class="desktop-copy">${d.date} ${d.city} · </span>下一站（第 ${nextIdx + 1} 段）`}</div>
       <div class="next-time-big">${cur.time}</div>
-      <h2 class="next-title" tabindex="-1">${renderHeading(cur.title)}</h2>
+      <h2 class="next-title" id="next-stop-title" tabindex="-1">${renderHeading(cur.title)}</h2>
       ${stripHtml}
       <div class="next-deadline">時間提醒 <strong>${cur.latest || cur.time}</strong></div>
       <div class="next-actions">
@@ -3157,6 +3168,7 @@ function renderTodayView(animateNext = false) {
           ${cur.extraUrl ? (cur.extraUrl === '#tax-guide' ? `<button type="button" class="link-ul accent" onclick="openTaxGuideTab()">${cur.extraLabel || '退稅指南'} ↗</button>` : `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>`) : ''}
         </div>
       </div>
+      </section>
       ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<div class="food-panel" id="today-food-panel" data-fzone="${cur.foodZone}"></div>` : ''}
       ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<div class="food-panel" id="today-cafe-panel" data-fzone="${cur.cafeZone}"></div>` : ''}
       <p class="next-description">${cur.desc}</p>
@@ -3279,7 +3291,7 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
     <header class="chapter-head">
       <p class="chapter-dates">${DAYS[ch.days[0]].date}–${DAYS[ch.days.at(-1)].date.slice(3)}</p>
       <h3>${ch.title}</h3>
-      <p class="chapter-hotel">${ch.hotel}</p>
+      <p class="chapter-hotel"><span class="chapter-hotel-label">住</span>${ch.stays.map((s, i) => `<span class="chapter-stay">${i ? '<span aria-hidden="true">→ </span>' : ''}${s}</span>`).join('')}</p>
     </header>
     <div class="chapter-days">
       ${ch.days.map(key => {
@@ -3291,7 +3303,7 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
               <span class="ov-sub">${day.weekday.split('・')[0]}</span>
               <span class="ov-city-tag ${day.isConf ? 'conf' : ''}">${day.cityTag}</span>
             </div>
-            <span class="ov-weather-glance" id="wx-glance-${key}" hidden></span>
+            <a class="ov-weather-glance" id="wx-glance-${key}" href="#weather" aria-label="${day.date}，查看九日天氣"><span class="ov-weather-state">讀取預報…</span></a>
             <div class="day-card-copy">
               <h4 class="ov-route">
                 <a class="day-card-link" href="#${key}" aria-label="${day.ovTitle}，查看時刻與地圖">${renderHeading(day.ovTitle)}<span class="ov-route-action" aria-hidden="true">&#8288;↗</span></a>
@@ -4130,14 +4142,21 @@ const jpyIn = document.getElementById('jpy-in');
 const twdIn = document.getElementById('twd-in');
 const fxRate = document.getElementById('fx-rate');
 const fxStatus = document.getElementById('fx-status');
+const quickJpyButtons = document.querySelectorAll('.quick-jpy [data-jpy]');
+
+function syncQuickJpy() {
+  quickJpyButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.jpy === jpyIn.value)));
+}
 
 function syncFromJpy() {
   const r = parseFloat(fxRate.value) || 0.2055;
   twdIn.value = Math.round((parseFloat(jpyIn.value) || 0) * r);
+  syncQuickJpy();
 }
 function syncFromTwd() {
   const r = parseFloat(fxRate.value) || 0.2055;
   jpyIn.value = r > 0 ? Math.round((parseFloat(twdIn.value) || 0) / r) : 0;
+  syncQuickJpy();
 }
 jpyIn.addEventListener('input', syncFromJpy);
 twdIn.addEventListener('input', syncFromTwd);
@@ -4146,6 +4165,7 @@ fxRate.addEventListener('input', () => {
   if (fxStatus) fxStatus.textContent = '手動自訂匯率';
 });
 window.setJpy = function(val) { jpyIn.value = val; syncFromJpy(); };
+quickJpyButtons.forEach(button => button.addEventListener('click', () => window.setJpy(button.dataset.jpy)));
 
 window.fetchLiveFx = async function(force = false) {
   let cached = null;
