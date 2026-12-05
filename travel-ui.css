@@ -70,7 +70,7 @@
 
 .trip-facts {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0 0 23px;
   border-bottom: 1px solid var(--rule);
 }
@@ -82,6 +82,49 @@
 .trip-facts a span, .trip-facts button span { color: var(--accent); }
 .trip-facts a:hover, .trip-facts button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fact-note { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.chapter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 0 6px;
+  border-bottom: 1px solid var(--rule-dark);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.chapter-head strong { color: var(--ink); font-size: 13.5px; letter-spacing: .04em; }
+.chapter-head .chapter-hotel { font-size: 12px; color: var(--accent); font-weight: 700; }
+.ov-city-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--rule-dark);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-left: auto;
+}
+.ov-city-tag.conf { border-color: var(--accent); color: var(--accent); }
+.tl-row.is-talk {
+  background: rgba(166, 50, 36, 0.065);
+  border-left: 3px solid var(--accent);
+  padding-left: 9px;
+}
+.show-hotel-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.show-hotel-btn {
+  padding: 5px 12px;
+  border: 1px solid var(--rule-dark);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.show-hotel-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .section-head {
   display: flex;
@@ -263,9 +306,9 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .trip-edition { margin-bottom: 2px; font-size: 12px; }
   .trip-countdown { margin-left: 1px; font-size: 11px; }
   .cover-button { padding: 5px 8px; gap: 4px; min-height: 41px; font-size: 12px; }
-    .trip-facts { margin-bottom: 10px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  .trip-facts > div { padding: 7px 6px 6px 0; }
-  .trip-facts > div + div { padding-left: 9px; }
+  .trip-facts { margin-bottom: 10px; grid-template-columns: 1fr; }
+  .trip-facts > div { padding: 7px 0; }
+  .trip-facts > div + div { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
   .trip-facts dt { font-size: 11px; }
   .trip-facts dd { margin-top: 1px; }
   .trip-facts a, .trip-facts button { font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }

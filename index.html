@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>京都・奈良 三日行前手冊｜2026/12/18–12/20</title>
+<title>神戶・大阪・京都・奈良 九日行程與會議手冊｜2026/12/13–12/21</title>
 <meta name="theme-color" content="#F8F7F3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="京奈三日">
+<meta name="apple-mobile-web-app-title" content="關西九日">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -595,10 +595,10 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#overview" aria-label="京都・奈良總覽">
+    <a class="brand" href="#overview" aria-label="關西九日總覽">
       <img class="brand-mark" src="./icon.svg" alt="" width="34" height="34">
-      <span class="brand-title">京都・奈良</span>
-      <span class="brand-date">2026.12</span>
+      <span class="brand-title">神戶・大阪・京都・奈良</span>
+      <span class="brand-date">2026.12.13–21</span>
     </a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-lines" aria-hidden="true"></span> 目錄
@@ -606,71 +606,80 @@
     <nav class="nav-tabs" id="site-menu" aria-label="手冊目錄">
       <a class="nav-tab active" data-view="overview" href="#overview">總覽</a>
       <a class="nav-tab" data-view="today" href="#today">今日行程</a>
-      <a class="nav-tab" data-view="day1" data-daily-link href="#day1">每日路線</a>
+      <a class="nav-tab" data-view="d1213" data-daily-link href="#d1213">每日路線</a>
+      <a class="nav-tab" data-view="booking" href="#booking">航班・住宿・議程</a>
       <a class="nav-tab" data-view="decision" href="#decision">行前決策</a>
       <a class="nav-tab" data-view="transit" href="#transit">交通總表</a>
       <a class="nav-tab" data-view="guide" href="#guide">指南・工具</a>
       <a class="nav-tab" data-view="prep" href="#prep">清單・實走</a>
-      <a class="nav-tab" data-view="booking" href="#booking">航班・住宿・議程</a>
     </nav>
   </div>
 </header>
 
 <main class="main-wrap">
 
-  <!-- ==================== VIEW: TODAY (On-the-Go First Screen) ==================== -->
+  <!-- ==================== VIEW: TODAY (On-the-Go First Screen, All 9 Days) ==================== -->
   <section id="view-today" class="view-panel">
     <div class="today-topbar">
       <div>
         <h1 class="view-title">今日行程</h1>
-        <div class="today-day-switch" id="today-day-switch" role="group" aria-label="選擇行程日期">
-          <button class="tday-btn active" data-tkey="day1"><strong>12/18</strong><span>東山</span></button>
-          <button class="tday-btn" data-tkey="day2"><strong>12/19</strong><span>嵐山・北區</span></button>
-          <button class="tday-btn" data-tkey="day3"><strong>12/20</strong><span>稻荷・奈良</span></button>
-        </div>
+        <div class="today-day-switch" id="today-day-switch" role="group" aria-label="選擇行程日期"></div>
       </div>
       <div style="font-size:12.5px;color:var(--muted);" id="today-status-right" aria-live="polite"></div>
     </div>
     <div id="today-body" class="today-3col"></div>
   </section>
 
-  <!-- ==================== VIEW: OVERVIEW ==================== -->
+  <!-- ==================== VIEW: OVERVIEW (Full 9-Day Kansai + IEEE AIoT 2026) ==================== -->
   <section id="view-overview" class="view-panel active">
     <div class="trip-masthead">
       <div>
-        <p class="trip-edition"><time datetime="2026-12-18">2026.12.18</time><span aria-hidden="true">—</span><time datetime="2026-12-20">12.20</time><span class="trip-countdown" id="trip-countdown"></span></p>
-        <h1 class="trip-title">京都・奈良<span>三日行程</span></h1>
+        <p class="trip-edition"><time datetime="2026-12-13">2026.12.13</time><span aria-hidden="true">—</span><time datetime="2026-12-21">12.21</time><span class="trip-countdown" id="trip-countdown"></span></p>
+        <h1 class="trip-title">神戶・大阪・京都・奈良<span>九日行程與 IEEE AIoT 會議手冊</span></h1>
       </div>
       <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
     </div>
     <dl class="trip-facts">
-      <div class="trip-hotel"><dt>住宿</dt><dd><button type="button" onclick="openBackToHotelCard()">Tabist Kiki Hotel Kyoto Sanjo Takakura <span aria-hidden="true">↗</span></button><span class="fact-note">三條高倉・入住前可寄放行李</span></dd></div>
-      <div class="trip-fare"><dt>交通</dt><dd><a href="#transit">11 段・¥3,820／人 <span aria-hidden="true">↗</span></a><span class="fact-note">阪急指定席另加 ¥500</span></dd></div>
+      <div class="trip-hotel">
+        <dt>航班與三地住宿</dt>
+        <dd><a href="#booking">星宇神戶進／關西出・三飯店 8 晚 <span aria-hidden="true">↗</span></a><span class="fact-note">神戶 BRENZA（3晚）→ 大阪 Hotel It（2晚）→ 京都 Tabist（3晚）</span></dd>
+      </div>
+      <div>
+        <dt>我的報告｜IEEE AIoT 2026</dt>
+        <dd><a href="#d1216">12/16（三）08:30–10:30・AIoT-15 <span aria-hidden="true">↗</span></a><span class="fact-note">神戶波多比亞飯店 2F Sumire・5 篇第 3 篇（SensiQuant）</span></dd>
+      </div>
+      <div class="trip-fare">
+        <dt>全程交通試算</dt>
+        <dd><a href="#transit">27 段大眾運輸・基本 ¥12,530／人 <span aria-hidden="true">↗</span></a><span class="fact-note">含摩耶纜車來回與 Haruka WEST QR（¥2,700 省 ¥690）</span></dd>
+      </div>
     </dl>
     <div class="section-head">
-      <h2>三日路線</h2>
-      <span id="wx-status-line" class="overview-weather">讀取天氣預報…</span>
+      <h2>九日全程與會議路線</h2>
+      <span id="wx-status-line" class="overview-weather">讀取四城天氣預報…</span>
     </div>
-    <div id="overview-days" class="overview-3col"></div>
+    <div id="overview-days"></div>
     <nav class="overview-index" aria-label="行程資料">
+      <a href="#booking">航班、三地飯店與完整議程 <span aria-hidden="true">↗</span></a>
       <a href="#decision">行前決策 <span aria-hidden="true">↗</span></a>
-      <a href="#transit">交通總表 <span aria-hidden="true">↗</span></a>
-      <a href="#guide">指南・工具 <span aria-hidden="true">↗</span></a>
+      <a href="#transit">全程交通總表 <span aria-hidden="true">↗</span></a>
+      <a href="#guide">指南・日文指差卡・匯率 <span aria-hidden="true">↗</span></a>
       <a href="#prep">準備清單與實走筆記 <span aria-hidden="true">↗</span></a>
-      <a href="#booking">航班、住宿與會議議程 <span aria-hidden="true">↗</span></a>
     </nav>
 
     <div class="overview-map-layout">
       <div class="overview-map-heading">
-        <h2 class="display-h2">從飯店出發</h2>
-        <p>同心圓以三條高倉飯店為中心。距離按標記位置計算，點地名可看交通與導航。</p>
+        <h2 class="display-h2">關西四城據點總覽</h2>
+        <p>涵蓋神戶（機場・會場・舞子・摩耶山）、大阪（新町・中之島・梅田）、京都（飯店 3/6/9 公里同心圓）、奈良與關西機場。</p>
       </div>
       <div class="overview-map-body">
         <div class="map-toolbar">
-          <span>直線距離 3／6／9 公里</span>
+          <span id="overview-map-caption">關西四城與機場全覽</span>
           <div class="overview-map-actions">
+            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kansai')">關西全覽</button>
+            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kobe')">神戶</button>
+            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('osaka')">大阪</button>
+            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kyoto')">京都飯店同心圓</button>
             <button type="button" class="map-reset-btn" id="overview-nara">看奈良</button>
-            <button type="button" class="map-reset-btn" onclick="resetOverviewMap()">回到飯店全覽</button>
           </div>
         </div>
         <div id="map-overview" class="map-box"></div>
@@ -680,10 +689,10 @@
     </div>
   </section>
 
-  <!-- ==================== VIEW: FLIGHTS & LODGING (whole trip 12/13–12/21) ==================== -->
+  <!-- ==================== VIEW: FLIGHTS, LODGING & CONFERENCE AGENDA ==================== -->
   <section id="view-booking" class="view-panel">
     <div class="kicker">全程 2026.12.13 — 12.21</div>
-    <h1 class="display-h1" style="margin-bottom:22px;">航班與神戶・大阪・京都三地住宿</h1>
+    <h1 class="display-h1" style="margin-bottom:22px;">航班、三地住宿與 IEEE AIoT 2026 議程</h1>
     <div class="spread-3col">
       <div class="spread-col">
         <div class="spread-kicker">01｜航班</div>
@@ -694,6 +703,7 @@
             <li><strong>08:20</strong> 桃園國際機場 第 1 航廈（TPE）</li>
             <li><strong>11:45</strong> 神戶機場 第 2 航廈（UKB）</li>
             <li><strong>飛行</strong>：2 小時 25 分，直飛，經濟艙，A321neo</li>
+            <li><strong>機場進市區</strong>：T2 走 6 分或搭免費接駁車 2–3 分到 T1 旁 Port Liner 站 → 18 分抵三宮（¥340，每 10 分一班）。</li>
           </ul>
         </div>
         <div class="ed-block">
@@ -702,16 +712,19 @@
             <li><strong>12:20</strong> 關西國際機場 第 1 航廈（KIX）</li>
             <li><strong>14:40</strong> 桃園國際機場 第 1 航廈（TPE）</li>
             <li><strong>飛行</strong>：3 小時 20 分，直飛，經濟艙，A330-900neo</li>
+            <li><strong>建議車次</strong>：京都站 <strong>07:48 Haruka 9（7 號月台）</strong>→ 09:13 到關西機場站（WEST QR ¥2,700 含指定席）；備選 08:22 Haruka 11（7 號月台）。</li>
           </ul>
         </div>
         <div class="ed-block">
           <div class="ed-h"><span>報到與訂位資料</span></div>
           <ul class="ed-list">
-            <li>起飛前 48 小時開放網路報到。</li>
-            <li>訂位代號與訂房確認碼不放在這個公開頁面，請看信箱裡的確認信。</li>
+            <li>起飛前 48 小時開放星宇網路報到。</li>
+            <li>2026/11 起日本免稅改為離境海關確認後退稅，12/21 建議 09:20 前到 KIX T1 預留退稅時間。</li>
+            <li>訂位代號與訂房確認碼不放公開頁，請查信箱確認信。</li>
           </ul>
         </div>
       </div>
+
       <div class="spread-col">
         <div class="spread-kicker">02｜住宿</div>
         <h2 class="spread-title">三間飯店，共 8 晚</h2>
@@ -721,11 +734,14 @@
             <li><strong>地址</strong>：兵庫縣神戶市中央區雲井通 6-1-1</li>
             <li><strong>電話</strong>：<a class="link-ul" href="tel:+81782220707">+81 78-222-0707</a></li>
             <li><strong>入住／退房</strong>：入住 15:00–24:00／退房 11:00 前</li>
-            <li><strong>房型</strong>：標準雙床房（禁菸，連住不每日打掃）・2 位成人</li>
-            <li><strong>餐食</strong>：房價含早餐</li>
+            <li><strong>房型＆餐食</strong>：標準雙床房（禁菸，連住不每日打掃）・2 人・<strong>含早餐</strong></li>
+            <li><strong>交通</strong>：Port Liner 三宮站走 4 分（300m）／JR 三ノ宮站走 5 分</li>
             <li><strong>免費取消</strong>：12/11 23:59（日本時間）前</li>
           </ul>
-          <div style="margin-top:8px;"><a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=BRENZA+HOTEL+Kobe" target="_blank" rel="noopener">地圖位置 ↗</a></div>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=BRENZA+HOTEL+Kobe" target="_blank" rel="noopener">地圖位置 ↗</a>
+            <button class="link-ul accent" onclick="openHotelTaxiCard('kobe')">司機大字卡 ↗</button>
+          </div>
         </div>
         <div class="ed-block">
           <div class="ed-h"><span>大阪｜Hotel It Osaka Shinmachi</span><span class="ed-tag">12/16–12/18・2 晚</span></div>
@@ -733,73 +749,61 @@
             <li><strong>地址</strong>：大阪府大阪市西區新町 4-6-20</li>
             <li><strong>電話</strong>：<a class="link-ul" href="tel:+81665391110">+81 6-6539-1110</a></li>
             <li><strong>入住／退房</strong>：入住 15:00–24:00／退房 11:00 前</li>
-            <li><strong>房型</strong>：高級雙床房・2 位成人</li>
-            <li><strong>餐食</strong>：不含餐（早餐加購 ¥2,700／人／天）</li>
+            <li><strong>房型＆餐食</strong>：高級雙床房・2 人・不含餐（加購早餐 ¥2,700）</li>
+            <li><strong>交通</strong>：地鐵西長堀站走 5 分（270m）／阿波座站走 8–10 分</li>
             <li><strong>免費取消</strong>：12/14 23:59（日本時間）前</li>
           </ul>
-          <div style="margin-top:8px;"><a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Hotel+It+Osaka+Shinmachi" target="_blank" rel="noopener">地圖位置 ↗</a></div>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Hotel+It+Osaka+Shinmachi" target="_blank" rel="noopener">地圖位置 ↗</a>
+            <button class="link-ul accent" onclick="openHotelTaxiCard('osaka')">司機大字卡 ↗</button>
+          </div>
         </div>
         <div class="ed-block">
           <div class="ed-h"><span>京都｜Tabist Kiki Hotel Kyoto Sanjo Takakura</span><span class="ed-tag">12/18–12/21・3 晚</span></div>
           <ul class="ed-list">
             <li><strong>地址</strong>：京都府京都市中京區東片町 618</li>
             <li><strong>電話</strong>：<a class="link-ul" href="tel:+81752122800">+81 75-212-2800</a></li>
-            <li><strong>入住／退房</strong>：入住 15:00–22:00（訂房確認信）／退房 10:00 前</li>
-            <li><strong>房型</strong>：雙床房・2 位成人</li>
-            <li><strong>餐食</strong>：不含餐</li>
+            <li><strong>入住／退房</strong>：入住 15:00–22:00（確認信）／退房 10:00 前</li>
+            <li><strong>房型＆餐食</strong>：雙床房・2 人・不含餐（入住前免費寄行李）</li>
+            <li><strong>交通</strong>：烏丸御池 3-2 電梯走 5 分／阪急烏丸走 9 分</li>
             <li><strong>免費取消</strong>：12/16 23:59（日本時間）前</li>
           </ul>
-          <div style="margin-top:8px;"><a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Tabist+Kiki+Hotel+Kyoto+Sanjo+Takakura" target="_blank" rel="noopener">地圖位置 ↗</a></div>
+          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Tabist+Kiki+Hotel+Kyoto+Sanjo+Takakura" target="_blank" rel="noopener">地圖位置 ↗</a>
+            <button class="link-ul accent" onclick="openHotelTaxiCard('kyoto')">司機大字卡 ↗</button>
+          </div>
         </div>
       </div>
+
       <div class="spread-col">
-        <div class="spread-kicker">03｜京都以外的三天</div>
-        <h2 class="spread-title">抵達日、移動日與回程日</h2>
+        <div class="spread-kicker">03｜核對後關鍵調整</div>
+        <h2 class="spread-title">神戶・大阪・回程已全面核對</h2>
         <div class="ed-block">
-          <div class="ed-h"><span>12/13（日）抵達神戶</span><span class="ed-tag">時間交通待確認</span></div>
-          <ul class="ed-list" style="list-style:none;padding-left:0;">
-            <li><strong>11:45</strong>　抵達神戶機場</li>
-            <li><strong>13:00</strong>　飯店寄行李，三宮午餐</li>
-            <li><strong>14:00</strong>　三宮搭 JR 快速到舞子，約 20 分鐘</li>
-            <li><strong>14:20–15:00</strong>　舞子公園拍大橋（出站走 5 分鐘）</li>
-            <li><strong>15:10</strong>　搭 JR 回三宮</li>
-            <li><strong>15:35</strong>　三宮搭計程車到摩耶纜車站，約 15 分鐘（巴士 25 分鐘也來得及）</li>
-            <li><strong>16:00</strong>　纜車上山，約 20 分鐘</li>
-            <li><strong>16:20–18:30</strong>　掬星台：16:50 日落 → 17:30 天色全黑的夜景</li>
-            <li><strong>18:30 左右</strong>　下山，纜車約 20 分鐘一班</li>
-            <li><strong>19:30</strong>　回三宮吃晚餐</li>
-          </ul>
+          <div class="ed-h"><span>12/13（日）神戶舞子＆摩耶山</span><span class="ed-tag">已核對</span></div>
+          <p class="ed-p">週日下午往舞子以 <strong>JR 普通車（每 15 分，24 分、¥320）</strong>為主；15:32 回三宮後市巴士 18 號每 30 分才一班（15:20／15:50），<strong>建議搭計程車（10–18 分）</strong>穩接 16:00 纜車；摩耶山冬季週日<strong>末班下山 19:50</strong>，山下 18 號公車 `18:32`／`19:02`／`19:31`。</p>
+          <a class="link-ul accent" href="#d1213">看 12/13 完整逐段時刻與地圖 →</a>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/16（三）神戶 → 大阪</span><span class="ed-tag">時間交通待確認</span></div>
-          <ul class="ed-list" style="list-style:none;padding-left:0;">
-            <li><strong>8:30</strong>　退房，行李寄放飯店櫃台（布倫扎酒店，回程經三宮順路拿）</li>
-            <li><strong>9:00–15:00</strong>　會議最後一天</li>
-            <li><strong>15:15</strong>　領行李，Port Liner 到三宮（10 分鐘）→ JR 新快速到大阪站（21 分鐘）</li>
-            <li><strong>16:30</strong>　Hotel It Osaka Shinmachi 入住、放行李</li>
-            <li><strong>17:00</strong>　沿御堂筋往南走到淀屋橋，約 15 分鐘，一路看銀杏樹點燈</li>
-            <li><strong>17:30–19:00</strong>　中之島聖誕燈飾：市政廳前、中央公會堂光雕、中之島公園</li>
-            <li><strong>19:15</strong>　回梅田吃晚餐（淀屋橋搭地鐵一站）</li>
-            <li><strong>20:30–21:45</strong>　梅田藍天大廈：聖誕市集、空中庭園夜景（最後入場 22:00）</li>
-            <li><strong>22:00</strong>　回飯店</li>
-          </ul>
-          <p style="font-size:12.2px;color:var(--muted);margin:8px 0 0;">我的報告場次 AIoT-15 在 08:30 開始，退房時間需提前。飯店在西區新町、不在梅田，大阪站到飯店以及晚上的動線待確認。</p>
+          <div class="ed-h"><span>12/16（三）報告日與大阪夜景修正</span><span class="ed-tag">動線已修正</span></div>
+          <p class="ed-p">AIoT-15 在 <strong>08:30</strong> 開場，改 <strong>07:45 退房寄行李→搭 07:55/08:00 Port Liner</strong>（08:14 到會場）。會後搭 <strong>15:37 JR 新快速</strong>抵大阪（15:58）；飯店在西區新町（淀屋橋南方），傍晚改為<strong>西長堀／本町往北看御堂筋點燈→中之島→梅田晚餐→梅田藍天大廈</strong>，完全不繞路。</p>
+          <a class="link-ul accent" href="#d1216">看 12/16 完整逐段時刻與地圖 →</a>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/21（一）回程</span><span class="ed-tag">時間交通待確認</span></div>
-          <ul class="ed-list" style="list-style:none;padding-left:0;">
-            <li><strong>7:30 左右</strong>　京都站搭 Haruka</li>
-            <li><strong>9:00 前後</strong>　抵達關西機場第 1 航廈，報到、託運</li>
-            <li><strong>12:20</strong>　JX821 起飛，14:40 抵達桃園</li>
-          </ul>
+          <div class="ed-h"><span>12/18 新町→京都 ＆ 12/21 Haruka</span><span class="ed-tag">月台提醒</span></div>
+          <p class="ed-p">12/18 補齊從 Hotel It 出發雙方案（搭 09:50 梅田始發 PRiVACE，或 09:01 堺筋線直通淡路僅走 7 分）。12/21 週一<strong>沒有 07:30 Haruka</strong>：推薦 <strong>07:48 Haruka 9（7 號月台！）→ 09:13 到機場</strong>，線上買 WEST QR <strong>¥2,700</strong> 比原價省 ¥690。</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;">
+            <a class="link-ul" href="#day1">看 12/18 →</a>
+            <a class="link-ul accent" href="#d1221">看 12/21 機場回程 →</a>
+          </div>
         </div>
       </div>
     </div>
-    <div class="kicker" style="margin-top:34px;">IEEE AIoT 2026｜神戶 12.14 — 12.16</div>
-    <h2 class="display-h2" style="margin-bottom:18px;">會議議程（日本時間）</h2>
+
+    <div class="kicker" style="margin-top:34px;">IEEE AIoT 2026｜神戶波多比亞飯店 Kobe Portopia Hotel（Port Liner 市民廣場站走 3 分）</div>
+    <h2 class="display-h2" style="margin-bottom:18px;">會議完整議程（日本時間）</h2>
     <div class="spread-3col">
       <div class="spread-col">
-        <div class="spread-kicker">12/14（一）</div>
+        <div class="spread-kicker">12/14（一）｜<a class="link-ul" href="#d1214">進每日路線 →</a></div>
         <h2 class="spread-title">開幕與兩場 Keynote</h2>
         <div class="ed-block">
           <div class="ed-h"><span>全體場次</span><span class="ed-tag">B1F Nunobiki Kitano</span></div>
@@ -833,8 +837,9 @@
           </ul>
         </div>
       </div>
+
       <div class="spread-col">
-        <div class="spread-kicker">12/15（二）</div>
+        <div class="spread-kicker">12/15（二）｜<a class="link-ul" href="#d1215">進每日路線 →</a></div>
         <h2 class="spread-title">Keynote 3、Poster 與 Banquet</h2>
         <div class="ed-block">
           <div class="ed-h"><span>全體場次</span><span class="ed-tag">B1F Nunobiki Kitano</span></div>
@@ -867,15 +872,16 @@
           </ul>
         </div>
       </div>
+
       <div class="spread-col">
-        <div class="spread-kicker">12/16（三）</div>
+        <div class="spread-kicker">12/16（三）｜<a class="link-ul accent" href="#d1216">進報告日路線 →</a></div>
         <h2 class="spread-title">報告日與閉幕</h2>
-        <div class="ed-block">
-          <div class="ed-h"><span>我的報告｜AIoT-15</span><span class="ed-tag">08:30–10:30・2F Sumire</span></div>
+        <div class="ed-block" style="border-left:3px solid var(--accent);padding-left:12px;background:rgba(166,50,36,0.05);">
+          <div class="ed-h"><span>★ 我的報告｜AIoT-15</span><span class="ed-tag">08:30–10:30・2F Sumire</span></div>
           <ul class="ed-list">
             <li><strong>場次</strong>：[Short Paper] Edge, Cloud, and Fog Computing in IoT (2) &amp; Security, Trust, Privacy</li>
             <li><strong>論文</strong>：SensiQuant: Sensitivity-Aware Mixed-Bit Quantization for SSM-based LLMs</li>
-            <li><strong>順序</strong>：場次 5 篇中的第 3 篇</li>
+            <li><strong>順序</strong>：場次 5 篇中的第 3 篇（建議 08:15 前到場試播）</li>
             <li><strong>Session Chair</strong>：Wolfgang Bein</li>
           </ul>
         </div>
@@ -911,15 +917,15 @@
         </div>
       </div>
     </div>
-    <p style="font-size:12.2px;color:var(--muted);margin:14px 0 0;">來源：大會網站 Program at a Glance 與 Conference Booklet。<a class="link-ul" href="https://ieee-aiot.org/2026/glance.php" target="_blank" rel="noopener">官方議程 ↗</a></p>
+    <p style="font-size:12.2px;color:var(--muted);margin:14px 0 0;">會場：神戶波多比亞飯店（Kobe Portopia Hotel）。來源：大會網站 Program at a Glance 與 Conference Booklet。<a class="link-ul" href="https://ieee-aiot.org/2026/glance.php" target="_blank" rel="noopener">官方議程 ↗</a>　<a class="link-ul" href="https://www.portopia.co.jp/en/access/" target="_blank" rel="noopener">飯店交通＆免費接駁巴士 ↗</a></p>
   </section>
 
   <!-- ==================== VIEW: PRE-TRIP DECISIONS (Printable 1-Pager) ==================== -->
   <section id="view-decision" class="view-panel">
     <div class="decision-head">
       <div>
-        <div class="kicker">與旅伴確認</div>
-        <h1 class="display-h1">行前決策</h1>
+        <div class="kicker">與旅伴快速對齊</div>
+        <h1 class="display-h1">行前決策（神戶・大阪・京都・奈良）</h1>
       </div>
       <div class="no-print" style="display:flex;gap:14px;align-items:center;">
         <button class="btn-outline-line" onclick="window.print()">列印／存成一頁 PDF</button>
@@ -928,31 +934,39 @@
     <div id="decision-grid" class="decision-grid"></div>
     <div style="margin-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
       <span>選項會自動儲存於本機；可直接截圖或點右上角列印一頁轉傳給旅伴。</span>
-      <span>住宿：Tabist Kiki Hotel Kyoto Sanjo Takakura（中京区東片町618）｜2026/12/18–12/21（3 晚）</span>
+      <span>三地住宿：神戶 BRENZA (12/13–16)｜大阪 Hotel It (12/16–18)｜京都 Tabist Kiki (12/18–21)</span>
     </div>
   </section>
 
-  <!-- ==================== DAY 1 / 2 / 3 (3-Column Workspaces) ==================== -->
+  <!-- ==================== ALL 9 DAY WORKSPACES ==================== -->
+  <section id="view-d1213" class="view-panel"></section>
+  <section id="view-d1214" class="view-panel"></section>
+  <section id="view-d1215" class="view-panel"></section>
+  <section id="view-d1216" class="view-panel"></section>
+  <section id="view-d1217" class="view-panel"></section>
   <section id="view-day1" class="view-panel"></section>
   <section id="view-day2" class="view-panel"></section>
   <section id="view-day3" class="view-panel"></section>
+  <section id="view-d1221" class="view-panel"></section>
 
-  <!-- ==================== VIEW: TRANSIT TABLE ==================== -->
+  <!-- ==================== VIEW: TRANSIT TABLE (Full 9-Day Verified Schedules) ==================== -->
   <section id="view-transit" class="view-panel">
-    <div class="kicker">交通總表</div>
-    <h1 class="display-h1" style="margin-bottom:22px;">三天共搭 11 段車</h1>
+    <div class="kicker">全程交通總表（Google Maps 2026/12/13–21 實際日期核對）</div>
+    <h1 class="display-h1" style="margin-bottom:22px;">九天共 27 段大眾運輸與纜車</h1>
     <div class="transit-3col">
       <div class="tr-col1">
-        <div style="font-size:12px;color:var(--muted);">三天交通費合計試算</div>
-        <div class="fare-big"><span id="fare-total-val">3,820</span><span class="fare-unit">日圓</span></div>
+        <div style="font-size:12px;color:var(--muted);">九日全程交通費試算（每人）</div>
+        <div class="fare-big"><span id="fare-total-val">12,530</span><span class="fare-unit">日圓</span></div>
         <div class="fare-toggle">
-          <button class="fare-btn active" data-fare="3820">● 基本方案（近鐵急行 ¥760）</button>
-          <button class="fare-btn" data-fare="4320">○ 含阪急 PRiVACE 指定席（+¥500）</button>
-          <button class="fare-btn" data-fare="4340">○ 回程搭近鐵直達特急（+¥520）</button>
-          <button class="fare-btn" data-fare="4840">○ 阪急 PRiVACE ＋ 近鐵特急</button>
+          <button class="fare-btn active" data-fare="12530">● 全程基本（含摩耶纜車＋Haruka WEST QR）</button>
+          <button class="fare-btn" data-fare="13030">○ ＋12/18 阪急 PRiVACE 指定席（+¥500）</button>
+          <button class="fare-btn" data-fare="13050">○ ＋12/20 近鐵直達特急（+¥520）</button>
+          <button class="fare-btn" data-fare="13550">○ PRiVACE ＋ 近鐵特急 全加（+¥1,020）</button>
+          <button class="fare-btn" data-fare="13220">○ 若 Haruka 現場買原價（+¥690）</button>
+          <button class="fare-btn" data-fare="4060">○ 僅看 12/18–20 京奈三日（含新町出發）</button>
         </div>
-        <p style="font-size:12.8px;color:var(--muted);margin:0;">
-          全部 11 段基本車資皆可刷 ICOCA / Suica（含公車與嵐電）；PRiVACE 與近鐵特急則需另外預約指定席券。
+        <p style="font-size:12.6px;color:var(--muted);margin:0;">
+          除摩耶纜車（¥1,560 來回）與 Haruka WEST QR（¥2,700）外，其餘鐵道／地鐵／公車皆可刷 ICOCA / Suica。12/13 三宮→摩耶纜車站建議搭計程車（約 ¥1,700–2,100／車，另計）。
         </p>
       </div>
       <div class="tr-col2">
@@ -961,10 +975,11 @@
       </div>
       <div class="tr-col3">
         <div class="inline-tabs" id="transit-day-filters">
-          <button class="inline-tab active" data-tday="all">全部（11 段）</button>
-          <button class="inline-tab" data-tday="12/18">12/18（3 段）</button>
-          <button class="inline-tab" data-tday="12/19">12/19（5 段）</button>
-          <button class="inline-tab" data-tday="12/20">12/20（3 段）</button>
+          <button class="inline-tab active" data-tday="all">全部（27 段）</button>
+          <button class="inline-tab" data-tday="kobe">12/13–15 神戶</button>
+          <button class="inline-tab" data-tday="osaka">12/16 神戶→大阪</button>
+          <button class="inline-tab" data-tday="kyoto">12/18–20 京奈</button>
+          <button class="inline-tab" data-tday="kix">12/21 回程機場</button>
         </div>
         <table class="ed-table">
           <thead>
@@ -984,13 +999,13 @@
     </div>
   </section>
 
-  <!-- ==================== VIEW: GUIDE & TOOLS (Sub-tabs: 隨身工具 / 行李乘車指南) ==================== -->
+  <!-- ==================== VIEW: GUIDE & TOOLS ==================== -->
   <section id="view-guide" class="view-panel">
     <div class="kicker">現場助手 ＆ 實戰指南</div>
-    <h1 class="display-h1" style="margin-bottom:14px;">指差大字卡、匯率、雨備與 27 吋行李乘車攻略</h1>
+    <h1 class="display-h1" style="margin-bottom:14px;">三城指差大字卡、匯率、雨備與 27 吋行李全線攻略</h1>
     <div class="inline-tabs" id="guide-sub-tabs">
       <button class="inline-tab active" data-sub="tools-sub">隨身工具（日文大字卡・匯率・美食・雨備）</button>
-      <button class="inline-tab" data-sub="luggage-sub">27 吋行李・訂位・京都乘車指南</button>
+      <button class="inline-tab" data-sub="luggage-sub">27 吋行李・訂位・神戶／大阪／京奈乘車攻略</button>
     </div>
 
     <!-- Sub-panel A: Pocket Tools -->
@@ -1030,39 +1045,39 @@
           <div class="quick-jpy">
             <button class="quick-btn" onclick="setJpy(500)">¥500</button>
             <button class="quick-btn" onclick="setJpy(1000)">¥1,000</button>
-            <button class="quick-btn" onclick="setJpy(2500)">¥2,500</button>
+            <button class="quick-btn" onclick="setJpy(2700)">¥2,700</button>
             <button class="quick-btn" onclick="setJpy(5500)">¥5,500</button>
             <button class="quick-btn" onclick="setJpy(10000)">¥10,000</button>
           </div>
           <div class="tax-note">
             <strong>2026/11/1 起日本免稅新制（先付含稅、出境退稅）</strong><br>
-            同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅約 ¥5,500）即可適用；新制改為<strong>店內先付含稅價</strong>，出境時於機場經海關確認後再退稅。購物務必隨身帶<strong>護照正本</strong>，離境當日預留海關確認時間。
+            同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅約 ¥5,500）即可適用；新制改為<strong>店內先付含稅價</strong>，12/21 於關西機場第 1 航廈出境時經海關確認後退稅。購物務必隨身帶<strong>護照正本</strong>，並搭 07:48 Haruka 9 預留海關確認時間。
           </div>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>各餐段附近高分餐廳快搜</span><span class="ed-tag">不指定餐廳</span></div>
+          <div class="ed-h"><span>四城各餐段附近高分美食快搜</span><span class="ed-tag">不指定餐廳</span></div>
           <div id="food-shortcuts"></div>
         </div>
       </div>
 
       <div class="spread-col">
-        <div class="spread-kicker">03｜雨天備案 ＆ 緊急備忘</div>
-        <h2 class="spread-title">遇冬雨這樣調最輕鬆</h2>
+        <div class="spread-kicker">03｜四城雨天備案 ＆ 緊急聯絡</div>
+        <h2 class="spread-title">遇冬雨或強風這樣調最輕鬆</h2>
         <div class="ed-block">
-          <div class="ed-h"><span>12/18（五）東山雨備</span><span class="ed-tag">善用拱廊</span></div>
-          <p class="ed-p">錦市場全遮雨拱廊、三十三間堂全室內、清水寺本堂有寬大屋簷。雨大石板路濕滑就略過二年坂，搭 206 回四條逛<strong>大丸／高島屋百貨</strong>與<strong>新京極遮雨商店街</strong>。</p>
+          <div class="ed-h"><span>12/13 神戶（舞子・摩耶山）雨風備案</span><span class="ed-tag">留意停駛</span></div>
+          <p class="ed-p">摩耶空中纜車遇強風可能暫停行駛（出發前先查官網運行狀況）。若下雨或起霧能見度差，可改逛<strong>三宮地下街（Santica）、神戶港 umie／Mosaic</strong> 或 <strong>神戶動物王國（全室內，Port Liner 直達）</strong>。</p>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/19（六）嵐山・北區雨備</span><span class="ed-tag">簷下賞雨</span></div>
-          <p class="ed-p">天龍寺迴廊與龍安寺方丈簷下賞雨極美；下午雨大風寒可省略鴨川三角洲，逛完河合神社直接搭京阪回河原町喝咖啡逛街。</p>
+          <div class="ed-h"><span>12/16–17 大阪雨備</span><span class="ed-tag">地下街串聯</span></div>
+          <p class="ed-p">若 12/16 傍晚下大雨，中之島戶外燈飾縮短為中央公會堂快拍，提早搭御堂筋線回梅田逛 <strong>LUCUA / Grand Front / 阪神百貨地下街</strong>；梅田藍天大廈 40F 室內展望樓層仍可避雨看夜景。</p>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/20（日）稻荷・奈良雨備</span><span class="ed-tag">室內收尾</span></div>
-          <p class="ed-p">稻荷走到千本鳥居入口段即折返；奈良縮短二月堂與春日大社戶外段，提早回京都站逛<strong>伊勢丹、拉麵小路（10F）、Porta 地下街</strong>或早場 <strong>teamLab</strong>。</p>
+          <div class="ed-h"><span>12/18–20 京都・奈良雨備</span><span class="ed-tag">拱廊＆室內</span></div>
+          <p class="ed-p">12/18 善用錦市場遮雨拱廊與三十三間堂全室內，雨大略過二年坂回四條百貨；12/19 天龍寺迴廊與龍安寺方丈簷下賞雨極美，省略鴨川三角洲；12/20 稻荷千本鳥居折返、奈良刪二月堂提早回京都站逛伊勢丹／teamLab。</p>
         </div>
         <div class="ed-block">
           <div class="ed-h"><span>口袋備忘 ＆ 緊急聯絡</span><span class="ed-tag">離線可看</span></div>
-          <p class="ed-p" style="margin-bottom:8px;">隨身帶 1–2 個小垃圾袋（日本街頭少垃圾桶）；免費廁所優先找車站改札內、百貨與大寺社入口；低溫掉電快必帶行動電源。</p>
+          <p class="ed-p" style="margin-bottom:8px;">隨身帶 1–2 個小垃圾袋；低溫掉電快必帶行動電源；護照正本全程隨身攜帶。</p>
           <div class="emerg-row"><span>日本警察（報案）</span><span class="emerg-num">110</span></div>
           <div class="emerg-row"><span>救護車／火警</span><span class="emerg-num">119</span></div>
           <div class="emerg-row"><span>JNTO 24H 中文熱線</span><span class="emerg-num">050-3816-2787</span></div>
@@ -1074,96 +1089,94 @@
     <!-- Sub-panel B: Luggage & Transit Guide -->
     <div id="sub-luggage-sub" class="spread-3col" style="display:none;">
       <div class="spread-col">
-        <div class="spread-kicker">01｜27 吋行李箱 ＆ 指定席</div>
-        <h2 class="spread-title">大阪出發要訂位嗎？怎麼推箱最省力</h2>
+        <div class="spread-kicker">01｜27 吋大行李跨城移動攻略</div>
+        <h2 class="spread-title">神戶 → 大阪 → 京都 → 關西機場</h2>
         <div class="ed-block">
-          <div class="ed-h"><span>住宿檔案：Tabist Kiki Hotel 三條高倉</span><span class="ed-tag">住 3 晚</span></div>
+          <div class="ed-h"><span>12/13 神戶機場 T2 → 三宮 BRENZA</span><span class="ed-tag">輕鬆平路</span></div>
           <ul class="ed-list">
-            <li><strong>地址</strong>：〒604-8183 京都府京都市中京区東片町618</li>
-            <li><strong>電話</strong>：<a class="link-ul" href="tel:+81752122800">+81 75-212-2800</a></li>
-            <li><strong>入住／退房</strong>：入住 16:00–24:00（最晚午夜）／退房 10:00 前</li>
-            <li><strong>行李與設施</strong>：入住前櫃檯<strong>免費寄放行李</strong>；大廳有自助茶水、咖啡與綠茶。</li>
-            <li><strong>最近出口</strong>：地鐵烏丸御池 3-2（有電梯）走 5 分／阪急烏丸走 9 分。</li>
-          </ul>
-          <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;">
-            <a class="link-ul accent" href="https://tabist.co.jp/h/N26HKST" target="_blank" rel="noopener">飯店官網 ↗</a>
-            <button class="link-ul" onclick="openBackToHotelCard()">司機大字卡 ↗</button>
-            <a class="link-ul" href="https://www.google.com/maps/search/?api=1&query=Tabist+Kiki+Hotel+Kyoto+Sanjo+Takakura" target="_blank" rel="noopener">地圖位置 ↗</a>
-          </div>
-        </div>
-        <div class="ed-block">
-          <div class="ed-h"><span>阪急京都線：一般車廂 vs PRiVACE</span><span class="ed-tag">推薦 +¥500</span></div>
-          <ul class="ed-list">
-            <li><strong>基本車資 ¥410</strong>（免劃位，27 吋箱免費帶）；第 4 節 <strong>PRiVACE</strong> 付費指定席加價 <strong>¥500</strong>（共 ¥910）。</li>
-            <li><strong>行李區</strong>：PRiVACE 設有<strong>專屬大型行李置放角</strong>與插座，14 天前官網可訂、手機 QR 驗票。</li>
-          </ul>
-          <div style="margin-top:6px;"><a class="link-ul accent" href="https://www.hankyu.co.jp/privace/en/" target="_blank" rel="noopener">阪急 PRiVACE 預約官網 ↗</a></div>
-        </div>
-        <div class="ed-block">
-          <div class="ed-h"><span>烏丸站電梯（避開 15 號樓梯！）</span><span class="ed-tag">重要</span></div>
-          <ul class="ed-list">
-            <li><strong>走法 A</strong>：西改札找 <strong>20–24 號出口周邊（如 COCON KARASUMA）電梯</strong>上地面，推 10 分平路到飯店。</li>
-            <li><strong>走法 B（最省力）</strong>：地下轉<strong>地鐵烏丸線 1 站</strong>（四條 → 烏丸御池，2 分、¥220），從 <strong>3-2 出口搭電梯</strong>走 5 分即到。</li>
+            <li>T2 國際線入境後走 6 分或搭免費接駁車 2–3 分到 T1 旁 Port Liner 神戶機場站，18 分抵三宮（¥340），出站走 4 分（300m）即到 BRENZA 寄行李。</li>
           </ul>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>飯店寄行李 ＆ 京都市公車禁令</span><span class="ed-tag">已確認</span></div>
+          <div class="ed-h"><span>12/16 神戶 → 大阪 Hotel It Shinmachi</span><span class="ed-tag">推薦計程車</span></div>
           <ul class="ed-list">
-            <li><strong>Tabist Kiki Hotel</strong>：入住前櫃檯<strong>可免費寄放行李</strong>，大廳有自助茶水咖啡。</li>
-            <li><strong>京都市公車</strong>：明文限制大型行李箱，司機有權拒載；務必先放飯店再輕裝搭公車。</li>
+            <li>07:45 退房寄行李在 BRENZA；14:50 閉幕後領行李搭 <strong>15:37 JR 新快速</strong>（21 分、¥420）到 JR 大阪站。</li>
+            <li>從 JR 大阪推 27 吋箱到西區新町需轉兩次地鐵（梅田→心齋橋→西長堀，共走 10 分），<strong>2 人直接從 JR 大阪站搭計程車（3.6 km，約 ¥1,600–2,000）最省力</strong>。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/18 大阪新町 → 京都三條高倉</span><span class="ed-tag">PRiVACE +¥500</span></div>
+          <ul class="ed-list">
+            <li><strong>方案 A（最舒服）</strong>：09:00 退房從 Hotel It 搭地鐵（25 分 ¥240）或計程車（10–20 分）到阪急梅田始發站，搭 09:50 特急第 4 節 <strong>PRiVACE（+¥500 有專屬大行李角）</strong>。</li>
+            <li><strong>方案 B（最少走路）</strong>：09:01 走 6 分到西長堀 → 長堀橋轉堺筋線直通淡路 → 09:38 阪急特急 10:12 抵烏丸（¥650，全程只走 7 分）。</li>
+            <li><strong>京都烏丸電梯</strong>：避開 15 號樓梯出口！走西改札 20–24 號電梯，或地下轉 1 站地鐵去烏丸御池 3-2 出口搭電梯（¥220，推 5 分到 Tabist Kiki）。</li>
+          </ul>
+        </div>
+        <div class="ed-block">
+          <div class="ed-h"><span>12/21 京都 → 關西機場（Haruka）</span><span class="ed-tag">省 ¥690＋無超大限制</span></div>
+          <ul class="ed-list">
+            <li><strong>Haruka 非新幹線，27 吋行李不須預約超大行李席</strong>（每節車廂門邊均有大型行李架，提早 10 分到月台先放）。</li>
+            <li>線上購買外國人 <strong>WEST QR HARUKA 單程票 ¥2,700（含指定席）</strong>，比現場原價 ¥3,390 省 ¥690／人，手機 QR 直接過閘。</li>
+            <li><strong>月台必看</strong>：週一早上 <strong>07:48 Haruka 9 與 08:22 Haruka 11 停 7 號月台</strong>（不是平常的 30 號月台！），進站務必抬頭確認看板。</li>
           </ul>
         </div>
       </div>
 
       <div class="spread-col">
-        <div class="spread-kicker">02｜京都・奈良乘車實操</div>
-        <h2 class="spread-title">刷卡規則、月台與防搭錯細節</h2>
+        <div class="spread-kicker">02｜四城乘車實操與防搭錯細節</div>
+        <h2 class="spread-title">班距陷阱、刷卡規則與關鍵月台</h2>
         <div class="ed-block">
-          <div class="ed-h"><span>京都市公車（206・59・205）</span><span class="ed-tag">¥230 均一</span></div>
+          <div class="ed-h"><span>神戶｜Port Liner・JR 舞子・摩耶山</span><span class="ed-tag">週日班距</span></div>
           <ul class="ed-list">
-            <li>一律<strong>後門上、前門下</strong>；皆在均一區間內，<strong>下車前門刷一次 ICOCA 即可</strong>。</li>
-            <li>206 於博物館三十三間堂前認明「<strong>祇園・北大路方向（北行）</strong>」。</li>
+            <li><strong>會議通勤</strong>：Port Liner 三宮⇄市民廣場（11 分、¥250），早高峰每 2–3 分一班，比波多比亞飯店接駁巴（20 分）更準時。</li>
+            <li><strong>舞子</strong>：週日下午 JR <strong>普通車</strong>每 15 分一班直達（24 分、¥320）；勿搭新快速（不停舞子）。</li>
+            <li><strong>摩耶山</strong>：18 號公車每 30 分一班（去程 15:20/15:50；回程山下 `18:32`/`19:02`/`19:31`）；<strong>冬季週日纜車末班 19:50 下山</strong>，錯過無公車下山。</li>
           </ul>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>嵐電（嵐山本線 ⇄ 北野線）</span><span class="ed-tag">¥250 均一</span></div>
+          <div class="ed-h"><span>大阪｜御堂筋線・長堀線・新町站位</span><span class="ed-tag">西長堀站</span></div>
           <ul class="ed-list">
-            <li><strong>後門上、前門下車刷一次 ICOCA</strong>；帷子ノ辻走站內平交道免費換北野線（往北野白梅町），龍安寺下車才刷。</li>
+            <li>Hotel It 最近站是<strong>西長堀站（走 5 分，270m）</strong>，搭長堀鶴見綠地線 2 站（3 分）即到心齋橋轉御堂筋線。</li>
+            <li>12/16 梅田藍天大廈走回地鐵梅田要 12–15 分，深夜回飯店直接攔計程車（3.9 km）省走 22 分鐘。</li>
           </ul>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/19 阪急桂站 ＆ 12/20 稻荷 JR</span><span class="ed-tag">關鍵月台</span></div>
+          <div class="ed-h"><span>京都｜市公車（206・59・205）＆ 嵐電</span><span class="ed-tag">下車刷一次</span></div>
           <ul class="ed-list">
-            <li><strong>桂站換車</strong>：烏丸 2 號月台搭 07:16 準急 → 07:24 桂 4/5 號月台 → 上天橋走 2 分到 <strong>C/1 號月台</strong>搭 07:29 嵐山線。</li>
-            <li><strong>稻荷 2 號月台</strong>：跳過 09:32 普通車（68 分），等 <strong>09:39「みやこ路快速」</strong>（直達 42 分，官方班表已核對；錯過搭 10:09）。</li>
+            <li>市公車（¥230）與嵐電（¥250）一律<strong>後門上、前門下車刷一次 ICOCA</strong>；市公車禁帶大型行李箱。</li>
+            <li>嵐電帷子ノ辻站內走平交道免費轉北野線，龍安寺下車才刷卡。</li>
           </ul>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>12/20 近鐵回程買票方式</span><span class="ed-tag">皆直達</span></div>
+          <div class="ed-h"><span>京都・奈良｜桂站・稻荷 JR・近鐵回程</span><span class="ed-tag">關鍵車次</span></div>
           <ul class="ed-list">
-            <li><strong>16:13 / 16:46 急行（¥760）</strong>：免劃位刷 ICOCA 直接進站。</li>
-            <li><strong>16:25 特急（¥1,280）</strong>：全車指定席，刷卡進站外須另購 <strong>¥520 特急券</strong>（車站紅色售票機或官網買）。</li>
+            <li><strong>12/19 桂站</strong>：烏丸 2 號月台搭 07:16 → 桂 4/5 號月台走天橋 2 分至 C/1 號月台搭 07:29 嵐山線。</li>
+            <li><strong>12/20 稻荷 2 號月台</strong>：跳過 09:32 普通車，等 <strong>09:39 みやこ路快速</strong>（42 分直達，錯過搭 10:09）。</li>
+            <li><strong>12/20 近鐵回京都</strong>：16:13 / 16:46 急行（¥760 刷卡上車）；16:25 特急（¥1,280，另購 ¥520 特急券），皆直達免轉車。</li>
           </ul>
         </div>
       </div>
 
       <div class="spread-col">
-        <div class="spread-kicker">03｜現金・脫鞋・保暖與禮儀</div>
+        <div class="spread-kicker">03｜現金・保暖・禮儀與會議提醒</div>
         <h2 class="spread-title">12 月現場容易忽略的小事</h2>
         <div class="ed-block">
-          <div class="ed-h"><span>寺社門票與小吃：現金準備</span><span class="ed-tag">多只收現金</span></div>
-          <p class="ed-p">建議每人備 <strong>¥10,000–15,000 現金（千圓鈔＋百圓幣）</strong>。門票合計約 ¥3,500（三十三間堂 ¥600、清水寺 ¥500、天龍寺 ¥500、龍安寺 ¥600、金閣寺 ¥500、東大寺 ¥800），另備鹿仙貝 ¥200 與賽錢。</p>
+          <div class="ed-h"><span>IEEE AIoT 2026 報告與場地小提醒</span><span class="ed-tag">12/16 08:30</span></div>
+          <ul class="ed-list">
+            <li><strong>12/16 AIoT-15（2F Sumire）</strong>：08:30 準時開場，建議 08:15 前進場確認簡報檔案、轉接頭與講稿；您排第 3 篇（Short Paper）。</li>
+            <li><strong>12/14 Reception（30F GOCOCU）＆ 12/15 Banquet（16F Rainbow）</strong>：都在波多比亞飯店內，晚上直接搭 Port Liner 11 分回三宮即可。</li>
+          </ul>
         </div>
         <div class="ed-block">
-          <div class="ed-h"><span>脫鞋必穿「厚襪子」</span><span class="ed-tag">木地板極冰</span></div>
-          <p class="ed-p"><strong>三十三間堂</strong>與<strong>龍安寺方丈</strong>皆須脫鞋踩木地板，12 月非常冰冷，請穿厚襪子＋好穿脫的鞋。</p>
+          <div class="ed-h"><span>現金與脫鞋保暖準備</span><span class="ed-tag">必穿厚襪</span></div>
+          <p class="ed-p">京都・奈良寺社門票與鹿仙貝多只收現金（建議每人備 <strong>¥15,000–20,000 現金</strong>）。<strong>三十三間堂</strong>與<strong>龍安寺方丈</strong>須脫鞋走冰冷木地板，必穿厚襪子；<strong>摩耶山掬星台（海拔 700m）</strong>傍晚體感接近 0°C，務必帶毛帽、圍巾、手套與暖暖包！</p>
         </div>
         <div class="ed-block">
           <div class="ed-h"><span>護照・禮儀速記</span><span class="ed-tag">必讀</span></div>
           <ul class="ed-list">
             <li><strong>護照正本隨身帶</strong>（法規規定＋免稅必備）。</li>
             <li>錦市場禁邊走邊吃；花見小路私人巷禁入禁拍（罰 ¥10,000）。</li>
-            <li>奈良餵完鹿高舉張開雙掌示意「沒有了」，鹿就會離開。</li>
+            <li>奈良餵完鹿高舉張開雙掌示意「沒有了」，鹿就會自動離開。</li>
           </ul>
         </div>
       </div>
@@ -1172,23 +1185,23 @@
 
   <!-- ==================== VIEW: PREP & REAL TRIP LOGS ==================== -->
   <section id="view-prep" class="view-panel">
-    <div class="kicker">行前清單 ＆ 實走筆記彙整</div>
+    <div class="kicker">行前清單 ＆ 九日實走筆記彙整</div>
     <h1 class="display-h1" style="margin-bottom:22px;">出發前確認清單，以及回來最值得留下的實走紀錄</h1>
     <div class="prep-3col">
       <div class="prep-c1">
         <div style="font-size:12px;color:var(--muted);">行前準備進度</div>
-        <div id="prep-progress-big" class="prep-progress-big">0 / 7</div>
+        <div id="prep-progress-big" class="prep-progress-big">0 / 11</div>
         <p style="font-size:12.8px;color:var(--muted);margin:8px 0 14px;">
-          清單打勾與每日各站的「已去／略過／實走短筆記」都會自動存在本機瀏覽器。
+          清單打勾與九天各站的「已去／略過／實走短筆記」都會自動存在本機瀏覽器。
         </p>
-        <button class="btn-outline-line" onclick="copyTripLog()" style="width:100%;margin-bottom:14px;">複製全部實走筆記</button>
+        <button class="btn-outline-line" onclick="copyTripLog()" style="width:100%;margin-bottom:14px;">複製九日全部實走筆記</button>
         <div id="copy-toast" style="font-size:12px;color:var(--ok);min-height:18px;"></div>
         <hr class="rule-dark">
         <div style="font-size:12.5px;display:flex;flex-direction:column;gap:5px;color:var(--muted);">
-          <div><strong style="color:var(--ink);">飯店</strong>　三條高倉（可提前寄行李）</div>
-          <div><strong style="color:var(--ink);">交通卡</strong>　ICOCA / Suica 建議 ¥4,500</div>
-          <div><strong style="color:var(--ink);">現金</strong>　建議 ¥10,000–15,000／人</div>
-          <div><strong style="color:var(--ink);">必帶</strong>　護照正本・厚襪・小垃圾袋</div>
+          <div><strong style="color:var(--ink);">航班</strong>　星宇 JX1834 / JX821</div>
+          <div><strong style="color:var(--ink);">交通卡</strong>　ICOCA / Suica 建議儲 ¥9,000</div>
+          <div><strong style="color:var(--ink);">線上票</strong>　Haruka WEST QR ¥2,700</div>
+          <div><strong style="color:var(--ink);">必帶</strong>　護照正本・簡報備份・厚襪・暖暖包</div>
         </div>
       </div>
       <div class="prep-c2">
@@ -1198,13 +1211,13 @@
         </div>
         <div id="checklist-container"></div>
         <form id="add-check-form" class="add-check-form">
-          <input id="add-check-input" class="add-check-input" type="text" placeholder="新增待辦或攜帶物品（如：暖暖包、厚襪子）…">
+          <input id="add-check-input" class="add-check-input" type="text" placeholder="新增待辦或攜帶物品（如：簡報筆、轉接頭、暖暖包）…">
           <button class="add-check-btn" type="submit">＋ 新增</button>
         </form>
       </div>
       <div class="prep-c3">
         <div class="prep-col-head">
-          <span class="prep-col-title" style="color:var(--accent);">我的實走紀錄彙整</span>
+          <span class="prep-col-title" style="color:var(--accent);">我的九日實走紀錄彙整</span>
           <span style="font-size:11.5px;color:var(--faint);">在每日行程可編輯</span>
         </div>
         <div id="real-log-summary"></div>
@@ -1218,7 +1231,7 @@
 <nav class="mobile-bottom-bar" aria-label="快捷工具列">
   <a class="mb-btn" data-view="overview" href="#overview"><span class="quick-icon" aria-hidden="true">▦</span>總覽</a>
   <a class="mb-btn" data-view="today" href="#today"><span class="quick-icon" aria-hidden="true">◷</span>今日</a>
-  <a class="mb-btn" data-view="day1" data-daily-link href="#day1"><span class="quick-icon" aria-hidden="true">☷</span>每日路線</a>
+  <a class="mb-btn" data-view="d1213" data-daily-link href="#d1213"><span class="quick-icon" aria-hidden="true">☷</span>每日路線</a>
   <button class="mb-btn" data-view="guide" type="button" onclick="openQuickPhraseTab()"><span class="quick-icon icon-jp" aria-hidden="true">あ</span>日文卡</button>
   <button class="mb-btn" type="button" onclick="openBackToHotelCard()"><span class="quick-icon" aria-hidden="true">⌂</span>回飯店</button>
 </nav>
@@ -1226,6 +1239,7 @@
 <dialog id="show-overlay" class="show-overlay" aria-labelledby="show-ctx" aria-describedby="show-jp">
   <button type="button" class="show-close" onclick="closeShowCard()" autofocus>關閉 <span aria-hidden="true">✕</span></button>
   <div class="show-content">
+    <div id="show-hotel-switch" class="show-hotel-switch" style="display:none;"></div>
     <div id="show-ctx" class="show-ctx"></div>
     <div id="show-jp" class="show-jp" lang="ja"></div>
     <div id="show-zh" class="show-zh"></div>
@@ -1235,94 +1249,481 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
-const REAL_ROUTES = {"day1": [{"kind": "walk", "color": "#1A73E8", "label": "烏丸站→飯店步行", "pts": [[35.0037, 135.75972], [35.00366, 135.75972], [35.00366, 135.75961], [35.00985, 135.75958], [35.00983, 135.76322], [35.00862, 135.76325], [35.00861, 135.76254], [35.0094, 135.76253]]}, {"kind": "walk", "color": "#1A73E8", "label": "飯店→錦市場→祇園四條", "pts": [[35.0094, 135.76253], [35.00982, 135.76252], [35.00983, 135.76322], [35.00617, 135.76327], [35.00615, 135.76111], [35.00499, 135.7611], [35.005, 135.76258], [35.00737, 135.76261], [35.00737, 135.76641], [35.0037, 135.76635], [35.00382, 135.772]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.00385, 135.77203], [35.00275, 135.77173], [34.99896, 135.76982], [34.99582, 135.76847], [34.99464, 135.76811], [34.99145, 135.76771], [34.98907, 135.76789]]}, {"kind": "walk", "color": "#1A73E8", "label": "七條→三十三間堂", "pts": [[34.98933, 135.7674], [34.98933, 135.76957], [34.98924, 135.7712], [34.98793, 135.77116]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 206", "pts": [[34.98885, 135.7722], [34.98892, 135.77147], [34.98924, 135.7712], [34.98903, 135.77447], [34.99263, 135.77487], [34.99229, 135.77655], [34.99202, 135.77697], [34.99164, 135.77848], [34.99076, 135.77821], [34.99004, 135.77779], [34.98931, 135.77761], [34.98957, 135.77452], [34.99263, 135.77487], [34.99435, 135.77609], [34.99484, 135.7775], [34.99456, 135.77766], [34.99462, 135.77801], [34.99481, 135.77834]]}, {"kind": "walk", "color": "#1A73E8", "label": "五條坂→清水寺→祇園步行", "pts": [[34.99481, 135.77834], [34.99462, 135.77801], [34.99456, 135.77766], [34.99484, 135.7775], [34.99536, 135.77833], [34.99595, 135.77987], [34.9962, 135.78073], [34.99685, 135.77973], [34.99709, 135.77994], [34.99693, 135.78054], [34.99695, 135.78103], [34.99666, 135.78102], [34.99658, 135.78118], [34.99634, 135.7825], [34.99605, 135.78247], [34.99606, 135.78211], [34.99597, 135.78213], [34.99592, 135.78254], [34.99606, 135.7827], [34.99601, 135.78327], [34.99581, 135.78378], [34.99571, 135.78386], [34.99561, 135.78377], [34.99552, 135.78459], [34.99533, 135.78465], [34.99552, 135.78459], [34.99561, 135.78377], [34.99571, 135.78386], [34.99581, 135.78378], [34.99601, 135.78327], [34.99606, 135.7827], [34.99592, 135.78254], [34.99599, 135.7821], [34.99606, 135.78211], [34.99605, 135.78247], [34.99633, 135.78251], [34.99657, 135.78122], [34.99666, 135.78102], [34.99695, 135.78103], [34.99693, 135.78062], [34.99722, 135.78062], [34.99693, 135.78062], [34.99709, 135.77994], [34.99685, 135.77973], [34.9975, 135.77774], [34.99862, 135.77799], [34.99855, 135.77902], [34.99773, 135.77894], [34.99719, 135.77875], [34.9975, 135.77774], [34.99862, 135.77799], [34.99856, 135.77877], [34.99924, 135.77879], [34.99926, 135.77984], [35.00045, 135.77991], [35.00045, 135.78021], [35.00045, 135.77991], [35.00187, 135.77998], [35.00189, 135.78055], [35.00194, 135.78062], [35.00279, 135.78071], [35.0035, 135.78051], [35.00364, 135.78055], [35.00375, 135.78036], [35.00398, 135.77915], [35.00407, 135.77919], [35.0041, 135.7793], [35.00449, 135.77941], [35.00467, 135.77934], [35.00479, 135.77839], [35.00461, 135.77811], [35.00427, 135.77778], [35.00411, 135.77752], [35.00412, 135.77737], [35.00375, 135.77719], [35.00383, 135.77601], [35.00236, 135.77572], [35.00245, 135.77482], [35.00339, 135.77502], [35.00375, 135.77502], [35.00395, 135.77512], [35.00512, 135.7752], [35.00516, 135.77453], [35.00516, 135.77448], [35.0044, 135.77438], [35.00384, 135.77438], [35.00382, 135.772]]}], "day2": [{"kind": "rail", "color": "#7A1C3A", "label": "阪急京都・嵐山線", "pts": [[35.00373, 135.75961], [35.00364, 135.73604], [35.00349, 135.73099], [35.00218, 135.72927], [34.99475, 135.72161], [34.99342, 135.72002], [34.98709, 135.70754], [34.98592, 135.70576], [34.98494, 135.70479], [34.98362, 135.70395], [34.97934, 135.70297], [34.98277, 135.70356], [34.98395, 135.70315], [34.9928, 135.69296], [34.99486, 135.69085], [34.99707, 135.68946], [35.00693, 135.68571], [35.0085, 135.6844], [35.00977, 135.68225]]}, {"kind": "walk", "color": "#1A73E8", "label": "嵐山步行路線", "pts": [[35.0097, 135.6821], [35.01035, 135.6811], [35.00986, 135.68037], [35.00961, 135.67965], [35.01006, 135.67904], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.01762, 135.67661], [35.01728, 135.67461], [35.01763, 135.67444], [35.01764, 135.67359], [35.01733, 135.67224], [35.01723, 135.67202], [35.01684, 135.67163], [35.01682, 135.6713], [35.01649, 135.67032], [35.017, 135.67005], [35.01722, 135.6701], [35.01745, 135.67032], [35.01742, 135.67057], [35.01768, 135.67142], [35.01866, 135.67089], [35.01875, 135.67103], [35.01974, 135.67069], [35.01991, 135.67155], [35.02019, 135.6723], [35.01997, 135.67255], [35.01925, 135.67313], [35.01915, 135.67333], [35.01923, 135.67339], [35.01936, 135.67386], [35.01953, 135.67475], [35.01972, 135.67512], [35.01968, 135.6754], [35.01977, 135.67595], [35.01931, 135.67595], [35.01734, 135.67671], [35.01573, 135.67719], [35.01556, 135.67691], [35.01543, 135.67632], [35.01539, 135.6757], [35.01562, 135.67543], [35.01562, 135.67457], [35.01562, 135.67543], [35.01539, 135.6757], [35.01543, 135.67632], [35.01556, 135.67691], [35.01553, 135.67724], [35.01365, 135.67785], [35.0121, 135.67766], [35.01126, 135.67737], [35.0104, 135.67842], [35.01026, 135.67871], [35.0105, 135.67898], [35.01015, 135.67969], [35.00984, 135.67937], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.0153, 135.67731]]}, {"kind": "rail", "color": "#6B2D8B", "label": "嵐電 嵐山・北野線", "pts": [[35.0154, 135.6778], [35.01595, 135.67885], [35.01612, 135.68128], [35.0161, 135.68525], [35.0159, 135.6897], [35.01565, 135.69465], [35.01552, 135.701], [35.01558, 135.7063], [35.0176, 135.70735], [35.0211, 135.70825], [35.0243, 135.70945], [35.02655, 135.71055], [35.0277, 135.7124], [35.02775, 135.7145], [35.02755, 135.7171], [35.0273, 135.7191]]}, {"kind": "walk", "color": "#1A73E8", "label": "龍安寺步行", "pts": [[35.02736, 135.71902], [35.02695, 135.71853], [35.02682, 135.71852], [35.02661, 135.71829], [35.02705, 135.71735], [35.02729, 135.71739], [35.02787, 135.7173], [35.02927, 135.7169], [35.02939, 135.71675], [35.03067, 135.71657], [35.03113, 135.7166], [35.03196, 135.71681], [35.0323, 135.71714], [35.03242, 135.71745], [35.03245, 135.71771], [35.03251, 135.71999], [35.03264, 135.72037], [35.03287, 135.72069], [35.03296, 135.72026], [35.03331, 135.72019], [35.03339, 135.71984], [35.03348, 135.71973], [35.03379, 135.71949], [35.03407, 135.71917], [35.03443, 135.71908], [35.03443, 135.71878]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 59", "pts": [[35.03262, 135.71937], [35.03249, 135.7194], [35.03257, 135.72022], [35.03287, 135.72069], [35.03316, 135.72136], [35.03357, 135.72286], [35.03448, 135.72432], [35.03475, 135.72514], [35.03478, 135.72776], [35.0351, 135.72836], [35.0351, 135.72874], [35.03398, 135.72877], [35.03398, 135.72779], [35.03478, 135.72776], [35.03512, 135.72838], [35.03844, 135.73147], [35.03829, 135.7318]]}, {"kind": "walk", "color": "#1A73E8", "label": "金閣寺步行", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.03786, 135.73093], [35.03787, 135.72933], [35.03798, 135.72932], [35.03798, 135.72919]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 205", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.0388, 135.7318], [35.03924, 135.73189], [35.03911, 135.7333], [35.0402, 135.73367], [35.04042, 135.73398], [35.04049, 135.7344], [35.04128, 135.74209], [35.04071, 135.74578], [35.04081, 135.75202], [35.04355, 135.75697], [35.04369, 135.75886], [35.04443, 135.75883], [35.04444, 135.75926], [35.04369, 135.75937], [35.04377, 135.76198], [35.03813, 135.76552], [35.0392, 135.76896], [35.0392, 135.76983], [35.03869, 135.76989], [35.03868, 135.7707]]}, {"kind": "walk", "color": "#1A73E8", "label": "下鴨神社→糺之森→鴨川", "pts": [[35.03868, 135.7707], [35.03868, 135.7709], [35.03974, 135.77088], [35.03982, 135.77312], [35.0398, 135.77369], [35.03968, 135.77373], [35.03968, 135.7749], [35.03984, 135.77489], [35.03975, 135.77622], [35.03599, 135.77442], [35.03612, 135.77361], [35.03608, 135.77309], [35.03451, 135.7731], [35.03442, 135.77372], [35.03432, 135.7738], [35.03409, 135.77302], [35.03414, 135.77151], [35.03421, 135.7709], [35.0338, 135.77081], [35.03381, 135.77122], [35.03291, 135.77159], [35.03271, 135.77176], [35.03287, 135.7722], [35.03287, 135.77239], [35.03126, 135.77214], [35.03055, 135.77192], [35.0306, 135.77166], [35.03017, 135.77042], [35.0301, 135.76981], [35.02921, 135.76969], [35.02896, 135.77243], [35.02994, 135.77256], [35.03036, 135.77267], [35.03034, 135.77275], [35.02961, 135.77258]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.02966, 135.77257], [35.0275, 135.77238], [35.02255, 135.77222], [35.00661, 135.7723], [35.00536, 135.77225], [35.00385, 135.77203]]}], "day3": [{"kind": "rail", "color": "#9C6B30", "label": "JR 奈良線（みやこ路快速）", "pts": [[34.98561, 135.75876], [34.98525, 135.76569], [34.98195, 135.76953], [34.98051, 135.77003], [34.96684, 135.77067], [34.96518, 135.77148], [34.95853, 135.77665], [34.95688, 135.77735], [34.94922, 135.77622], [34.9443, 135.77353], [34.93844, 135.76817], [34.9371, 135.76772], [34.93555, 135.76798], [34.93373, 135.76947], [34.93267, 135.7714], [34.93155, 135.7795], [34.93175, 135.78196], [34.93396, 135.78539], [34.93474, 135.78956], [34.93446, 135.79311], [34.93293, 135.79744], [34.93214, 135.79858], [34.9298, 135.79967], [34.92062, 135.79864], [34.91386, 135.8033], [34.8982, 135.80873], [34.89678, 135.80868], [34.89545, 135.80789], [34.89013, 135.80039], [34.88938, 135.79805], [34.88884, 135.79219], [34.88913, 135.7863], [34.88849, 135.78444], [34.88756, 135.78339], [34.88102, 135.77987], [34.87591, 135.78075], [34.86991, 135.78045], [34.86065, 135.77867], [34.85869, 135.77917], [34.85144, 135.78362], [34.84437, 135.7866], [34.84328, 135.78782], [34.84062, 135.79399], [34.83964, 135.79529], [34.83566, 135.79679], [34.8311, 135.79721], [34.82546, 135.8029], [34.82429, 135.80357], [34.81331, 135.80775], [34.80837, 135.80672], [34.7974, 135.8072], [34.78054, 135.81631], [34.7655, 135.81541], [34.76219, 135.81753], [34.75906, 135.81793], [34.74161, 135.82481], [34.73794, 135.82507], [34.73899, 135.8254], [34.73535, 135.82503], [34.72897, 135.8237], [34.71993, 135.81564], [34.7129, 135.81267], [34.708, 135.80761], [34.7057, 135.80677], [34.70417, 135.80725], [34.7005, 135.80993], [34.69323, 135.81232], [34.68606, 135.82028], [34.68426, 135.82056], [34.68088, 135.81917]]}, {"kind": "walk", "color": "#1A73E8", "label": "奈良公園步行一圈", "pts": [[34.6809, 135.81941], [34.68024, 135.81911], [34.67987, 135.82016], [34.68199, 135.8206], [34.68198, 135.8299], [34.68208, 135.83222], [34.68208, 135.83473], [34.68447, 135.83474], [34.68443, 135.83297], [34.68433, 135.83304], [34.68326, 135.83308], [34.68326, 135.83238], [34.68334, 135.83238], [34.68334, 135.83199], [34.6832, 135.83199], [34.68326, 135.83308], [34.68208, 135.83312], [34.68208, 135.83473], [34.68447, 135.83474], [34.68442, 135.82932], [34.68428, 135.8286], [34.68427, 135.82762], [34.684, 135.82762], [34.68397, 135.82733], [34.68399, 135.82718], [34.68411, 135.82714], [34.68413, 135.82762], [34.68427, 135.82762], [34.68426, 135.82609], [34.68437, 135.82609], [34.68438, 135.8286], [34.68453, 135.82952], [34.68453, 135.83456], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68365, 135.839], [34.6843, 135.83916], [34.68438, 135.83891], [34.68456, 135.83895], [34.68463, 135.83912], [34.68422, 135.83917], [34.68365, 135.839], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68929, 135.83467], [34.68961, 135.83895], [34.68962, 135.84115], [34.6899, 135.84234], [34.68985, 135.84287], [34.68991, 135.84336], [34.69046, 135.84412], [34.69056, 135.84514], [34.6904, 135.84499], [34.69012, 135.84452], [34.68912, 135.84475], [34.68856, 135.84472], [34.68854, 135.84448], [34.68841, 135.84435], [34.68837, 135.84413], [34.68838, 135.84402], [34.68856, 135.84391], [34.68838, 135.84402], [34.68837, 135.84413], [34.68841, 135.84435], [34.68854, 135.84448], [34.68856, 135.84472], [34.68912, 135.84475], [34.69012, 135.84452], [34.6904, 135.84499], [34.69056, 135.84514], [34.69046, 135.84412], [34.68991, 135.84336], [34.68985, 135.84287], [34.6899, 135.84234], [34.68962, 135.84115], [34.68961, 135.83895], [34.68929, 135.83467], [34.68447, 135.83474], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68346, 135.8401], [34.68344, 135.84179], [34.68305, 135.84256], [34.68296, 135.84437], [34.68303, 135.84482], [34.68316, 135.84515], [34.68285, 135.84586], [34.68242, 135.84587], [34.68217, 135.84612], [34.68189, 135.84623], [34.68174, 135.8462], [34.6816, 135.846], [34.68162, 135.84578], [34.68216, 135.84565], [34.68237, 135.84569], [34.6825, 135.84584], [34.68285, 135.84586], [34.68316, 135.84515], [34.68303, 135.84482], [34.68296, 135.84437], [34.68305, 135.84256], [34.68344, 135.84179], [34.68346, 135.8401], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68443, 135.82952], [34.68428, 135.8286], [34.68427, 135.82762], [34.68398, 135.82759], [34.68397, 135.82723], [34.68403, 135.82714], [34.68414, 135.82721], [34.68414, 135.8275]]}, {"kind": "rail", "color": "#E03C31", "label": "近鐵京都・奈良線", "pts": [[34.68416, 135.82752], [34.68433, 135.82167], [34.6856, 135.80925], [34.68809, 135.79461], [34.68896, 135.7921], [34.69449, 135.78168], [34.69606, 135.78029], [34.69811, 135.78072], [34.69951, 135.78156], [34.70071, 135.78293], [34.70246, 135.78635], [34.70604, 135.78829], [34.70908, 135.79121], [34.71093, 135.79216], [34.7302, 135.7921], [34.74563, 135.79589], [34.7476, 135.79605], [34.75498, 135.79314], [34.76375, 135.79245], [34.79721, 135.78642], [34.80117, 135.78435], [34.81517, 135.77323], [34.81672, 135.77245], [34.82948, 135.77407], [34.85193, 135.77176], [34.89692, 135.78263], [34.89934, 135.78167], [34.90871, 135.77387], [34.91513, 135.76935], [34.91708, 135.76839], [34.92331, 135.76665], [34.9269, 135.76502], [34.93473, 135.76554], [34.93728, 135.76635], [34.94251, 135.76599], [34.94386, 135.76487], [34.94865, 135.75742], [34.95051, 135.75631], [34.96037, 135.75577], [34.96424, 135.75291], [34.96603, 135.75226], [34.98246, 135.75262], [34.98398, 135.75316], [34.98494, 135.75465], [34.98502, 135.76068], [34.98547, 135.76376], [34.98561, 135.75876]]}]};
+const REAL_ROUTES = {"day1": [{"kind": "walk", "color": "#1A73E8", "label": "烏丸站→飯店步行", "pts": [[35.0037, 135.75972], [35.00366, 135.75972], [35.00366, 135.75961], [35.00985, 135.75958], [35.00983, 135.76322], [35.00862, 135.76325], [35.00861, 135.76254], [35.0094, 135.76253]]}, {"kind": "walk", "color": "#1A73E8", "label": "飯店→錦市場→祇園四條", "pts": [[35.0094, 135.76253], [35.00982, 135.76252], [35.00983, 135.76322], [35.00617, 135.76327], [35.00615, 135.76111], [35.00499, 135.7611], [35.005, 135.76258], [35.00737, 135.76261], [35.00737, 135.76641], [35.0037, 135.76635], [35.00382, 135.772]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.00385, 135.77203], [35.00275, 135.77173], [34.99896, 135.76982], [34.99582, 135.76847], [34.99464, 135.76811], [34.99145, 135.76771], [34.98907, 135.76789]]}, {"kind": "walk", "color": "#1A73E8", "label": "七條→三十三間堂", "pts": [[34.98933, 135.7674], [34.98933, 135.76957], [34.98924, 135.7712], [34.98793, 135.77116]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 206", "pts": [[34.98885, 135.7722], [34.98892, 135.77147], [34.98924, 135.7712], [34.98903, 135.77447], [34.99263, 135.77487], [34.99229, 135.77655], [34.99202, 135.77697], [34.99164, 135.77848], [34.99076, 135.77821], [34.99004, 135.77779], [34.98931, 135.77761], [34.98957, 135.77452], [34.99263, 135.77487], [34.99435, 135.77609], [34.99484, 135.7775], [34.99456, 135.77766], [34.99462, 135.77801], [34.99481, 135.77834]]}, {"kind": "walk", "color": "#1A73E8", "label": "五條坂→清水寺→祇園步行", "pts": [[34.99481, 135.77834], [34.99462, 135.77801], [34.99456, 135.77766], [34.99484, 135.7775], [34.99536, 135.77833], [34.99595, 135.77987], [34.9962, 135.78073], [34.99685, 135.77973], [34.99709, 135.77994], [34.99693, 135.78054], [34.99695, 135.78103], [34.99666, 135.78102], [34.99658, 135.78118], [34.99634, 135.7825], [34.99605, 135.78247], [34.99606, 135.78211], [34.99597, 135.78213], [34.99592, 135.78254], [34.99606, 135.7827], [34.99601, 135.78327], [34.99581, 135.78378], [34.99571, 135.78386], [34.99561, 135.78377], [34.99552, 135.78459], [34.99533, 135.78465], [34.99552, 135.78459], [34.99561, 135.78377], [34.99571, 135.78386], [34.99581, 135.78378], [34.99601, 135.78327], [34.99606, 135.7827], [34.99592, 135.78254], [34.99599, 135.7821], [34.99606, 135.78211], [34.99605, 135.78247], [34.99633, 135.78251], [34.99657, 135.78122], [34.99666, 135.78102], [34.99695, 135.78103], [34.99693, 135.78062], [34.99722, 135.78062], [34.99693, 135.78062], [34.99709, 135.77994], [34.99685, 135.77973], [34.9975, 135.77774], [34.99862, 135.77799], [34.99855, 135.77902], [34.99773, 135.77894], [34.99719, 135.77875], [34.9975, 135.77774], [34.99862, 135.77799], [34.99856, 135.77877], [34.99924, 135.77879], [34.99926, 135.77984], [35.00045, 135.77991], [35.00045, 135.78021], [35.00045, 135.77991], [35.00187, 135.77998], [35.00189, 135.78055], [35.00194, 135.78062], [35.00279, 135.78071], [35.0035, 135.78051], [35.00364, 135.78055], [35.00375, 135.78036], [35.00398, 135.77915], [35.00407, 135.77919], [35.0041, 135.7793], [35.00449, 135.77941], [35.00467, 135.77934], [35.00479, 135.77839], [35.00461, 135.77811], [35.00427, 135.77778], [35.00411, 135.77752], [35.00412, 135.77737], [35.00375, 135.77719], [35.00383, 135.77601], [35.00236, 135.77572], [35.00245, 135.77482], [35.00339, 135.77502], [35.00375, 135.77502], [35.00395, 135.77512], [35.00512, 135.7752], [35.00516, 135.77453], [35.00516, 135.77448], [35.0044, 135.77438], [35.00384, 135.77438], [35.00382, 135.772]]}], "day2": [{"kind": "rail", "color": "#7A1C3A", "label": "阪急京都・嵐山線", "pts": [[35.00373, 135.75961], [35.00364, 135.73604], [35.00349, 135.73099], [35.00218, 135.72927], [34.99475, 135.72161], [34.99342, 135.72002], [34.98709, 135.70754], [34.98592, 135.70576], [34.98494, 135.70479], [34.98362, 135.70395], [34.97934, 135.70297], [34.98277, 135.70356], [34.98395, 135.70315], [34.9928, 135.69296], [34.99486, 135.69085], [34.99707, 135.68946], [35.00693, 135.68571], [35.0085, 135.6844], [35.00977, 135.68225]]}, {"kind": "walk", "color": "#1A73E8", "label": "嵐山步行路線", "pts": [[35.0097, 135.6821], [35.01035, 135.6811], [35.00986, 135.68037], [35.00961, 135.67965], [35.01006, 135.67904], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.01762, 135.67661], [35.01728, 135.67461], [35.01763, 135.67444], [35.01764, 135.67359], [35.01733, 135.67224], [35.01723, 135.67202], [35.01684, 135.67163], [35.01682, 135.6713], [35.01649, 135.67032], [35.017, 135.67005], [35.01722, 135.6701], [35.01745, 135.67032], [35.01742, 135.67057], [35.01768, 135.67142], [35.01866, 135.67089], [35.01875, 135.67103], [35.01974, 135.67069], [35.01991, 135.67155], [35.02019, 135.6723], [35.01997, 135.67255], [35.01925, 135.67313], [35.01915, 135.67333], [35.01923, 135.67339], [35.01936, 135.67386], [35.01953, 135.67475], [35.01972, 135.67512], [35.01968, 135.6754], [35.01977, 135.67595], [35.01931, 135.67595], [35.01734, 135.67671], [35.01573, 135.67719], [35.01556, 135.67691], [35.01543, 135.67632], [35.01539, 135.6757], [35.01562, 135.67543], [35.01562, 135.67457], [35.01562, 135.67543], [35.01539, 135.6757], [35.01543, 135.67632], [35.01556, 135.67691], [35.01553, 135.67724], [35.01365, 135.67785], [35.0121, 135.67766], [35.01126, 135.67737], [35.0104, 135.67842], [35.01026, 135.67871], [35.0105, 135.67898], [35.01015, 135.67969], [35.00984, 135.67937], [35.0104, 135.67842], [35.01126, 135.67737], [35.0121, 135.67766], [35.01365, 135.67785], [35.0153, 135.67731]]}, {"kind": "rail", "color": "#6B2D8B", "label": "嵐電 嵐山・北野線", "pts": [[35.0154, 135.6778], [35.01595, 135.67885], [35.01612, 135.68128], [35.0161, 135.68525], [35.0159, 135.6897], [35.01565, 135.69465], [35.01552, 135.701], [35.01558, 135.7063], [35.0176, 135.70735], [35.0211, 135.70825], [35.0243, 135.70945], [35.02655, 135.71055], [35.0277, 135.7124], [35.02775, 135.7145], [35.02755, 135.7171], [35.0273, 135.7191]]}, {"kind": "walk", "color": "#1A73E8", "label": "龍安寺步行", "pts": [[35.02736, 135.71902], [35.02695, 135.71853], [35.02682, 135.71852], [35.02661, 135.71829], [35.02705, 135.71735], [35.02729, 135.71739], [35.02787, 135.7173], [35.02927, 135.7169], [35.02939, 135.71675], [35.03067, 135.71657], [35.03113, 135.7166], [35.03196, 135.71681], [35.0323, 135.71714], [35.03242, 135.71745], [35.03245, 135.71771], [35.03251, 135.71999], [35.03264, 135.72037], [35.03287, 135.72069], [35.03296, 135.72026], [35.03331, 135.72019], [35.03339, 135.71984], [35.03348, 135.71973], [35.03379, 135.71949], [35.03407, 135.71917], [35.03443, 135.71908], [35.03443, 135.71878]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 59", "pts": [[35.03262, 135.71937], [35.03249, 135.7194], [35.03257, 135.72022], [35.03287, 135.72069], [35.03316, 135.72136], [35.03357, 135.72286], [35.03448, 135.72432], [35.03475, 135.72514], [35.03478, 135.72776], [35.0351, 135.72836], [35.0351, 135.72874], [35.03398, 135.72877], [35.03398, 135.72779], [35.03478, 135.72776], [35.03512, 135.72838], [35.03844, 135.73147], [35.03829, 135.7318]]}, {"kind": "walk", "color": "#1A73E8", "label": "金閣寺步行", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.03786, 135.73093], [35.03787, 135.72933], [35.03798, 135.72932], [35.03798, 135.72919]]}, {"kind": "bus", "color": "#E67C13", "label": "市公車 205", "pts": [[35.03829, 135.7318], [35.03844, 135.73147], [35.0388, 135.7318], [35.03924, 135.73189], [35.03911, 135.7333], [35.0402, 135.73367], [35.04042, 135.73398], [35.04049, 135.7344], [35.04128, 135.74209], [35.04071, 135.74578], [35.04081, 135.75202], [35.04355, 135.75697], [35.04369, 135.75886], [35.04443, 135.75883], [35.04444, 135.75926], [35.04369, 135.75937], [35.04377, 135.76198], [35.03813, 135.76552], [35.0392, 135.76896], [35.0392, 135.76983], [35.03869, 135.76989], [35.03868, 135.7707]]}, {"kind": "walk", "color": "#1A73E8", "label": "下鴨神社→糺之森→鴨川", "pts": [[35.03868, 135.7707], [35.03868, 135.7709], [35.03974, 135.77088], [35.03982, 135.77312], [35.0398, 135.77369], [35.03968, 135.77373], [35.03968, 135.7749], [35.03984, 135.77489], [35.03975, 135.77622], [35.03599, 135.77442], [35.03612, 135.77361], [35.03608, 135.77309], [35.03451, 135.7731], [35.03442, 135.77372], [35.03432, 135.7738], [35.03409, 135.77302], [35.03414, 135.77151], [35.03421, 135.7709], [35.0338, 135.77081], [35.03381, 135.77122], [35.03291, 135.77159], [35.03271, 135.77176], [35.03287, 135.7722], [35.03287, 135.77239], [35.03126, 135.77214], [35.03055, 135.77192], [35.0306, 135.77166], [35.03017, 135.77042], [35.0301, 135.76981], [35.02921, 135.76969], [35.02896, 135.77243], [35.02994, 135.77256], [35.03036, 135.77267], [35.03034, 135.77275], [35.02961, 135.77258]]}, {"kind": "rail", "color": "#E03C31", "label": "京阪本線", "pts": [[35.02966, 135.77257], [35.0275, 135.77238], [35.02255, 135.77222], [35.00661, 135.7723], [35.00536, 135.77225], [35.00385, 135.77203]]}], "day3": [{"kind": "rail", "color": "#9C6B30", "label": "JR 奈良線（みやこ路快速）", "pts": [[34.98561, 135.75876], [34.98525, 135.76569], [34.98195, 135.76953], [34.98051, 135.77003], [34.96684, 135.77067], [34.96518, 135.77148], [34.95853, 135.77665], [34.95688, 135.77735], [34.94922, 135.77622], [34.9443, 135.77353], [34.93844, 135.76817], [34.9371, 135.76772], [34.93555, 135.76798], [34.93373, 135.76947], [34.93267, 135.7714], [34.93155, 135.7795], [34.93175, 135.78196], [34.93396, 135.78539], [34.93474, 135.78956], [34.93446, 135.79311], [34.93293, 135.79744], [34.93214, 135.79858], [34.9298, 135.79967], [34.92062, 135.79864], [34.91386, 135.8033], [34.8982, 135.80873], [34.89678, 135.80868], [34.89545, 135.80789], [34.89013, 135.80039], [34.88938, 135.79805], [34.88884, 135.79219], [34.88913, 135.7863], [34.88849, 135.78444], [34.88756, 135.78339], [34.88102, 135.77987], [34.87591, 135.78075], [34.86991, 135.78045], [34.86065, 135.77867], [34.85869, 135.77917], [34.85144, 135.78362], [34.84437, 135.7866], [34.84328, 135.78782], [34.84062, 135.79399], [34.83964, 135.79529], [34.83566, 135.79679], [34.8311, 135.79721], [34.82546, 135.8029], [34.82429, 135.80357], [34.81331, 135.80775], [34.80837, 135.80672], [34.7974, 135.8072], [34.78054, 135.81631], [34.7655, 135.81541], [34.76219, 135.81753], [34.75906, 135.81793], [34.74161, 135.82481], [34.73794, 135.82507], [34.73899, 135.8254], [34.73535, 135.82503], [34.72897, 135.8237], [34.71993, 135.81564], [34.7129, 135.81267], [34.708, 135.80761], [34.7057, 135.80677], [34.70417, 135.80725], [34.7005, 135.80993], [34.69323, 135.81232], [34.68606, 135.82028], [34.68426, 135.82056], [34.68088, 135.81917]]}, {"kind": "walk", "color": "#1A73E8", "label": "奈良公園步行一圈", "pts": [[34.6809, 135.81941], [34.68024, 135.81911], [34.67987, 135.82016], [34.68199, 135.8206], [34.68198, 135.8299], [34.68208, 135.83222], [34.68208, 135.83473], [34.68447, 135.83474], [34.68443, 135.83297], [34.68433, 135.83304], [34.68326, 135.83308], [34.68326, 135.83238], [34.68334, 135.83238], [34.68334, 135.83199], [34.6832, 135.83199], [34.68326, 135.83308], [34.68208, 135.83312], [34.68208, 135.83473], [34.68447, 135.83474], [34.68442, 135.82932], [34.68428, 135.8286], [34.68427, 135.82762], [34.684, 135.82762], [34.68397, 135.82733], [34.68399, 135.82718], [34.68411, 135.82714], [34.68413, 135.82762], [34.68427, 135.82762], [34.68426, 135.82609], [34.68437, 135.82609], [34.68438, 135.8286], [34.68453, 135.82952], [34.68453, 135.83456], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68365, 135.839], [34.6843, 135.83916], [34.68438, 135.83891], [34.68456, 135.83895], [34.68463, 135.83912], [34.68422, 135.83917], [34.68365, 135.839], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68929, 135.83467], [34.68961, 135.83895], [34.68962, 135.84115], [34.6899, 135.84234], [34.68985, 135.84287], [34.68991, 135.84336], [34.69046, 135.84412], [34.69056, 135.84514], [34.6904, 135.84499], [34.69012, 135.84452], [34.68912, 135.84475], [34.68856, 135.84472], [34.68854, 135.84448], [34.68841, 135.84435], [34.68837, 135.84413], [34.68838, 135.84402], [34.68856, 135.84391], [34.68838, 135.84402], [34.68837, 135.84413], [34.68841, 135.84435], [34.68854, 135.84448], [34.68856, 135.84472], [34.68912, 135.84475], [34.69012, 135.84452], [34.6904, 135.84499], [34.69056, 135.84514], [34.69046, 135.84412], [34.68991, 135.84336], [34.68985, 135.84287], [34.6899, 135.84234], [34.68962, 135.84115], [34.68961, 135.83895], [34.68929, 135.83467], [34.68447, 135.83474], [34.68439, 135.83498], [34.68436, 135.83641], [34.68391, 135.8378], [34.68346, 135.8401], [34.68344, 135.84179], [34.68305, 135.84256], [34.68296, 135.84437], [34.68303, 135.84482], [34.68316, 135.84515], [34.68285, 135.84586], [34.68242, 135.84587], [34.68217, 135.84612], [34.68189, 135.84623], [34.68174, 135.8462], [34.6816, 135.846], [34.68162, 135.84578], [34.68216, 135.84565], [34.68237, 135.84569], [34.6825, 135.84584], [34.68285, 135.84586], [34.68316, 135.84515], [34.68303, 135.84482], [34.68296, 135.84437], [34.68305, 135.84256], [34.68344, 135.84179], [34.68346, 135.8401], [34.68391, 135.8378], [34.68436, 135.83641], [34.68439, 135.83498], [34.68447, 135.83474], [34.68443, 135.82952], [34.68428, 135.8286], [34.68427, 135.82762], [34.68398, 135.82759], [34.68397, 135.82723], [34.68403, 135.82714], [34.68414, 135.82721], [34.68414, 135.8275]]}, {"kind": "rail", "color": "#E03C31", "label": "近鐵京都・奈良線", "pts": [[34.68416, 135.82752], [34.68433, 135.82167], [34.6856, 135.80925], [34.68809, 135.79461], [34.68896, 135.7921], [34.69449, 135.78168], [34.69606, 135.78029], [34.69811, 135.78072], [34.69951, 135.78156], [34.70071, 135.78293], [34.70246, 135.78635], [34.70604, 135.78829], [34.70908, 135.79121], [34.71093, 135.79216], [34.7302, 135.7921], [34.74563, 135.79589], [34.7476, 135.79605], [34.75498, 135.79314], [34.76375, 135.79245], [34.79721, 135.78642], [34.80117, 135.78435], [34.81517, 135.77323], [34.81672, 135.77245], [34.82948, 135.77407], [34.85193, 135.77176], [34.89692, 135.78263], [34.89934, 135.78167], [34.90871, 135.77387], [34.91513, 135.76935], [34.91708, 135.76839], [34.92331, 135.76665], [34.9269, 135.76502], [34.93473, 135.76554], [34.93728, 135.76635], [34.94251, 135.76599], [34.94386, 135.76487], [34.94865, 135.75742], [34.95051, 135.75631], [34.96037, 135.75577], [34.96424, 135.75291], [34.96603, 135.75226], [34.98246, 135.75262], [34.98398, 135.75316], [34.98494, 135.75465], [34.98502, 135.76068], [34.98547, 135.76376], [34.98561, 135.75876]]}], "d1213": [{"kind": "rail", "color": "#0082C8", "label": "Port Liner 神戶機場→三宮 (18分)", "pts": [[34.6365, 135.2286], [34.645, 135.226], [34.6552, 135.2212], [34.661, 135.2195], [34.6645, 135.2145], [34.6675, 135.2116], [34.673, 135.2093], [34.6805, 135.2044], [34.688, 135.1995], [34.6939, 135.1955]]}, {"kind": "walk", "color": "#1A73E8", "label": "三宮站↔BRENZA HOTEL", "pts": [[34.69368, 135.19564], [34.69532, 135.19929], [34.69587, 135.20034], [34.69568, 135.20046], [34.69473, 135.19838]]}, {"kind": "rail", "color": "#0072BC", "label": "JR 神戶線 三ノ宮↔舞子 (24分)", "pts": [[34.6947, 135.195], [34.6895, 135.188], [34.6795, 135.1782], [34.6673, 135.1645], [34.6562, 135.145], [34.6455, 135.126], [34.6423, 135.1128], [34.6365, 135.083], [34.6295, 135.054], [34.6333, 135.0341]]}, {"kind": "walk", "color": "#1A73E8", "label": "舞子站→舞子公園", "pts": [[34.63316, 135.03391], [34.63305, 135.03399], [34.63298, 135.0339], [34.63361, 135.03316], [34.63366, 135.03285], [34.63268, 135.03391], [34.63239, 135.03461], [34.63207, 135.03459], [34.63153, 135.03403], [34.63146, 135.03431], [34.63154, 135.03445], [34.63125, 135.03486], [34.63114, 135.03473]]}, {"kind": "bus", "color": "#E67C13", "label": "三宮↔摩耶纜車站（計程車/18號公車）", "pts": [[34.69498, 135.19468], [34.70205, 135.2034], [34.70385, 135.20628], [34.70452, 135.20851], [34.70831, 135.20677], [34.71333, 135.2094], [34.71519, 135.21168], [34.71614, 135.21452], [34.71665, 135.21787]]}, {"kind": "rail", "color": "#8E24AA", "label": "摩耶 Viewline 纜車＋空中纜車", "pts": [[34.7166, 135.2179], [34.7242, 135.214], [34.7347, 135.2063]]}], "d1214": [{"kind": "walk", "color": "#1A73E8", "label": "BRENZA HOTEL→Port Liner 三宮 (5分)", "pts": [[34.69473, 135.19838], [34.69314, 135.19442], [34.69324, 135.19437], [34.69368, 135.19564]]}, {"kind": "rail", "color": "#0082C8", "label": "Port Liner 三宮↔市民廣場 (11分)", "pts": [[34.6939, 135.1955], [34.688, 135.1995], [34.6805, 135.2044], [34.673, 135.2093], [34.6675, 135.2116], [34.6645, 135.2145]]}, {"kind": "walk", "color": "#1A73E8", "label": "市民廣場站→神戶波多比亞飯店 (3分)", "pts": [[34.66475, 135.21436], [34.66427, 135.21302], [34.66553, 135.21232], [34.66554, 135.21246]]}], "d1215": [{"kind": "walk", "color": "#1A73E8", "label": "BRENZA HOTEL→Port Liner 三宮 (5分)", "pts": [[34.69473, 135.19838], [34.69314, 135.19442], [34.69324, 135.19437], [34.69368, 135.19564]]}, {"kind": "rail", "color": "#0082C8", "label": "Port Liner 三宮↔市民廣場 (11分)", "pts": [[34.6939, 135.1955], [34.688, 135.1995], [34.6805, 135.2044], [34.673, 135.2093], [34.6675, 135.2116], [34.6645, 135.2145]]}, {"kind": "walk", "color": "#1A73E8", "label": "市民廣場站→神戶波多比亞飯店 (3分)", "pts": [[34.66475, 135.21436], [34.66427, 135.21302], [34.66553, 135.21232], [34.66554, 135.21246]]}], "d1216": [{"kind": "rail", "color": "#0082C8", "label": "Port Liner 市民廣場→三宮 (11分)", "pts": [[34.6645, 135.2145], [34.6675, 135.2116], [34.673, 135.2093], [34.6805, 135.2044], [34.688, 135.1995], [34.6939, 135.1955]]}, {"kind": "rail", "color": "#0072BC", "label": "JR 新快速 三ノ宮→大阪 (21分)", "pts": [[34.6947, 135.195], [34.7062, 135.216], [34.7195, 135.2385], [34.727, 135.265], [34.7342, 135.3075], [34.7392, 135.348], [34.7318, 135.432], [34.712, 135.475], [34.7025, 135.4959]]}, {"kind": "rail", "color": "#E5171F", "label": "大阪地下鐵 御堂筋線 梅田↔心齋橋", "pts": [[34.701, 135.4981], [34.6924, 135.5008], [34.682, 135.5006], [34.675, 135.5003]]}, {"kind": "rail", "color": "#9CC813", "label": "長堀鶴見綠地線 心齋橋↔西長堀", "pts": [[34.675, 135.5003], [34.6752, 135.4945], [34.6756, 135.4871]]}, {"kind": "walk", "color": "#1A73E8", "label": "西長堀站↔Hotel It Osaka Shinmachi (5分)", "pts": [[34.6756, 135.4871], [34.67582, 135.48447], [34.67735, 135.48453], [34.67737, 135.48633], [34.6776, 135.48635]]}, {"kind": "walk", "color": "#1A73E8", "label": "本町→淀屋橋（御堂筋點燈）→中之島公園", "pts": [[34.68199, 135.5006], [34.68199, 135.50926], [34.68178, 135.51111], [34.68136, 135.52129], [34.68348, 135.52145], [34.68781, 135.52009], [34.68828, 135.52016], [34.6888, 135.51462], [34.69, 135.51473], [34.69026, 135.51023], [34.69107, 135.50881], [34.69182, 135.50664], [34.69253, 135.50096], [34.69235, 135.50081], [34.69152, 135.5008], [34.69154, 135.49984], [34.69261, 135.49989], [34.69212, 135.50371], [34.6932, 135.5038], [34.69325, 135.50352], [34.69404, 135.50357], [34.69427, 135.50111], [34.69253, 135.50096], [34.69212, 135.50371], [34.6932, 135.5038], [34.69321, 135.50436], [34.69342, 135.5047], [34.69381, 135.50462], [34.69415, 135.50291], [34.69428, 135.50133], [34.69427, 135.50111], [34.69253, 135.50096], [34.69182, 135.50664], [34.69271, 135.50713]]}, {"kind": "walk", "color": "#1A73E8", "label": "梅田站→梅田藍天大廈 (12分)", "pts": [[34.7009, 135.49817], [34.70013, 135.49665], [34.69981, 135.49653], [34.69984, 135.49566], [34.70076, 135.49577], [34.70148, 135.49533], [34.70163, 135.49554], [34.70139, 135.49578], [34.70118, 135.49579], [34.70106, 135.49556], [34.70137, 135.49527], [34.70115, 135.49475], [34.70238, 135.49384], [34.70026, 135.49036], [34.70043, 135.48713], [34.7037, 135.48734], [34.70384, 135.48913], [34.70533, 135.48917]]}], "d1217": [{"kind": "walk", "color": "#1A73E8", "label": "飯店→西長堀站 (5分)", "pts": [[34.6776, 135.48635], [34.67737, 135.48633], [34.67737, 135.48743], [34.67664, 135.48754], [34.67558, 135.48737], [34.6756, 135.4871]]}, {"kind": "rail", "color": "#9CC813", "label": "長堀鶴見綠地線 西長堀→心齋橋 (3分)", "pts": [[34.6756, 135.4871], [34.6752, 135.4945], [34.675, 135.5003]]}, {"kind": "rail", "color": "#E5171F", "label": "御堂筋線 心齋橋→難波 / 梅田", "pts": [[34.701, 135.4981], [34.6924, 135.5008], [34.682, 135.5006], [34.675, 135.5003], [34.6669, 135.5003]]}], "d1221": [{"kind": "walk", "color": "#1A73E8", "label": "飯店→烏丸御池 3-2 電梯 (5分)", "pts": [[35.0094, 135.76253], [35.00982, 135.76252], [35.00983, 135.76322], [35.00862, 135.76325], [35.0086, 135.75958], [35.0104, 135.75959]]}, {"kind": "rail", "color": "#1E8E3E", "label": "京都市營地下鐵 烏丸線 (5分)", "pts": [[35.0104, 135.7596], [35.0037, 135.7596], [34.9958, 135.7595], [34.9858, 135.7588]]}, {"kind": "rail", "color": "#0072BC", "label": "JR 特急 Haruka 京都→關西機場 (85分)", "pts": [[34.9858, 135.7588], [34.96, 135.72], [34.892, 135.685], [34.849, 135.619], [34.795, 135.565], [34.7335, 135.5003], [34.705, 135.495], [34.68, 135.465], [34.6474, 135.5132], [34.575, 135.483], [34.49, 135.405], [34.415, 135.318], [34.411, 135.3], [34.4357, 135.2439], [34.4342, 135.2441]]}]};
 
-const SVG = {
-  walk: `<svg class="gm-svg" viewBox="0 0 24 24" fill="#3C4043"><circle cx="13.5" cy="4.2" r="2.1"/><path d="M9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>`,
-  bus:  `<svg class="gm-svg" viewBox="0 0 24 24" fill="#3C4043"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/></svg>`,
-  chev: `<svg class="gm-svg" style="width:11px;height:11px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>`
+// ============================================================================
+// Three-City Lodging Registry
+// ============================================================================
+const HOTELS = {
+  kobe: {
+    key: 'kobe', city: '神戶', nights: '12/13–12/16・3 晚',
+    name: 'BRENZA HOTEL（布倫扎酒店）',
+    jpName: 'BRENZA HOTEL（ブレンザホテル）',
+    jpAddr: '〒651-0096 兵庫県神戸市中央区雲井通6-1-1',
+    taxiJp: '三宮の「ブレンザホテル（BRENZA HOTEL）」（中央区雲井通6-1-1）までお願いします。',
+    taxiZh: '請載我們回三宮的 BRENZA HOTEL（神戶市中央區雲井通 6-1-1）。',
+    phone: '+81 78-222-0707', telHref: 'tel:+81782220707',
+    checkIn: '15:00–24:00', checkOut: '11:00 前',
+    luggage: '入住前與 12/16 退房後皆可寄放行李（房價含早餐）',
+    access: 'Port Liner 三宮走 4 分（300m）／JR 三ノ宮走 5 分',
+    url: 'https://www.google.com/maps/search/?api=1&query=BRENZA+HOTEL+Kobe',
+    lat: 34.6947, lon: 135.1984
+  },
+  osaka: {
+    key: 'osaka', city: '大阪', nights: '12/16–12/18・2 晚',
+    name: 'Hotel It Osaka Shinmachi',
+    jpName: 'hotel it. osaka shinmachi（ホテル イット 大阪新町）',
+    jpAddr: '〒550-0013 大阪府大阪市西区新町4-6-20',
+    taxiJp: '西区新町の「ホテル イット 大阪新町（hotel it.）」（大阪市西区新町4-6-20）までお願いします。',
+    taxiZh: '請載我們回西區新町的 Hotel It Osaka Shinmachi（大阪市西區新町 4-6-20）。',
+    phone: '+81 6-6539-1110', telHref: 'tel:+81665391110',
+    checkIn: '15:00–24:00', checkOut: '11:00 前',
+    luggage: '可寄放行李（不含餐，早餐現場加購 ¥2,700）',
+    access: '地鐵西長堀站走 5 分（270m）／阿波座站走 8–10 分',
+    url: 'https://www.google.com/maps/search/?api=1&query=Hotel+It+Osaka+Shinmachi',
+    lat: 34.6776, lon: 135.4864
+  },
+  kyoto: {
+    key: 'kyoto', city: '京都', nights: '12/18–12/21・3 晚',
+    name: 'Tabist Kiki Hotel Kyoto Sanjo Takakura',
+    jpName: 'Tabist kiki HOTEL KYOTO Sanjo Takakura',
+    jpAddr: '〒604-8183 京都府京都市中京区東片町618',
+    taxiJp: '三条高倉の「Tabist Kiki Hotel Kyoto Sanjo Takakura」（中京区東片町618）までお願いします。',
+    taxiZh: '請載我們回三條高倉的 Tabist Kiki Hotel（京都市中京區東片町 618）。',
+    phone: '+81 75-212-2800', telHref: 'tel:+81752122800',
+    checkIn: '15:00–22:00（確認信）', checkOut: '10:00 前',
+    luggage: '入住前櫃檯可免費寄放行李（不含餐）',
+    access: '地鐵烏丸御池 3-2 電梯走 5 分／阪急烏丸走 9 分',
+    url: 'https://tabist.co.jp/h/N26HKST',
+    lat: 35.0094, lon: 135.7625
+  }
 };
+const HOTEL = HOTELS.kyoto;
 
-function renderStrip(tokens, sep = 'chevron') {
-  const parts = [];
-  tokens.forEach((t, idx) => {
-    const prev = idx > 0 ? tokens[idx - 1] : null;
-    if (idx > 0 && t.type !== 'or' && (!prev || prev.type !== 'or') && sep !== 'none') {
-      if (sep === 'chevron') parts.push(`<span class="gm-chev">${SVG.chev}</span>`);
-      else if (sep === 'dot') parts.push(`<span class="gm-dot">·</span>`);
-    }
-    if (t.type === 'walk') {
-      parts.push(`<span class="gm-item gm-walk">${SVG.walk}<span>${t.label}</span></span>`);
-    } else if (t.type === 'rail') {
-      const codeHtml = t.code ? `<span class="gm-code" style="background:${t.codeBg}">${t.code}</span>` : '';
-      const cls = t.kintetsu ? 'gm-pill kintetsu' : 'gm-pill';
-      const sty = t.kintetsu ? '' : `style="background:${t.pillBg}"`;
-      parts.push(`<span class="gm-item">${codeHtml}<span class="${cls}" ${sty}>${t.label}</span></span>`);
-    } else if (t.type === 'bus') {
-      parts.push(`<span class="gm-item">${SVG.bus}<span class="gm-pill bus">${t.label}</span></span>`);
-    } else if (t.type === 'or') {
-      parts.push(`<span class="gm-or">${t.label}</span>`);
-    }
-  });
-  return parts.join('');
+// ============================================================================
+// Google Maps Style Vector Transit Badge Renderer
+// ============================================================================
+const SVG_WALK = `<svg class="gm-svg" viewBox="0 0 24 24" fill="#1C1B19"><circle cx="13.5" cy="4.2" r="2.2"/><path d="M9.8 8.9L7 22h2.2l1.8-7.2 2.1 2v5.2h2v-6.6l-2.1-2 .6-2.7A7.2 7.2 0 0 0 18.8 13v-2a5.2 5.2 0 0 1-4.3-2.4l-1-1.6a2 2 0 0 0-1.7-1c-.3 0-.6.1-.9.2L6 8.3V13h2V9.6l1.8-.7z"/></svg>`;
+const SVG_TRAIN = `<svg class="gm-svg" viewBox="0 0 24 24" fill="#1C1B19"><path d="M12 2c-4.4 0-8 .5-8 4v9.5C4 17.4 5.6 19 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19c1.9 0 3.5-1.6 3.5-3.5V6c0-3.5-3.6-4-8-4zM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3.5-6H6V6h5v5zm5.5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.5-6h-5V6h5v5z"/></svg>`;
+const SVG_BUS = `<svg class="gm-svg" viewBox="0 0 24 24" fill="#1C1B19"><path d="M4 16c0 .9.4 1.7 1 2.2V20c0 .6.4 1 1 1h1c.6 0 1-.4 1-1v-1h8v1c0 .6.4 1 1 1h1c.6 0 1-.4 1-1v-1.8c.6-.5 1-1.3 1-2.2V6c0-3.5-3.6-4-8-4S4 2.5 4 6v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 11H6V6h12v5z"/></svg>`;
+const SVG_CHEV = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>`;
+
+function renderToken(t) {
+  if (t.type === 'walk') return `<span class="gm-item">${SVG_WALK}<span class="gm-walk">${t.label}</span></span>`;
+  if (t.type === 'bus') return `<span class="gm-item">${SVG_BUS}<span class="gm-pill bus">${t.label}</span></span>`;
+  if (t.type === 'or') return `<span class="gm-or">${t.label || '或'}</span>`;
+  const pillCls = t.kintetsu ? 'gm-pill kintetsu' : 'gm-pill';
+  const pillStyle = t.kintetsu ? '' : `style="background:${t.pillBg || t.codeBg};"`;
+  const codeEl = t.code ? `<span class="gm-code" style="background:${t.codeBg};">${t.code}</span>` : '';
+  return `<span class="gm-item">${SVG_TRAIN}${codeEl}<span class="${pillCls}" ${pillStyle}>${t.label}</span></span>`;
+}
+function renderStrip(tokens, sep = 'chev') {
+  return tokens.map((t, i) => {
+    const html = renderToken(t);
+    if (i === tokens.length - 1) return html;
+    const next = tokens[i + 1];
+    if (t.type === 'or' || next.type === 'or' || sep === 'none') return html;
+    return html + (sep === 'dot' ? `<span class="gm-dot">·</span>` : `<span class="gm-chev">${SVG_CHEV}</span>`);
+  }).join('');
 }
 
 function gmapsDir(orig, dest, mode = 'transit') {
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(orig)}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
 }
-function gmapsPlace(query) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+function gmapsPlace(q) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
-
-const HOTEL = {
-  name: "Tabist Kiki Hotel Kyoto Sanjo Takakura",
-  jpName: "三条高倉「Tabist Kiki Hotel Kyoto Sanjo Takakura」",
-  jpAddr: "〒604-8183 京都府京都市中京区東片町618（三条高倉）",
-  phone: "+81 75-212-2800",
-  telHref: "tel:+81752122800",
-  checkIn: "16:00–24:00（部分平台標 15:00，最晚 24:00）",
-  checkOut: "10:00 前",
-  luggage: "入住前櫃檯可免費寄放行李；大廳附自助茶水、咖啡與綠茶",
-  access: "地鐵烏丸御池 3-2 出口（電梯）走 5 分／阪急烏丸 15 號出口走 9 分（大行李請走西改札 20–24 號電梯）",
-  url: "https://tabist.co.jp/h/N26HKST",
-  lat: 35.00946988, lon: 135.762733396
-};
 function guideSearch(kw) {
   return `https://www.google.com/search?q=${encodeURIComponent(kw + ' 自由行 攻略 介紹')}`;
 }
 
+// ============================================================================
+// Overview Regions (All 4 Cities + Airports)
+// ============================================================================
 const OVERVIEW_REGIONS = [
-  { name: "市中心（飯店・錦市場）", label: "錦市場", labelDirection: "right", lat: 35.0050, lon: 135.7655,
-    tokens: [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 6分', pillBg:'#1E8E3E' }] },
-  { name: "伏見稻荷", label: "伏見稻荷", labelDirection: "right", lat: 34.9671, lon: 135.7727,
-    tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線 6分', pillBg:'#9C6B30' }] },
-  { name: "東山（三十三間堂・清水寺）", label: "東山・清水寺", labelDirection: "right", lat: 34.9949, lon: 135.7850,
-    tokens: [{ type:'bus', label:'市公車 206（15–20分）' }] },
-  { name: "下鴨神社", label: "下鴨神社", labelDirection: "top", lat: 35.0392, lon: 135.7730,
-    tokens: [{ type:'bus', label:'市公車 205（20–30分）' }] },
-  { name: "金閣寺・龍安寺", label: "金閣寺・龍安寺", labelDirection: "left", lat: 35.0394, lon: 135.7292,
-    tokens: [{ type:'bus', label:'市公車 205・59' }] },
-  { name: "嵐山", label: "嵐山", labelDirection: "top", lat: 35.0157, lon: 135.6738,
-    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分（桂換車）', pillBg:'#7A1C3A' }] },
-  { name: "奈良", label: "奈良", labelDirection: "top", lat: 34.6858, lon: 135.8398, nara: true,
+  { name: "神戶｜BRENZA HOTEL ＆ 三宮", label: "神戶三宮", city:"神戶", labelDirection: "top", lat: 34.6947, lon: 135.1984, pin:'H', color:'#1C1B19',
+    tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' }] },
+  { name: "神戶｜IEEE AIoT 會場（波多比亞飯店）", label: "AIoT 會場", city:"神戶", labelDirection: "right", lat: 34.6656, lon: 135.2127, pin:'會', color:'#A63224',
+    tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'市民廣場 11分', pillBg:'#0082C8' }] },
+  { name: "神戶｜舞子公園（明石海峽大橋）", label: "舞子大橋", city:"神戶", labelDirection: "left", lat: 34.6311, lon: 135.0347, pin:'1',
+    tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 普通 24分', pillBg:'#0072BC' }] },
+  { name: "神戶｜摩耶山掬星台夜景", label: "摩耶山", city:"神戶", labelDirection: "top", lat: 34.7347, lon: 135.2063, pin:'2',
+    tokens: [{ type:'bus', label:'計程車 15分' }, { type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車 20分', pillBg:'#8E24AA' }] },
+  { name: "大阪｜Hotel It 新町・中之島・梅田藍天", label: "大阪新町・梅田", city:"大阪", labelDirection: "top", lat: 34.6934, lon: 135.5040, pin:'H', color:'#1C1B19',
+    tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 新快速 21分', pillBg:'#0072BC' }, { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線', pillBg:'#E5171F' }] },
+  { name: "京都｜市中心飯店・錦市場・清水寺", label: "京都東山", city:"京都", labelDirection: "right", lat: 34.9949, lon: 135.7850, pin:'3',
+    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' }, { type:'bus', label:'公車 206' }] },
+  { name: "京都｜嵐山・金閣寺・下鴨神社", label: "嵐山・北區", city:"京都", labelDirection: "left", lat: 35.0157, lon: 135.6738, pin:'4',
+    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分', pillBg:'#7A1C3A' }, { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電 22分', pillBg:'#6B2D8B' }] },
+  { name: "奈良｜伏見稻荷 → 奈良公園一圈", label: "奈良", city:"奈良", labelDirection: "right", lat: 34.6858, lon: 135.8398, nara: true, pin:'奈',
     tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
+  { name: "關西國際機場 第 1 航廈（KIX）", label: "關西機場", city:"機場", labelDirection: "right", lat: 34.4342, lon: 135.2441, pin:'機', color:'#0072BC',
+    tokens: [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'Haruka 85分', pillBg:'#0072BC' }] },
+];
+
+// ============================================================================
+// ALL 9 DAYS COMPLETE ITINERARY DATA (2026/12/13 - 2026/12/21)
+// ============================================================================
+const DAY_ORDER = ['d1213', 'd1214', 'd1215', 'd1216', 'd1217', 'day1', 'day2', 'day3', 'd1221'];
+
+const CHAPTERS = [
+  { title: '第一段｜神戶抵達 ＆ IEEE AIoT 2026 會議', hotel: '住：神戶 BRENZA HOTEL（3 晚）', days: ['d1213', 'd1214', 'd1215'] },
+  { title: '第二段｜神戶報告 → 大阪 ＆ 京都東山', hotel: '住：大阪 Hotel It（2 晚）→ 京都 Tabist（3 晚）', days: ['d1216', 'd1217', 'day1'] },
+  { title: '第三段｜京都・奈良巡禮 ＆ 關西機場返台', hotel: '住：京都 Tabist Kiki Hotel → 12/21 JX821 返台', days: ['day2', 'day3', 'd1221'] },
 ];
 
 const DAYS = {
-  day1: {
-    id: 'day1', date: '12/18', iso: '2026-12-18', city: '京都', weekday: '週五・往東',
-    kicker: '12/18（五）・東山・祇園',
-    title: '先往南，再一路往北走回祇園',
-    focalClock: '16:47', focalSub: '祇園日落點燈時刻',
-    shortRoute: '大阪 → 錦市場 → 三十三間堂 → 東山 → 祇園',
-    spotsSummary: '錦市場、三十三間堂、清水寺、三年坂・二年坂、八坂塔、寧寧之道、八坂神社、花見小路、白川。晚上：先斗町、四條河原町。',
-    departLabel: '09:50 梅田出發', ridesLabel: '3 次・820 日圓', keyTime: '16:47 祇園日落',
-    offlineBackups: '阪急特急每 10 分一班（09:50/10:00/10:10）｜京阪祇園四條→七條 12:30 特急・12:32 準急・12:42 特急｜市公車 206 每 7–8 分（13:31/13:38），86/207 也可搭。',
+  d1213: {
+    id: 'd1213', date: '12/13', shortLabel: '神戶', iso: '2026-12-13', city: '神戶', hotelKey: 'kobe', weekday: '週日・神戶進',
+    ovTitle: '神戶抵達・舞子・摩耶山', cityTag: '神戶',
+    kicker: '12/13（日）・神戶機場 → 舞子大橋 → 摩耶山夜景',
+    title: '星宇神戶落地，看明石海峽大橋接百萬夜景',
+    focalClock: '16:00', focalSub: '摩耶山纜車上山（末班 19:50 下山）',
+    shortRoute: '神戶機場 → 三宮 → 舞子公園 → 摩耶山掬星台',
+    spotsSummary: '星宇 JX1834 抵達神戶機場 T2、BRENZA 寄行李、三宮午餐、舞子公園拍明石海峽大橋、摩耶山掬星台日落與夜景。',
+    departLabel: '11:45 神戶落地', ridesLabel: '5 段・¥2,770（+計程車）', keyTime: '16:48 日落｜19:50 末班纜車',
+    offlineBackups: 'Port Liner 每 10 分（12:20/12:30/12:40）｜JR 三宮→舞子 普通每 15 分（13:55/14:10/14:25）｜舞子→三宮 15:09/15:24｜三宮→摩耶山 18 號公車 15:20/15:50（建議計程車）｜下山 18 號公車 18:32/19:02/19:31/20:01。',
     overviewTokens: [
+      { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' },
+      { type:'rail', code:'A', codeBg:'#0072BC', label:'JR 普通 24分', pillBg:'#0072BC' },
+      { type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車', pillBg:'#8E24AA' },
+    ],
+    zones: [
+      { id: 'all', label: '全天路線（機場–舞子–摩耶山）', firstIdx: 0, bounds: [[34.620, 135.020], [34.745, 135.245]] },
+      { id: 'sannomiya', label: '中午 機場→三宮飯店', firstIdx: 0, bounds: [[34.630, 135.185], [34.702, 135.235]] },
+      { id: 'maiko', label: '下午 舞子公園＆大橋', firstIdx: 2, bounds: [[34.626, 135.025], [34.638, 135.045]] },
+      { id: 'maya', label: '傍晚 摩耶山掬星台夜景', firstIdx: 4, bounds: [[34.690, 135.190], [34.742, 135.228]] },
+    ],
+    items: [
+      { id:'k0_0', time:'11:45–12:55', latest:'入境後走 6 分或搭免費接駁車到 Port Liner 站', pin:'機', pinColor:'#0072BC', title:'神戶機場 T2（JX1834）→ Port Liner → BRENZA HOTEL 寄行李', jpName:'神戸空港第2ターミナル → ポートライナー → 三宮駅 → BRENZA HOTEL', lat:34.6365, lon:135.2286,
+        tokens:[{ type:'walk', label:'6分/接駁2分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' }, { type:'walk', label:'4分' }],
+        desc:'11:45 降落神戶機場 T2（國際線）；過關領行李後搭免費接駁車（2–3 分）或步行 6 分至 T1 旁 Port Liner 站（每 10 分一班：12:20 / 12:30 / 12:40，18 分、¥340）。抵三宮走 4 分（300m）至 BRENZA HOTEL 寄行李。',
+        backup:'若入境排隊較久改搭 12:50 / 13:00 Port Liner；三宮午餐改快餐即可穩接 14:10 JR 往舞子。',
+        meta:'¥340｜12/13 入住 15:00 起，可先寄行李',
+        detailLabel:'神戶機場 T2 轉乘細節',
+        details:[
+          '<strong>T2 → Port Liner</strong>：神戶機場國際線在 T2，出航廈可搭免費島內接駁巴士（2–3 分）或沿連通道走 6 分到 T1 旁的 Port Liner 神戶機場站。',
+          '<strong>三宮 → BRENZA</strong>：Port Liner 三宮站下樓走約 4 分（300m）即到雲井通 6-1-1 飯店。'
+        ],
+        navUrl: gmapsDir('Kobe Airport', 'BRENZA HOTEL Kobe', 'transit'),
+        officialUrl: 'https://www.kairport.co.jp/', officialLabel: '神戶機場官網' },
+      { id:'k0_1', time:'12:55–13:48', latest:'13:48 前從三宮餐廳走向 JR 三ノ宮站', pin:'H', pinColor:'#1C1B19', title:'BRENZA HOTEL 寄行李 ＆ 三宮午餐', jpName:'BRENZA HOTEL・三宮ランチ', lat:34.6947, lon:135.1984,
+        desc:'飯店寄放 27 吋大行李後，就在三宮車站周邊（Mint 神戶、JR 高架下、三宮中心街）輕裝吃午餐。',
+        backup:'如果想多留時間給舞子，選車站旁立食／拉麵或買飯糰，務必趕上 13:55 或 14:10 JR。',
+        meta:'飯店走至 JR 三ノ宮站約 5 分（400m）',
+        navUrl: gmapsPlace('三宮 午餐 餐廳 神戶') },
+      { id:'k0_2', time:'13:55–14:19', latest:'認明「JR 普通（往西明石）」，勿搭新快速！', pin:'S', title:'JR 三ノ宮 → 舞子站（JR 神戶線普通）', jpName:'JR 三ノ宮駅 → 舞子駅（普通）', lat:34.6333, lon:135.0341,
+        tokens:[{ type:'rail', code:'A', codeBg:'#0072BC', label:'13:55 JR 普通 24分', pillBg:'#0072BC' }, { type:'walk', label:'2–5分' }],
+        desc:'週日下午 JR 普通車每 15 分一班直達舞子（13:55→14:19 或 14:10→14:34，24 分、¥320）。*(註：快速車每小時才一班，新快速不停舞子！)*',
+        backup:'若午餐吃到 14:00，改搭 14:10 普通車（14:34 到），逛到 15:15 搭 15:24 回三宮也來得及。',
+        meta:'¥320｜每 15 分一班',
+        navUrl: gmapsDir('JR Sannomiya Station, Kobe', 'Maiko Station, Kobe', 'transit') },
+      { id:'k0_3', time:'14:20–15:05', latest:'最晚 15:02 走回 JR 舞子站搭 15:09 普通車', pin:'1', title:'舞子公園・明石海峽大橋（舞子海上散步道）', jpName:'兵庫県立舞子公園・舞子海上プロムナード', lat:34.6311, lon:135.0347,
+        desc:'舞子站出站走 2 分（150m）到舞子公園、走 5 分（350m）到舞子海上散步道，近距離仰望明石海峽大橋與海景。',
+        backup:'風大偏冷拍完大橋合照可進移情閣（孫文紀念館）或橋下散步道避風；15:09 錯過可搭 15:24 普通車（15:47 回三宮）。',
+        meta:'公園免費｜海上散步道 ¥300（週日）',
+        navUrl: gmapsPlace('舞子公園 神戶'),
+        officialUrl: 'https://hyogo-maikopark.jp/', officialLabel: '舞子公園官網',
+        extraUrl: guideSearch('神戶 舞子公園 明石海峽大橋'), extraLabel: '景點介紹' },
+      { id:'k0_4', time:'15:09–15:52', latest:'15:32 回三宮直接搭計程車上摩耶纜車站！', pin:'S', title:'舞子 (15:09) → 三宮 (15:32) → 計程車赴摩耶纜車站', jpName:'JR 舞子駅 → 三ノ宮駅 → 摩耶ケーブル駅', lat:34.7166, lon:135.2179,
+        tokens:[{ type:'rail', code:'A', codeBg:'#0072BC', label:'15:09 JR 普通 23分', pillBg:'#0072BC' }, { type:'bus', label:'計程車 10–18分（推）' }],
+        desc:'15:09 舞子發、15:32 抵三宮（¥320）。神戶市巴士 18 系統每 30 分才一班（15:20 已開走，下班 15:50→16:14），<strong>直接從三宮搭計程車（4.2 km、10–18 分、約 ¥1,700–2,100）</strong>最順，15:50 前抵達穩搭 16:00 纜車！',
+        backup:'若想省計程車費，於「地下鉄三宮駅前」搭 15:50 18 號公車（¥230，16:14 到）改搭 16:20 纜車，約 16:40 到山頂剛好壓線看 16:48 日落。',
+        meta:'JR ¥320｜計程車約 ¥1,700–2,100（18 號公車 ¥230）',
+        detailLabel:'為什麼去程強烈建議計程車？',
+        details:[
+          '<strong>18 號公車班距 30 分</strong>：Google Maps 實測 12/13 週日下午三宮發車為 <strong>15:20</strong> 與 <strong>15:50</strong>（車程 24 分），15:32 到三宮剛好卡在中間空檔。',
+          '<strong>計程車優勢</strong>：2 人分攤每人約 ¥900–1,050，能提早 20 分上山頂搶前排拍藍調與日落，也省去寒風中等公車。',
+          '<strong>日文指差卡</strong>：點底部「日文卡」選「計程車｜去摩耶纜車站」直接給司機看。'
+        ],
+        navUrl: gmapsDir('JR Sannomiya Station, Kobe', 'Maya Cable Station, Kobe', 'driving') },
+      { id:'k0_5', time:'16:00–18:30', latest:'冬季週日末班下山 19:50｜建議搭 18:10 或 18:30 下山', pin:'2', title:'摩耶 Viewline 纜車 → 掬星台（日落 16:48・百萬夜景）', jpName:'まやビューライン（摩耶ケーブル・ロープウェー）→ 掬星台', lat:34.7347, lon:135.2063,
+        tokens:[{ type:'rail', code:'M', codeBg:'#8E24AA', label:'16:00 纜車＋空中纜車 20分', pillBg:'#8E24AA' }],
+        desc:'摩耶纜車（5 分）轉虹之駅空中纜車（5 分）直達星之駅掬星台（來回 ¥1,560，每 20 分一班）。16:20 抵山頂卡位看 16:48 日落、17:15 藍調、17:30 全黑百萬夜景！',
+        backup:'強風可能停駛，出發前先開官網確認運行；下山可對齊山下 18 號公車：搭 <strong>18:10 空中纜車下山</strong>（18:25 到山下接 18:32 公車）或 <strong>18:30 下山</strong>（18:45 到接 19:02 公車）。',
+        meta:'來回 ¥1,560｜冬季週日末班 19:50（標高 700m 極冷）',
+        detailLabel:'摩耶山冬季週日下山銜接表',
+        details:[
+          '<strong>末班車鐵律</strong>：冬季（11/1–3/19）週日末班下山空中纜車為 <strong>19:50</strong>，務必提早排隊。',
+          '<strong>無縫接 18 號公車回三宮</strong>：18:10 下山 → 18:25 抵山下 → 搭 <strong>18:32</strong> 18 號公車（18:54 回三宮）；18:30 下山 → 18:45 抵山下 → 搭 <strong>19:02</strong> 公車（19:24 回三宮）。',
+          '<strong>保暖必備</strong>：山頂氣溫比市區低 4–5°C 且風大，務必穿防風外套＋毛帽＋圍巾手套＋暖暖包。'
+        ],
+        navUrl: gmapsPlace('掬星台 摩耶山 神戶'),
+        officialUrl: 'https://koberope.jp/maya/', officialLabel: '摩耶纜車官網（看運行）',
+        extraUrl: guideSearch('神戶 摩耶山 掬星台 夜景'), extraLabel: '夜景攻略' },
+      { id:'k0_6', time:'18:45–20:30', latest:'山下 18 號公車 18:32 / 19:02 / 19:31', pin:'H', pinColor:'#1C1B19', title:'摩耶纜車站 → 三宮晚餐 → BRENZA HOTEL 入住', jpName:'摩耶ケーブル下（18系統）→ 三宮夕食 → BRENZA HOTEL', lat:34.6947, lon:135.1984,
+        tokens:[{ type:'bus', label:'19:02 18號公車 22分' }, { type:'walk', label:'5分' }],
+        desc:'從摩耶ケーブル下搭 18 號公車（22 分、¥230）回三宮，享用神戶牛／拉麵／居酒屋晚餐，步行回 BRENZA HOTEL 辦理入住休息。',
+        backup:'若排公車人太多，同樣可叫計程車約 15 分直回三宮。',
+        meta:'¥230｜飯店入住至 24:00',
+        navUrl: gmapsDir('Maya Cable Station, Kobe', 'BRENZA HOTEL Kobe', 'transit') },
+    ],
+    notes: [
+      '12/13 週日下午往舞子搭 JR 普通（每 15 分，24 分、¥320），別誤搭不停舞子的新快速。',
+      '15:32 回三宮剛好錯過 15:20 的 18 號公車，改搭計程車 10–18 分最穩接 16:00 纜車！',
+      '摩耶山掬星台標高 700m 非常冷，日落 16:48、末班纜車 19:50；下山對齊 18:32 或 19:02 的 18 號公車回三宮。'
+    ]
+  },
+
+  d1214: {
+    id: 'd1214', date: '12/14', shortLabel: '會議D1', iso: '2026-12-14', city: '神戶', hotelKey: 'kobe', weekday: '週一・IEEE AIoT',
+    ovTitle: 'IEEE AIoT Day 1・開幕＆Reception', cityTag: '會議 D1', isConf: true,
+    kicker: '12/14（一）・IEEE AIoT 2026 Day 1（神戶波多比亞飯店）',
+    title: '07:55 出門搭 Port Liner，開幕、兩場 Keynote 與 30F Reception',
+    focalClock: '08:30', focalSub: 'Opening Ceremony（B1F Nunobiki Kitano）',
+    shortRoute: 'BRENZA → 市民廣場（波多比亞飯店）→ 30F Reception',
+    spotsSummary: 'Opening、Keynote 1–2、下午 AIoT-1~6 分場（Edge/Agentic/Security）、18:30 Main Building 30F GOCOCU Reception。',
+    departLabel: '07:55 出門', ridesLabel: '2 段・¥500（或免費接駁）', keyTime: '08:30 開幕｜18:30 Reception',
+    offlineBackups: 'Port Liner 三宮⇄市民廣場（11 分、¥250）：早上 07:45–08:30 每 2–3 分一班，晚間每 5–6 分一班。免費飯店接駁巴（Mint 神戶附近，車程約 20 分）。',
+    overviewTokens: [
+      { type:'walk', label:'5分' },
+      { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' },
+      { type:'walk', label:'3分' },
+    ],
+    zones: [
+      { id: 'all', label: '飯店 ⇄ 神戶波多比亞飯店', firstIdx: 0, bounds: [[34.660, 135.190], [34.700, 135.220]] },
+      { id: 'venue', label: '會場（波多比亞飯店）', firstIdx: 1, bounds: [[34.662, 135.208], [34.669, 135.218]] },
+    ],
+    items: [
+      { id:'k1_0', time:'07:55–08:15', latest:'飯店免費早餐後 07:55 出門（早高峰每 2–3 分一班）', pin:'S', title:'BRENZA HOTEL → Port Liner 三宮 → 市民廣場 → 波多比亞飯店', jpName:'BRENZA HOTEL → ポートライナー三宮 → 市民広場駅 → 神戸ポートピアホテル', lat:34.6939, lon:135.1955,
+        tokens:[{ type:'walk', label:'5分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' }, { type:'walk', label:'3分' }],
+        desc:'BRENZA 含免費早餐。07:55 出門走 5 分至 Port Liner 三宮站，搭 08:00 班次 11 分抵市民廣場站，走 3 分進神戶波多比亞飯店報到領名牌。',
+        backup:'Port Liner 早高峰每 2–3 分發車完全不必怕錯過；也可視時刻搭波多比亞免費接駁巴士（Mint 神戶附近，車程約 20 分）。',
+        meta:'¥250｜全程門到門 18–19 分',
+        navUrl: gmapsDir('BRENZA HOTEL Kobe', 'Kobe Portopia Hotel', 'transit'),
+        officialUrl: 'https://www.portopia.co.jp/en/access/', officialLabel: '飯店接駁巴時刻' },
+      { id:'k1_1', time:'08:30–11:30', latest:'08:30 Opening｜09:00 Keynote-1｜10:30 Keynote-2', pin:'1', title:'Opening Ceremony ＆ Keynote Speech 1–2', jpName:'神戸ポートピアホテル B1F 偕楽・布引北野（Nunobiki Kitano）', lat:34.6656, lon:135.2127,
+        desc:'全體場次皆在 <strong>B1F Nunobiki Kitano</strong>：08:30–09:00 開幕式 → 09:00–10:00 Keynote-1 → 10:30–11:30 Keynote-2；11:40–13:00 午休（Break）。',
+        backup:'午休可於波多比亞飯店餐廳用餐，或搭 Port Liner 11 分回三宮吃午餐。',
+        meta:'B1F Nunobiki Kitano｜11:40–13:00 Break',
+        navUrl: gmapsPlace('Kobe Portopia Hotel'),
+        officialUrl: 'https://ieee-aiot.org/2026/glance.php', officialLabel: 'IEEE AIoT 官方議程' },
+      { id:'k1_2', time:'13:00–15:00', latest:'分場 1：依研究領域擇一聽講', pin:'2', title:'下午分場 I：AIoT-1 / AIoT-2 / AIoT-3', jpName:'B1F Kikusui・2F Nojigiku・2F Sumire', lat:34.6654, lon:135.2124,
+        desc:'<strong>B1F Kikusui</strong>：AIoT-1 Agentic AI and IoT (1)｜<strong>2F Nojigiku</strong>：AIoT-2 AI for IoT Communications &amp; Networking (1)｜<strong>2F Sumire</strong>：AIoT-3 Invited Paper (1)。',
+        backup:'可先順路勘察 <strong>2F Sumire</strong> 教室的投影機、麥克風與動線（12/16 報告教室）。',
+        meta:'順道先看 2F Sumire 報告廳設備',
+        navUrl: gmapsPlace('Kobe Portopia Hotel') },
+      { id:'k1_3', time:'15:30–18:00', latest:'分場 2：Edge/Cloud/Fog 相關領域在 B1F Kikusui', pin:'3', title:'下午分場 II：AIoT-4 / AIoT-5 / AIoT-6', jpName:'B1F Kikusui・2F Nojigiku・2F Sumire', lat:34.6658, lon:135.2129,
+        desc:'<strong>B1F Kikusui</strong>：AIoT-4 Edge, Cloud, and Fog Computing in IoT (1)｜<strong>2F Nojigiku</strong>：AIoT-5 Security, Trust, Privacy (1)｜<strong>2F Sumire</strong>：AIoT-6 Ubiquitous IoT。',
+        backup:'AIoT-4 與您的 SensiQuant 邊緣量化主題高度相關，可重點聆聽與交流。',
+        meta:'15:00–15:30 茶敘休息',
+        navUrl: gmapsPlace('Kobe Portopia Hotel') },
+      { id:'k1_4', time:'18:30–20:30', latest:'會後搭 Port Liner 11 分回三宮 BRENZA', pin:'4', title:'Welcome Reception（30F GOCOCU）→ 回三宮飯店', jpName:'本館30F GOCOCU → 市民広場駅 → 三宮駅', lat:34.6659, lon:135.2131,
+        tokens:[{ type:'walk', label:'3分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' }, { type:'walk', label:'4分' }],
+        desc:'Main Building 30F GOCOCU 高空景觀廳交流餐會（看神戶港夜景），結束後從市民廣場搭 Port Liner 回三宮飯店。',
+        backup:'晚上 Port Liner 約每 5–6 分一班，刷 ICOCA 即可。',
+        meta:'¥250｜Main Building 30F GOCOCU',
+        navUrl: gmapsDir('Kobe Portopia Hotel', 'BRENZA HOTEL Kobe', 'transit') },
+    ],
+    notes: [
+      '今天下午可順便進 2F Sumire 場地看一下電腦轉接介面與講台配置，為 12/16 早上報告提前安心。',
+      'BRENZA HOTEL 房價已含早餐，07:55 出門搭 Port Liner 11 分鐘就到會場。'
+    ]
+  },
+
+  d1215: {
+    id: 'd1215', date: '12/15', shortLabel: '會議D2', iso: '2026-12-15', city: '神戶', hotelKey: 'kobe', weekday: '週二・IEEE AIoT',
+    ovTitle: 'IEEE AIoT Day 2・Poster＆Banquet', cityTag: '會議 D2', isConf: true,
+    kicker: '12/15（二）・IEEE AIoT 2026 Day 2（神戶波多比亞飯店）',
+    title: '10:00 Keynote 3 從容開場，晚上 Poster 與 16F Banquet',
+    focalClock: '10:00', focalSub: 'Keynote Speech-3（早上可充裕吃早餐）',
+    shortRoute: 'BRENZA → 波多比亞飯店（Keynote 3 / Poster / Banquet）',
+    spotsSummary: '10:00 Keynote-3、下午 AIoT-7~12 分場、18:20 Poster（AIoT-20）與 South Wing 16F Rainbow Banquet 晚宴。',
+    departLabel: '09:20 出門', ridesLabel: '2 段・¥500', keyTime: '18:20 Poster｜Banquet 16F',
+    offlineBackups: 'Port Liner 三宮⇄市民廣場（11 分、¥250，每 4–6 分一班）。今晚提早打包 27 吋行李，明天 12/16 需 07:45 退房寄放！',
+    overviewTokens: [
+      { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 來回 11分', pillBg:'#0082C8' },
+    ],
+    zones: [
+      { id: 'all', label: '飯店 ⇄ 神戶波多比亞飯店', firstIdx: 0, bounds: [[34.660, 135.190], [34.700, 135.220]] },
+      { id: 'venue', label: '會場（波多比亞飯店）', firstIdx: 1, bounds: [[34.662, 135.208], [34.669, 135.218]] },
+    ],
+    items: [
+      { id:'k2_0', time:'09:20–09:40', latest:'10:00 開場，09:20 出門非常充裕', pin:'S', title:'BRENZA HOTEL → Port Liner → 神戶波多比亞飯店', jpName:'BRENZA HOTEL → ポートライナー → 市民広場駅', lat:34.6939, lon:135.1955,
+        tokens:[{ type:'walk', label:'5分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' }, { type:'walk', label:'3分' }],
+        desc:'早上從容享用飯店早餐與最後複習明天報告投影片，09:20 出門搭 Port Liner 11 分至市民廣場。',
+        backup:'若想順便在三宮辦事或買伴手禮，最晚 09:35 出門即可。',
+        meta:'¥250｜門到門 18–19 分',
+        navUrl: gmapsDir('BRENZA HOTEL Kobe', 'Kobe Portopia Hotel', 'transit') },
+      { id:'k2_1', time:'10:00–13:00', latest:'10:00 Keynote-3｜11:00–13:00 午休兩小時', pin:'1', title:'Keynote Speech-3 ＆ 午休（11:00–13:00）', jpName:'B1F Nunobiki Kitano', lat:34.6656, lon:135.2127,
+        desc:'10:00–11:00 於 <strong>B1F Nunobiki Kitano</strong> 聆聽 Keynote-3；11:00–13:00 午休整整兩小時，時間非常充裕可回三宮吃神戶牛午餐或練講稿。',
+        backup:'不跑三宮的話飯店內或市民廣場周邊也有多間餐廳。',
+        meta:'B1F Nunobiki Kitano｜午休 2 小時',
+        navUrl: gmapsPlace('Kobe Portopia Hotel'),
+        officialUrl: 'https://ieee-aiot.org/2026/glance.php', officialLabel: '官方議程' },
+      { id:'k2_2', time:'13:00–15:00', latest:'分場 1：AIoT-7 / 8 / 9', pin:'2', title:'下午分場 I：AIoT-7 / AIoT-8 / AIoT-9', jpName:'B1F Kikusui・2F Nojigiku・2F Sumire', lat:34.6654, lon:135.2124,
+        desc:'<strong>B1F Kikusui</strong>：AIoT-7 Agentic AI and IoT (2)｜<strong>2F Nojigiku</strong>：AIoT-8 AI for IoT Comm &amp; Networking (2)｜<strong>2F Sumire</strong>：AIoT-9 Invited Paper (2) &amp; Security &amp; Ubiquitous IoT (2)。',
+        backup:'依興趣選擇場次。',
+        meta:'15:00–15:30 休息',
+        navUrl: gmapsPlace('Kobe Portopia Hotel') },
+      { id:'k2_3', time:'15:30–17:30', latest:'分場 2：Edge/Cloud/Fog (2) 在 B1F Kikusui', pin:'3', title:'下午分場 II：AIoT-10 / AIoT-11 / AIoT-12', jpName:'B1F Kikusui・2F Nojigiku・2F Sumire', lat:34.6658, lon:135.2129,
+        desc:'<strong>B1F Kikusui</strong>：AIoT-10 Edge, Cloud, and Fog Computing in IoT (2)｜<strong>2F Nojigiku</strong>：AIoT-11 Big Data Analytics (1)｜<strong>2F Sumire</strong>：AIoT-12 [Short Paper] Agentic AI &amp; Comm。',
+        backup:'可觀摩 2F Sumire 的 Short Paper 報告節奏與 QA 時間分配。',
+        meta:'2F Sumire 為 Short Paper 場次參考',
+        navUrl: gmapsPlace('Kobe Portopia Hotel') },
+      { id:'k2_4', time:'18:20–20:30', latest:'會後回飯店打包行李，明天 07:45 退房！', pin:'4', title:'Poster (AIoT-20) ＆ Banquet（South Wing 16F Rainbow）', jpName:'南館16F レインボー（Rainbow）→ 三宮 BRENZA HOTEL', lat:34.6652, lon:135.2121,
+        tokens:[{ type:'walk', label:'3分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' }],
+        desc:'參加海報展（AIoT-20）與大會晚宴（South Wing 16F Rainbow）；結束後搭 Port Liner 回三宮飯店，今晚先把 27 吋行李整理好並確認明天簡報隨身碟／PDF 備份。',
+        backup:'明天 12/16 早上 08:30 是您的報告場次，記得 07:45 前退房寄放行李！',
+        meta:'¥250｜South Wing 16F Rainbow',
+        navUrl: gmapsDir('Kobe Portopia Hotel', 'BRENZA HOTEL Kobe', 'transit') },
+    ],
+    notes: [
+      '今晚務必提前打包 27 吋行李與確認 SensiQuant 簡報（PPTX + PDF 雙備份），明天 07:45 退房寄行李、08:30 報告！',
+      '下午可先觀摩 2F Sumire 的 AIoT-12 Short Paper 報告節奏。'
+    ]
+  },
+
+  d1216: {
+    id: 'd1216', date: '12/16', shortLabel: '報告→大阪', iso: '2026-12-16', city: '大阪', hotelKey: 'osaka', weekday: '週三・報告日＆移動',
+    ovTitle: 'AIoT-15 報告 → 大阪聖誕夜景', cityTag: '報告→大阪', isConf: true,
+    kicker: '12/16（三）・我的報告 AIoT-15 → 移動大阪 → 御堂筋・中之島・梅田藍天',
+    title: '07:45 退房寄行李趕 08:30 報告，傍晚往北順看大阪聖誕燈飾',
+    focalClock: '08:30', focalSub: '★ 我的報告 AIoT-15（2F Sumire，第 3 篇）',
+    shortRoute: 'BRENZA 退房 → 波多比亞報告 → JR 大阪 → 新町飯店 → 中之島 → 梅田藍天',
+    spotsSummary: '08:30 AIoT-15 報告（SensiQuant）、14:50 閉幕、JR 新快速進大阪入住新町、御堂筋銀杏點燈、中之島光之文藝復興、梅田晚餐與藍天大廈空中庭園。',
+    departLabel: '07:45 退房出發', ridesLabel: '7 段・¥1,780（可搭計程車）', keyTime: '08:30 報告｜22:00 藍天最終入場',
+    offlineBackups: '早場 Port Liner 每 2–3 分（07:51/07:55/08:00）｜會後 Port Liner 15:02→15:13｜JR 新快速三宮→大阪 15:37→15:58 / 15:52→16:13（每 15 分，¥420）｜淀屋橋→梅田御堂筋線每 3–4 分（2 分、¥190）｜梅田藍天聖誕市集 L.O. 21:30、空中庭園最後入場 22:00。',
+    overviewTokens: [
+      { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 11分', pillBg:'#0082C8' },
+      { type:'rail', code:'A', codeBg:'#0072BC', label:'JR 新快速 21分', pillBg:'#0072BC' },
+      { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線', pillBg:'#E5171F' },
+      { type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線', pillBg:'#9CC813' },
+    ],
+    zones: [
+      { id: 'all', label: '全天路線（神戶→大阪）', firstIdx: 0, bounds: [[34.655, 135.185], [34.745, 135.525]] },
+      { id: 'kobe_am', label: '上午 神戶報告＆閉幕', firstIdx: 0, bounds: [[34.660, 135.190], [34.700, 135.220]] },
+      { id: 'osaka_pm', label: '傍晚 新町→中之島→梅田藍天', firstIdx: 5, bounds: [[34.672, 135.480], [34.710, 135.514]] },
+    ],
+    items: [
+      { id:'k3_0', time:'07:40–08:15', latest:'07:45 完成退房寄行李，最晚搭 08:00 Port Liner', pin:'S', title:'【提前退房】BRENZA 寄行李 → Port Liner → 波多比亞飯店', jpName:'BRENZA HOTEL 退房寄行李 → ポートライナー → 市民広場駅', lat:34.6947, lon:135.1984,
+        tokens:[{ type:'walk', label:'5分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'07:55/08:00 Port Liner 11分', pillBg:'#0082C8' }, { type:'walk', label:'3分' }],
+        desc:'配合 08:30 AIoT-15 開場，比原定 08:30 提早退房：<strong>07:40–07:45 辦退房並將 27 吋行李寄放 BRENZA 櫃檯</strong>，走 5 分搭 07:55 或 08:00 Port Liner（早高峰每 2–3 分一班，¥250），<strong>08:14 抵達會場</strong>充裕試播投影片！',
+        backup:'萬一 08:05 才到三宮站，搭 08:05 Port Liner 也能在 08:23 抵會場（您是場次第 3 篇）。',
+        meta:'¥250｜門到門 18–19 分',
+        navUrl: gmapsDir('BRENZA HOTEL Kobe', 'Kobe Portopia Hotel', 'transit') },
+      { id:'k3_1', time:'08:30–10:30', latest:'08:15 進 2F Sumire 找 Chair 試播投影片', pin:'★', pinColor:'#A63224', isTalk:true, title:'【我的報告】AIoT-15：SensiQuant（5 篇第 3 篇）', jpName:'神戸ポートピアホテル 2F Sumire（AIoT-15）', lat:34.6656, lon:135.2127,
+        desc:'<strong>場次</strong>：[Short Paper] Edge, Cloud, and Fog Computing in IoT (2) &amp; Security, Trust, Privacy｜<strong>Session Chair</strong>：Wolfgang Bein｜<strong>論文</strong>：SensiQuant: Sensitivity-Aware Mixed-Bit Quantization for SSM-based LLMs。',
+        backup:'同場次還有 B1F Kikusui (AIoT-13) 與 2F Nojigiku (AIoT-14)。報告完可輕鬆交流與喝咖啡！',
+        meta:'2F Sumire｜第 3 位上台',
+        detailLabel:'報告當日快速檢查',
+        details:[
+          '<strong>進場報到</strong>：08:15 前向 Session Chair（Wolfgang Bein）報到並確認投影片字體與翻頁正常。',
+          '<strong>攜帶物品</strong>：簡報筆、HDMI/USB-C 轉接頭、USB 隨身碟（PPTX + PDF 雙版本）。'
+        ],
+        navUrl: gmapsPlace('Kobe Portopia Hotel'),
+        officialUrl: 'https://ieee-aiot.org/2026/glance.php', officialLabel: '官方議程' },
+      { id:'k3_2', time:'11:00–14:50', latest:'14:50 閉幕結束立刻往市民廣場站移動', pin:'1', title:'Workshops（AIoT-16~22）＆ Closing（14:30–14:50）', jpName:'AIoT-16~18 / AIoT-19,21,22 / 2F Nojigiku Closing', lat:34.6654, lon:135.2125,
+        desc:'11:00–12:00 ACAIoT / IoT-HR Workshop（AIoT-16~18）→ 午餐 → 13:00–14:30 AIoT-19/21/22 → <strong>14:30–14:50 Closing（Main Building 2F Nojigiku）</strong>。',
+        backup:'若想更早進大阪，報告完後下午場次也可依個人安排彈性調整離場時間。',
+        meta:'14:50 準時結束',
+        navUrl: gmapsPlace('Kobe Portopia Hotel') },
+      { id:'k3_3', time:'14:58–15:58', latest:'15:02 Port Liner → 領行李 → 搭 15:37 JR 新快速', pin:'S', title:'波多比亞 → BRENZA 領行李 → JR 新快速赴大阪', jpName:'市民広場(15:02) → 三宮 BRENZA → JR三ノ宮(15:37) → 大阪駅(15:58)', lat:34.7025, lon:135.4959,
+        tokens:[{ type:'rail', code:'P', codeBg:'#0082C8', label:'15:02 Port Liner 11分', pillBg:'#0082C8' }, { type:'walk', label:'領行李' }, { type:'rail', code:'A', codeBg:'#0072BC', label:'15:37 JR 新快速 21分', pillBg:'#0072BC' }],
+        desc:'14:58 離場搭 15:02 Port Liner（15:13 到三宮，¥250）→ 回 BRENZA 領 27 吋行李（15:17–15:25）→ 走 5 分進 JR 三ノ宮搭 <strong>15:37 JR 新快速</strong>（3 站、21 分、¥420），<strong>15:58 抵 JR 大阪站 8 號月台</strong>。',
+        backup:'JR 新快速每 15 分一班，錯過 15:37 就搭 15:52（16:13 到大阪），完全不影響傍晚行程。',
+        meta:'¥250 + ¥420｜班距 15 分',
+        navUrl: gmapsDir('JR Sannomiya Station, Kobe', 'Osaka Station', 'transit') },
+      { id:'k3_4', time:'16:00–16:45', latest:'推 27 吋行李可直接從 JR 大阪搭計程車直達飯店！', pin:'H', pinColor:'#1C1B19', title:'JR 大阪站 → Hotel It Osaka Shinmachi 入住放行李', jpName:'JR大阪駅 → 梅田 → 心斎橋 → 西長堀 → hotel it. osaka shinmachi', lat:34.6776, lon:135.4864,
+        tokens:[{ type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 7分', pillBg:'#E5171F' }, { type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線 3分', pillBg:'#9CC813' }, { type:'walk', label:'5分' }],
+        desc:'<strong>地鐵（25 分、¥240）</strong>：走 3 分至梅田搭御堂筋線→心齋橋轉長堀鶴見綠地線→西長堀站（走 5 分／270m 到飯店）。<strong>計程車（大推！）</strong>：JR 大阪直達 3.6 km、10–20 分（約 ¥1,600–2,000），免扛 27 吋箱在梅田與心齋橋轉車！',
+        backup:'16:25 左右辦理入住、放行李、換保暖衣物，17:00 輕裝出門。',
+        meta:'地鐵 ¥240（25分）｜計程車約 ¥1,600–2,000',
+        detailLabel:'為什麼推薦這段搭計程車？',
+        details:[
+          '<strong>地鐵痛點</strong>：梅田站與心齋橋站轉乘通道較長，帶兩咖 27 吋行李＋會議電腦包找電梯容易多花 10 分鐘。',
+          '<strong>計程車點對點</strong>：出 JR 大阪站乘車處直接給司機看「大阪 Hotel It」日文卡，一次直達門口。'
+        ],
+        navUrl: gmapsDir('Osaka Station', 'Hotel It Osaka Shinmachi', 'transit') },
+      { id:'k3_5', time:'17:00–19:05', latest:'已修正方向！飯店在淀屋橋南方，改由南往北順看御堂筋＋中之島', pin:'2', title:'御堂筋銀杏點燈 → 中之島聖誕燈飾（OSAKA 光之文藝復興）', jpName:'西長堀 → 淀屋橋（御堂筋イルミネーション）→ 大阪市役所・中央公会堂・中之島公園', lat:34.6934, lon:135.5040,
+        tokens:[{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線 3分', pillBg:'#9CC813' }, { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 4分', pillBg:'#E5171F' }, { type:'walk', label:'6分' }],
+        desc:'<strong>順路走法 A（省力）</strong>：17:02 西長堀搭地鐵經心齋橋到淀屋橋（18 分、¥190），出站賞御堂筋北段點燈＋大阪市役所正面燈飾＋<strong>中央公會堂光雕（17:30 起）</strong>＋中之島公園光之大道。<br><strong>散步走法 B（愛拍照）</strong>：西長堀或計程車到<strong>本町站</strong>，沿御堂筋往北散步 7 分（550m）穿過銀杏點燈林蔭直達淀屋橋與中之島！',
+        backup:'御堂筋點燈至 25:00、中之島光之文藝復興（12/11–25）主要光雕至 21:30，時間非常充裕。',
+        meta:'¥190｜點燈 17:00 起、光雕 17:30 起',
+        navUrl: gmapsDir('Hotel It Osaka Shinmachi', 'Osaka City Central Public Hall', 'transit'),
+        officialUrl: 'https://www.hikari-kyoen.com/', officialLabel: '大阪光之饗宴官網',
+        extraUrl: guideSearch('大阪 中之島 光之文藝復興 御堂筋點燈'), extraLabel: '燈飾介紹' },
+      { id:'k3_6', time:'19:15–20:20', latest:'淀屋橋搭御堂筋線 1 站（2 分）直達梅田', pin:'3', title:'淀屋橋 → 梅田吃晚餐', jpName:'御堂筋線 淀屋橋駅(2番) → 梅田駅（夕食）', lat:34.7010, lon:135.4981,
+        tokens:[{ type:'walk', label:'6分' }, { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 2分', pillBg:'#E5171F' }],
+        desc:'從中央公會堂走 6 分（400m）回淀屋橋站，搭御堂筋線往千里中央／箕面萱野方向 1 站（2 分、¥190，每 3–4 分一班），19:23 抵梅田吃晚餐（LUCUA / Grand Front / 阪急三番街）。',
+        backup:'請於 20:15 前結帳，步行 10–12 分往梅田藍天大廈，才能同時逛到聖誕市集（L.O. 21:30）與空中庭園（最後入場 22:00）。',
+        meta:'¥190｜班距 3–4 分',
+        navUrl: gmapsDir('Osaka City Central Public Hall', 'Umeda Station, Osaka', 'transit') },
+      { id:'k3_7', time:'20:30–21:50', latest:'1F 聖誕市集 L.O. 21:30｜40F 空中庭園最後入場 22:00（營業至 22:30）', pin:'4', title:'梅田藍天大廈：聖誕市集 ＆ 空中庭園展望台夜景', jpName:'梅田スカイビル（ワンダークリスマス・空中庭園展望台）', lat:34.7053, lon:135.4897,
+        tokens:[{ type:'walk', label:'10–12分（800m）' }],
+        desc:'從 JR 大阪走 10 分（700m）／梅田站走 12 分（800m）至梅田藍天大廈：先逛 1F Wonder Christmas Marche 聖誕市集（12:00–22:00，餐飲 L.O. 21:30），再搭透明電梯上 40F 空中庭園看 360 度大阪夜景。',
+        backup:'若 20:45 才到，建議先上 40F 空中庭園（避免 21:30 後買票排隊）或先買熱紅酒再上樓。',
+        meta:'展望台 ¥2,000（最後入場 22:00）｜1F 市集免費',
+        navUrl: gmapsDir('Umeda Station, Osaka', 'Umeda Sky Building', 'walking'),
+        officialUrl: 'https://www.skybldg.co.jp/', officialLabel: '梅田藍天大廈官網',
+        extraUrl: guideSearch('梅田藍天大廈 空中庭園 聖誕市集'), extraLabel: '夜景＆市集攻略' },
+      { id:'k3_8', time:'21:55–22:25', latest:'深夜推薦搭計程車回飯店（省走 22 分鐘！）', pin:'H', pinColor:'#1C1B19', title:'梅田藍天大廈 → 回 Hotel It Osaka Shinmachi', jpName:'梅田スカイビル → hotel it. osaka shinmachi', lat:34.6776, lon:135.4864,
+        tokens:[{ type:'walk', label:'15分' }, { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 6分', pillBg:'#E5171F' }, { type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線 3分', pillBg:'#9CC813' }],
+        desc:'<strong>計程車（最推薦）</strong>：樓下直接搭約 10–15 分（3.9 km、約 ¥1,700–2,100）直回飯店。<br><strong>地鐵（33 分、¥240）</strong>：走 15 分回梅田站 → 御堂筋線至心齋橋 → 轉長堀線至西長堀 → 走 5 分回飯店（合計步行 22 分）。',
+        backup:'走了一整天（早上報告＋傍晚逛燈飾），這段搭計程車 CP 值極高！',
+        meta:'地鐵 ¥240（走 22 分）｜計程車約 ¥1,700–2,100',
+        navUrl: gmapsDir('Umeda Sky Building', 'Hotel It Osaka Shinmachi', 'transit') },
+    ],
+    notes: [
+      '08:30 AIoT-15 報告提前於 07:45 退房寄行李，07:55/08:00 Port Liner 08:14 到會場最從容！',
+      'Hotel It 在大阪西區新町（淀屋橋南方），傍晚改由西長堀／本町往北看御堂筋點燈→中之島→梅田，完全不走回頭路。',
+      '梅田藍天大廈 1F 聖誕市集餐飲 L.O. 21:30、40F 空中庭園最後入場 22:00；深夜回新町搭計程車省走 22 分。'
+    ]
+  },
+
+  d1217: {
+    id: 'd1217', date: '12/17', shortLabel: '大阪', iso: '2026-12-17', city: '大阪', hotelKey: 'osaka', weekday: '週四・大阪自由日',
+    ovTitle: '大阪自由日（彈性排定）', cityTag: '大阪',
+    kicker: '12/17（四）・大阪自由日（住：Hotel It Osaka Shinmachi）',
+    title: '完整一天留給大阪，從西長堀出發四通八達',
+    focalClock: '自由', focalSub: '尚未鎖定景點（可直接記筆記或後續加點）',
+    shortRoute: 'Hotel It 新町出發 → 大阪市區彈性探索',
+    spotsSummary: '本日為大阪完整自由日（連住 Hotel It 第 2 晚免換飯店）。飯店步行 5 分到西長堀站，2 站即抵心齋橋／難波、或往海遊館／大阪城／黑門市場／通天閣／USJ。',
+    departLabel: '彈性出發', ridesLabel: '依當日行程決定', keyTime: '連住免收行李',
+    offlineBackups: '西長堀站（走 5 分）：長堀鶴見綠地線 2 站（3 分）到心齋橋、直達大阪商務園區（大阪城）；千日前線直達難波（2 站 4 分）。阿波座站（走 8 分）：中央線直達海遊館（大阪港）／森之宮（大阪城）。',
+    overviewTokens: [
+      { type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線→心齋橋 3分', pillBg:'#9CC813' },
+      { type:'rail', code:'S', codeBg:'#E55596', label:'千日前線→難波 4分', pillBg:'#E55596' },
+      { type:'rail', code:'C', codeBg:'#008E46', label:'中央線→大阪城/港', pillBg:'#008E46' },
+    ],
+    zones: [
+      { id: 'all', label: '大阪新町周邊樞紐', firstIdx: 0, bounds: [[34.658, 135.475], [34.706, 135.515]] },
+    ],
+    items: [
+      { id:'k4_0', time:'上午', latest:'飯店不含餐，可去堀江／心齋橋吃早午餐或咖啡廳', pin:'H', pinColor:'#1C1B19', title:'Hotel It Osaka Shinmachi 出發（彈性規劃）', jpName:'hotel it. osaka shinmachi → 西長堀駅（徒歩5分）', lat:34.6776, lon:135.4864,
+        tokens:[{ type:'walk', label:'5分至西長堀站' }],
+        desc:'飯店就在文青選物街「堀江（Horie）」旁，走 5 分到西長堀站可搭長堀鶴見綠地線（直達心齋橋・大阪城）或千日前線（2 站直達難波・日本橋黑門市場）。',
+        backup:'確定 12/17 想去的點後（例如 USJ、大阪城、海遊館、道頓堀心齋橋逛街、木津市場），告訴我就能立刻幫你把精準車次與時間表加進來！',
+        meta:'連住第 2 晚・輕裝出門',
+        navUrl: gmapsPlace('Hotel It Osaka Shinmachi') },
+      { id:'k4_1', time:'下午–晚上', latest:'可順便逛心齋橋・道頓堀或難波（離飯店僅 2 站）', pin:'1', title:'大阪彈性區域：心齋橋・道頓堀・難波／堀江逛街', jpName:'心斎橋・道頓堀・難波・南堀江', lat:34.6687, lon:135.5013,
+        tokens:[{ type:'rail', code:'N', codeBg:'#9CC813', label:'西長堀→心齋橋 3分', pillBg:'#9CC813' }, { type:'or', label:'或' }, { type:'rail', code:'S', codeBg:'#E55596', label:'西長堀→難波 4分', pillBg:'#E55596' }],
+        desc:'從飯店搭地鐵 3–4 分（¥190）就到心齋橋與難波，購物完提戰利品回飯店超近！若購買免稅品記得攜帶護照正本（2026/11 新制先付含稅、12/21 KIX 退稅）。',
+        backup:'晚上提早整理行李，明天 12/18 早上 09:00 退房前往京都。',
+        meta:'地鐵 ¥190｜明早 09:00 出發京都',
+        navUrl: gmapsDir('Hotel It Osaka Shinmachi', 'Dotonbori, Osaka', 'transit') },
+    ],
+    notes: [
+      '12/17 行程確定後隨時可以再補進精準交通時刻；目前先放好西長堀站出發的 3 條直達地鐵樞紐供參考。',
+      '提醒：明早 12/18 若要搭 09:50 阪急 PRiVACE，09:00 從 Hotel It 退房出發最充裕。'
+    ]
+  },
+
+  day1: {
+    id: 'day1', date: '12/18', shortLabel: '京・東山', iso: '2026-12-18', city: '京都', hotelKey: 'kyoto', weekday: '週五・大阪→京都',
+    ovTitle: '大阪新町 → 京都東山・祇園', cityTag: '京都 D1',
+    kicker: '12/18（五）・大阪新町 → 京都東山・祇園',
+    title: '09:00 離開大阪新町，京都先往南再一路走回祇園',
+    focalClock: '16:47', focalSub: '祇園日落點燈時刻',
+    shortRoute: '大阪新町 → 阪急烏丸 → 錦市場 → 三十三間堂 → 清水寺 → 祇園',
+    spotsSummary: 'Hotel It 退房赴京都、Tabist 寄行李、錦市場、三十三間堂、清水寺、三年坂・二年坂、八坂塔、寧寧之道、八坂神社、花見小路、白川、先斗町。',
+    departLabel: '09:00 新町出發', ridesLabel: '4 次・¥1,060（+PRiVACE ¥500）', keyTime: '16:47 祇園日落',
+    offlineBackups: '新町→梅田 09:01 西長堀地鐵（09:26 到，¥240）或計程車｜阪急梅田特急每 10 分（09:50/10:00/10:10）｜替代：09:01 西長堀→長堀橋→堺筋線直通淡路→09:38 阪急特急 10:12 到烏丸（¥650，只走 7 分）｜京阪祇園四條→七條 12:30/12:32/12:42｜公車 206 每 7–8 分（13:31/13:38）。',
+    overviewTokens: [
+      { type:'rail', code:'M', codeBg:'#E5171F', label:'地鐵→梅田 25分', pillBg:'#E5171F' },
       { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' },
-      { type:'walk', label:'9分' },
       { type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪 2分', pillBg:'#E03C31' },
-      { type:'bus', label:'公車 206（7分）' },
+      { type:'bus', label:'公車 206' },
     ],
     zones: [
       { id: 'all', label: '全天路線', firstIdx: 0, bounds: [[34.986, 135.756], [35.011, 135.788]] },
@@ -1330,18 +1731,18 @@ const DAYS = {
       { id: 'higashiyama', label: '下午 三十三間堂→清水寺→祇園', firstIdx: 3, bounds: [[34.986, 135.766], [35.007, 135.787]] },
     ],
     items: [
-      { id:'d1_0', time:'09:50–10:45', latest:'09:42 到梅田月台（PRiVACE 第 4 節）', pin:'H', title:'大阪梅田 → 阪急烏丸 → 飯店寄行李', jpName:'阪急 烏丸駅 → Tabist Kiki Hotel', lat:35.0094, lon:135.7625, pinColor:'#1C1B19',
-        tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' }, { type:'walk', label:'9分' }],
-        desc:'阪急京都線特急 09:50 發、10:31 到烏丸（每 10 分一班，¥410）。推 27 吋行李箱至飯店寄放後即可輕裝出發。',
-        backup:'錯過 09:50 就搭 10:00（10:41 到烏丸），錦市場順延 10 分即可；若不想扛箱走烏丸樓梯，地下轉 1 站地鐵到烏丸御池 3-2 出口搭電梯。',
-        meta:'¥410（PRiVACE +¥500）｜飯店可提前寄放',
-        detailLabel:'27吋行李＆訂位細節',
+      { id:'d1_0', time:'09:00–10:45', latest:'09:00 新町退房 → 09:42 到阪急梅田（PRiVACE 第 4 節）', pin:'H', title:'大阪新町 Hotel It → 阪急梅田 (09:50) → 烏丸 → 京都飯店寄行李', jpName:'hotel it. 新町 → 阪急大阪梅田(09:50) → 烏丸駅 → Tabist Kiki Hotel', lat:35.0094, lon:135.7625, pinColor:'#1C1B19',
+        tokens:[{ type:'rail', code:'N', codeBg:'#9CC813', label:'地鐵25分/計程車', pillBg:'#9CC813' }, { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'09:50 阪急特急 41分', pillBg:'#7A1C3A' }, { type:'walk', label:'9分' }],
+        desc:'<strong>方案 A（搭 PRiVACE 指定席）</strong>：09:00 退房，西長堀搭地鐵經心齋橋到梅田（25 分、¥240，09:26 到）或計程車 10–20 分（4.1 km）直達阪急梅田，搭 <strong>09:50 阪急特急（10:31 抵烏丸，¥410）</strong>，推行李至 Tabist 寄放。<br><strong>方案 B（Google Maps 最少步行）</strong>：09:01 西長堀→長堀橋轉堺筋線直通淡路→換 09:38 阪急特急，10:12 抵烏丸（¥650，全程僅走 7 分）。',
+        backup:'錯過 09:50 就搭 10:00（10:41 到烏丸），錦市場順延 10 分即可；京都烏丸站避開 15 號樓梯出口，轉 1 站地鐵去烏丸御池 3-2 搭電梯最省力。',
+        meta:'¥650（PRiVACE +¥500）｜京都飯店可提前寄放',
+        detailLabel:'新町出發雙方案 ＆ 27吋行李細節',
         details:[
-          '<strong>要不要訂位？</strong>一般車廂免劃位且 27 吋免費帶；推薦加 <strong>¥500 線上訂第 4 節「PRiVACE」指定席</strong>，有專屬大型行李角＋插座。',
+          '<strong>方案 A vs B 怎麼選？</strong>要穩坐有大型行李角的 <strong>PRiVACE 指定席（+¥500）</strong>就選方案 A 從梅田始發上車；想少走路、不進梅田大迷宮、且不訂指定席就選方案 B 經淡路換車（10:12 更早到京都！）。',
           '<strong>烏丸站電梯</strong>：15 號出口只有樓梯！請從西改札找 <strong>20–24 號出口周邊大樓電梯</strong>，或轉 1 站地鐵到<strong>烏丸御池 3-2 出口搭電梯</strong>（¥220，推 5 分平路最省力）。',
           '<strong>飯店寄放</strong>：Tabist Kiki Hotel 櫃檯入住前可免費寄放行李。'
         ],
-        navUrl: gmapsDir('Karasuma Station, Kyoto', 'Tabist Kiki Hotel Kyoto Sanjo Takakura', 'walking'),
+        navUrl: gmapsDir('Hotel It Osaka Shinmachi', 'Karasuma Station, Kyoto', 'transit'),
         officialUrl: 'https://www.hankyu.co.jp/privace/en/', officialLabel: 'PRiVACE 訂位',
         extraUrl: 'https://tabist.co.jp/h/N26HKST', extraLabel: '飯店官網' },
       { id:'d1_1', time:'11:00–12:15', latest:'最晚 12:15 從錦市場東口出發', pin:'1', title:'錦市場・午餐', jpName:'錦市場（高倉通西口→錦天満宮東口）', lat:35.0050, lon:135.7652,
@@ -1407,26 +1808,27 @@ const DAYS = {
         extraUrl: guideSearch('京都 祇園 花見小路 白川'), extraLabel: '介紹文章' },
       { id:'d1_8', time:'17:30 之後', latest:'餐後步行約 12 分回飯店', pin:'9', title:'四條大橋 → 先斗町 → 晚餐（四條河原町）', jpName:'四条大橋・先斗町・四条河原町', lat:35.0054, lon:135.7747,
         tokens:[{ type:'walk', label:'餐後走約 12 分回飯店' }],
-        desc:'過四條大橋看鴨川夜景，逛先斗町與四條河原町覓食，步行回飯店辦理入住。',
-        backup:'走不動可直接攔計程車，點下方「回飯店」秀飯店日文地址給司機（約起步價）。',
-        meta:'晚餐自由選擇',
+        desc:'過四條大橋看鴨川夜景，逛先斗町與四條河原町覓食，步行回飯店辦理入住（注意訂房確認信入住至 22:00）。',
+        backup:'走不動可直接攔計程車，點下方「回飯店」秀京都飯店日文地址給司機（約起步價）。',
+        meta:'晚餐自由選擇｜22:00 前入住',
         navUrl: gmapsDir('Pontocho, Kyoto', 'Tabist Kiki Hotel Kyoto Sanjo Takakura', 'walking') },
     ],
     notes: [
-      '帶 27 吋行李搭阪急可加 ¥500 訂第 4 節 PRiVACE；烏丸站別走 15 號樓梯出口。',
+      '09:00 從大阪新町退房出發：搭 PRiVACE 走梅田始發；想最少走路走 09:01 西長堀→堺筋線直通淡路（10:12 抵烏丸）。',
       '去清水寺若 206 公車排隊太長，直接走去只要 24 分；五條坂上山走茶碗坂人少一半。',
       '三十三間堂須脫鞋、12 月木地板超冰，記得穿厚襪子！'
     ]
   },
 
   day2: {
-    id: 'day2', date: '12/19', iso: '2026-12-19', city: '京都', weekday: '週六・往西再往北',
+    id: 'day2', date: '12/19', shortLabel: '京・嵐山', iso: '2026-12-19', city: '京都', hotelKey: 'kyoto', weekday: '週六・往西再往北',
+    ovTitle: '京都嵐山・北區・下鴨', cityTag: '京都 D2',
     kicker: '12/19（六）・嵐山・北區・下鴨',
     title: '07:00 出門，順時針從嵐山走到鴨川看日落',
     focalClock: '16:30', focalSub: '河合神社關門（14:45 計程車停損）',
     shortRoute: '嵐山 → 龍安寺・金閣寺 → 下鴨神社',
     spotsSummary: '野宮神社、竹林小徑、天龍寺、渡月橋、龍安寺、金閣寺、下鴨神社、河合神社、鴨川三角洲。晚上：四條河原町。',
-    departLabel: '07:00 出門', ridesLabel: '5 次・1,190 日圓', keyTime: '16:30 河合神社關門',
+    departLabel: '07:00 出門', ridesLabel: '5 次・¥1,190', keyTime: '16:30 河合神社關門',
     offlineBackups: '阪急烏丸→嵐山 07:16 / 07:32 / 07:47（桂換 C/1 號月台）｜嵐電每 10 分（11:53/12:03/12:13）｜公車 59 每 15 分（:13/:28/:43/:58）｜公車 205 每 7–8 分（14:23/14:31/14:38）｜京阪出町柳 17:10/17:15/17:23。',
     overviewTokens: [
       { type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分', pillBg:'#7A1C3A' },
@@ -1532,13 +1934,14 @@ const DAYS = {
   },
 
   day3: {
-    id: 'day3', date: '12/20', iso: '2026-12-20', city: '奈良', weekday: '週日・往南',
+    id: 'day3', date: '12/20', shortLabel: '稻荷・奈良', iso: '2026-12-20', city: '奈良', hotelKey: 'kyoto', weekday: '週日・往南',
+    ovTitle: '伏見稻荷・奈良公園', cityTag: '京都・奈良',
     kicker: '12/20（日）・伏見稻荷・奈良',
     title: '守住 09:39 JR 快速，奈良公園順走一圈',
     focalClock: '09:39', focalSub: 'JR みやこ路快速（稻荷 2 號月台直達）',
     shortRoute: '伏見稻荷 → 奈良 → 京都站',
     spotsSummary: '伏見稻荷、興福寺、中谷堂、奈良公園、東大寺、二月堂、春日大社。晚上：京都站周邊（京都塔／teamLab）。',
-    departLabel: '07:05 出門', ridesLabel: '3 次・1,810 日圓', keyTime: '必搭 09:39 JR 快速',
+    departLabel: '07:05 出門', ridesLabel: '3 次・¥1,810', keyTime: '必搭 09:39 JR 快速',
     offlineBackups: '烏丸御池地鐵 07:16 / 07:34｜JR 稻荷→奈良 快速 09:39（10:21 到）・10:09（10:51 到）・10:39（11:21 到）｜近鐵奈良→京都 直達急行 16:13（16:59 到）・16:46（17:35 到）¥760；直達特急 16:25（17:01 到）¥1,280。',
     overviewTokens: [
       { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 6分', pillBg:'#1E8E3E' },
@@ -1616,21 +2019,21 @@ const DAYS = {
       { id:'d3_7', time:'14:55–15:40', latest:'想搭 16:13 急行 → 最晚 15:40 離開春日大社', pin:'5', title:'春日大社 → 步行 20 分回近鐵奈良站', jpName:'春日大社 → 近鉄奈良駅（徒歩20分）', lat:34.6814, lon:135.8484,
         tokens:[{ type:'walk', label:'回車站步行約 20 分' }],
         desc:'參道排滿石燈籠（全境約三千座）；12/20 御本殿特別參拜暫停，於參拜所參拜後往西步行約 20 分回近鐵奈良站。',
-        backup:'依想搭班次倒推最晚離開時間：搭 16:13 急行 → 15:40 離開（16:00 到站留 13 分）；搭 16:25 特急 → 15:50 離開（16:10 到站留 15 分買特急券）；搭 16:46 急行 → 16:15 離開（16:00 後樹林偏暗）。',
+        backup:'依想搭班次倒推最晚離開時間：搭 16:13 急行 → 15:40 離開；搭 16:25 特急 → 15:50 離開；搭 16:46 急行 → 16:15 離開。',
         meta:'7:00–17:00｜步行 20 分＋進站 10–15 分',
         detailLabel:'回程倒推離開時間',
         details:[
-          '<strong>搭 16:13 急行（16:59 到京都）</strong>：最晚 <strong>15:40 離開春日大社</strong> → 16:00 抵站（留 13 分進站／買點心）。',
-          '<strong>搭 16:25 特急（17:01 到京都）</strong>：最晚 <strong>15:50 離開春日大社</strong> → 16:10 抵站（留 15 分買 ¥520 特急券與進站）。',
-          '<strong>搭 16:46 急行（17:35 到京都）</strong>：最晚 <strong>16:15 離開</strong>（提醒 12 月 16:47 日落，樹林區 16:00 後較暗）。'
+          '<strong>搭 16:13 急行（16:59 到京都）</strong>：最晚 <strong>15:40 離開春日大社</strong> → 16:00 抵站。',
+          '<strong>搭 16:25 特急（17:01 到京都）</strong>：最晚 <strong>15:50 離開春日大社</strong> → 16:10 抵站（留 15 分買 ¥520 特急券）。',
+          '<strong>搭 16:46 急行（17:35 到京都）</strong>：最晚 <strong>16:15 離開</strong>（16:00 後樹林偏暗）。'
         ],
         navUrl: gmapsDir('Kasuga Taisha, Nara', 'Kintetsu-Nara Station', 'walking'),
         officialUrl: 'https://www.kasugataisha.or.jp/', officialLabel: '春日大社官網',
         extraUrl: guideSearch('奈良 春日大社 參拜'), extraLabel: '介紹文章' },
       { id:'d3_8', time:'16:13 / 16:25', latest:'16:00–16:10 抵近鐵奈良站進站', pin:'S', title:'近鐵奈良 → 京都站（直達免轉車）', jpName:'近鉄奈良駅 → 近鉄京都駅（直通）', lat:34.9858, lon:135.7588,
         tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'16:13 急行 46分 ¥760', kintetsu:true }, { type:'or', label:'或' }, { type:'rail', code:'B', codeBg:'#C8102E', label:'16:25 特急 36分 ¥1,280', kintetsu:true }],
-        desc:'16:13 急行（16:59 到）、16:25 特急（17:01 到）與 16:46 急行（17:35 到）皆直達京都免轉車。晚上京都站晚餐、京都塔或 teamLab（最晚 19:30 入場）。',
-        backup:'錯過 16:13 可改買 16:25 特急（+¥520）或逛一下商店街搭 16:46 急行（17:35 到京都站，仍來得及吃晚餐與 teamLab）。',
+        desc:'16:13 急行（16:59 到）、16:25 特急（17:01 到）與 16:46 急行（17:35 到）皆直達京都免轉車。晚上京都站晚餐、京都塔或 teamLab（最晚 19:30 入場）。今晚整理行李，明早 07:15 退房搭 Haruka！',
+        backup:'錯過 16:13 可改買 16:25 特急（+¥520）或搭 16:46 急行（17:35 到京都站）。',
         meta:'teamLab 須提前預約時段票',
         detailLabel:'急行 vs 特急買票細節',
         details:[
@@ -1647,53 +2050,144 @@ const DAYS = {
       '稻荷 2 號月台跳過 09:32 普通車，等 09:39「みやこ路快速」（錯過搭 10:09）。',
       '春日大社回近鐵奈良站走 20 分：搭 16:13 急行最晚 15:40 離開、搭 16:25 特急最晚 15:50 離開！'
     ]
+  },
+
+  d1221: {
+    id: 'd1221', date: '12/21', shortLabel: '返台', iso: '2026-12-21', city: '京都', hotelKey: 'kyoto', weekday: '週一・關西機場',
+    ovTitle: '京都 → Haruka → 關西機場返台', cityTag: '回程返台',
+    kicker: '12/21（一）・京都退房 → JR Haruka → 關西機場 KIX T1 → 桃園（JX821）',
+    title: '搭 07:48 Haruka 9（7 號月台！）直達關西機場，從容報到退稅',
+    focalClock: '07:48', focalSub: 'Haruka 9（京都站 7 號月台！09:13 抵機場）',
+    shortRoute: 'Tabist Kiki 退房 → 京都站 → Haruka 9 → KIX T1 → 桃園',
+    spotsSummary: '07:15 退房赴京都站、07:48 Haruka 9 直達關西機場（09:13 到站）、T1 國際線報到託運與 2026 免稅海關確認、12:20 星宇 JX821 飛桃園（14:40 到）。',
+    departLabel: '07:15 退房出發', ridesLabel: '2 段・¥2,920（WEST QR）', keyTime: '07:48 Haruka 9｜12:20 起飛',
+    offlineBackups: '週一 12/21 Haruka 實測時刻：Haruka 7 07:13(30號月台)→08:51｜Haruka 9 07:48(7號月台!)→09:13（推薦）｜Haruka 11 08:22(7號月台!)→09:36（備選）｜Haruka 13 08:45(30號月台)→10:05（最晚安全線）。',
+    overviewTokens: [
+      { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分 / 計程車', pillBg:'#1E8E3E' },
+      { type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9（85分）', pillBg:'#0072BC' },
+    ],
+    zones: [
+      { id: 'all', label: '京都飯店 → 關西國際機場', firstIdx: 0, bounds: [[34.420, 135.220], [35.025, 135.785]] },
+      { id: 'kyoto_stn', label: '京都飯店 → 京都車站', firstIdx: 0, bounds: [[34.980, 135.750], [35.015, 135.770]] },
+    ],
+    items: [
+      { id:'k9_0', time:'07:15–07:35', latest:'07:15 退房，推兩咖 27 吋行李推薦搭計程車 10 分直達京都站！', pin:'H', pinColor:'#1C1B19', title:'Tabist Kiki Hotel 退房 → 京都車站（地鐵或計程車）', jpName:'Tabist Kiki Hotel → 烏丸御池駅(3-2電梯) → 京都駅', lat:35.0094, lon:135.7625,
+        tokens:[{ type:'walk', label:'5–7分' }, { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分', pillBg:'#1E8E3E' }],
+        desc:'<strong>計程車（最省力）</strong>：3.2 km、7–16 分（約 ¥1,400–1,700）直達京都站中央口，免拉大箱擠週一早高峰地鐵。<br><strong>地鐵（¥220，12 分）</strong>：走 5–7 分至烏丸御池 3-2 出口搭電梯下月台，搭 07:22 班次 5 分抵京都站（07:28 到）。',
+        backup:'若是搭 08:22 Haruka 11，可改 07:45 退房出發（搭 07:54 烏丸線 07:59 到京都站）。',
+        meta:'地鐵 ¥220｜計程車約 ¥1,400–1,700',
+        navUrl: gmapsDir('Tabist Kiki Hotel Kyoto Sanjo Takakura', 'Kyoto Station', 'transit') },
+      { id:'k9_1', time:'07:48–09:13', latest:'★ 注意月台！07:48 Haruka 9 停「7 號月台」（非 30 號月台）', pin:'S', title:'【推薦車次】JR 特急 Haruka 9 京都 → 關西機場站', jpName:'JR 京都駅(7番) 特急はるか9号 → 関西空港駅', lat:34.9858, lon:135.7588,
+        tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9（85分）', pillBg:'#0072BC' }],
+        desc:'週一早上<strong>沒有 07:30 班次</strong>！最推薦 <strong>07:48 Haruka 9（停 4 站、85 分、09:13 到關西機場站）</strong>，出站走空橋約 5–8 分即達第 1 航廈國際線出境大廳（約 09:20，距 12:20 起飛整整 3 小時）。',
+        backup:'錯過 07:48 → 改搭 <strong>08:22 Haruka 11（同樣 7 號月台！74 分、09:36 到站）</strong>仍距起飛 2.5 小時；最晚安全線為 08:45 Haruka 13（30 號月台、10:05 到站）。',
+        meta:'WEST QR ¥2,700（原價 ¥3,390）｜含指定席・無須超大行李預約',
+        detailLabel:'Haruka 購票省 ¥690 與月台防呆',
+        details:[
+          '<strong>WEST QR 省錢密技</strong>：外國旅客線上購買 <strong>WEST QR HARUKA One-way Ticket（¥2,700 含指定席）</strong>，比現場原價 ¥3,390 每人省 ¥690，手機 QR 直接掃描過改札口免排隊。',
+          '<strong>週一早高峰月台陷阱</strong>：Google Maps 實測 12/21（一）<strong>Haruka 9（07:48）與 Haruka 11（08:22）皆在 7 號月台發車</strong>，而 Haruka 7（07:13）與 Haruka 13（08:45）在 30 號月台，進站請務必確認電子看板。',
+          '<strong>27 吋行李</strong>：Haruka 非新幹線，不須預約超大行李座位，每節車廂出入口旁均有免費行李架（提早 10 分鐘上月台放最穩）。'
+        ],
+        navUrl: gmapsDir('Kyoto Station', 'Kansai Airport Terminal 1', 'transit'),
+        officialUrl: 'https://www.westjr.co.jp/global/tc/ticket/pass/one_way/haruka/', officialLabel: 'JR 西日本 Haruka 官網' },
+      { id:'k9_2', time:'09:20–12:20', latest:'12:20 星宇 JX821 起飛（14:40 抵桃園 T1）', pin:'機', pinColor:'#0072BC', title:'關西國際機場 第 1 航廈：報到・免稅海關確認・登機返台', jpName:'関西国際空港 第1ターミナル（JX821 → TPE）', lat:34.4342, lon:135.2441,
+        desc:'出關西機場站過天橋進入第 1 航廈 4F 國際線出發層：辦理星宇航空 JX821 報到託運（起飛前 48 小時先辦網路報到）→ 依 2026/11 新制辦理免稅海關確認與退稅 → 安檢出境逛免稅店，12:20 準時起飛、14:40 抵達桃園第 1 航廈！',
+        backup:'關西機場 T1 上午出境安檢常排隊 30–45 分，報到託運完建議儘早進安檢區。',
+        meta:'星宇 JX821｜A330-900neo｜14:40 抵桃園 T1',
+        navUrl: gmapsPlace('Kansai International Airport Terminal 1'),
+        officialUrl: 'https://www.starlux-airlines.com/', officialLabel: '星宇航空網路報到' },
+    ],
+    notes: [
+      '週一 12/21 沒有 07:30 Haruka：首選 07:48 Haruka 9（7 號月台→09:13 到）、備選 08:22 Haruka 11（7 號月台→09:36 到）。',
+      '行前線上買 WEST QR HARUKA 單程票 ¥2,700（含指定席），每人現省 ¥690 且免現場排隊換票。',
+      '若有購買免稅品，配合 2026/11 新制出境時須經機場海關確認退稅，09:20 到機場最從容。'
+    ]
   }
 };
 
+// ============================================================================
+// FULL 9-DAY TRANSIT TABLE (23 Legs)
+// ============================================================================
 const TRANSIT_LEGS = [
-  { day:'12/18', seg:'大阪梅田 → 烏丸 (09:50)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急京都線 特急', pillBg:'#7A1C3A' }], dur:'41 分', freq:'10 分', fare:'410 (+500指定)', orig:'Osaka-Umeda Station', dest:'Karasuma Station, Kyoto' },
-  { day:'12/18', seg:'祇園四條 → 七條 (12:30)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急/準急', pillBg:'#E03C31' }], dur:'2–4 分', freq:'2/10 分', fare:'180', orig:'Gion-Shijo Station', dest:'Shichijo Station' },
-  { day:'12/18', seg:'三十三間堂前 → 五條坂 (13:31)', tokens:[{ type:'bus', label:'市公車 206' }], dur:'7 分', freq:'7–8 分', fare:'230', orig:'Hakubutsukan Sanjusangendo-mae', dest:'Gojozaka Bus Stop, Kyoto' },
-  { day:'12/19', seg:'烏丸 → 嵐山 (07:16)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急（桂換車）', pillBg:'#7A1C3A' }], dur:'18–21 分', freq:'15–16 分', fare:'240', orig:'Karasuma Station, Kyoto', dest:'Hankyu Arashiyama Station' },
-  { day:'12/19', seg:'嵐山 → 龍安寺站 (11:53)', tokens:[{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電（帷子ノ辻換）', pillBg:'#6B2D8B' }], dur:'22 分', freq:'10 分', fare:'250', orig:'Randen Arashiyama Station', dest:'Ryoanji Station, Kyoto' },
-  { day:'12/19', seg:'龍安寺前 → 金閣寺道 (13:13)', tokens:[{ type:'bus', label:'市公車 59' }], dur:'7 分', freq:'15 分', fare:'230', orig:'Ryoanji-mae Bus Stop', dest:'Kinkakujimichi Bus Stop' },
-  { day:'12/19', seg:'金閣寺道 → 下鴨神社前 (14:31)', tokens:[{ type:'bus', label:'市公車 205' }], dur:'20 分', freq:'7–8 分', fare:'230', orig:'Kinkakujimichi Bus Stop', dest:'Shimogamojinja-mae Bus Stop' },
-  { day:'12/19', seg:'出町柳 → 祇園四條 (17:10)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急', pillBg:'#E03C31' }], dur:'5–6 分', freq:'5–9 分', fare:'240', orig:'Demachiyanagi Station', dest:'Gion-Shijo Station' },
-  { day:'12/20', seg:'烏丸御池 → 京都 → 稻荷 (07:16)', tokens:[{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線＋JR 奈良線', pillBg:'#1E8E3E' }], dur:'6+6 分', freq:'10/15 分', fare:'370', orig:'Karasuma Oike Station', dest:'Inari Station, Kyoto' },
-  { day:'12/20', seg:'稻荷 → JR 奈良 (09:39)', tokens:[{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' }], dur:'42 分', freq:'30 分', fare:'680', orig:'Inari Station, Kyoto', dest:'JR Nara Station' },
-  { day:'12/20', seg:'近鐵奈良 → 京都 (16:13/16:25)', tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵 急行 / 特急', kintetsu:true }], dur:'46/36 分', freq:'直達', fare:'760/1,280', orig:'Kintetsu-Nara Station', dest:'Kyoto Station' },
+  { group:'kobe', day:'12/13', seg:'神戶機場 → 三宮 (12:20)', tokens:[{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner', pillBg:'#0082C8' }], dur:'18 分', freq:'10 分', fare:'340', orig:'Kobe Airport Station', dest:'Sannomiya Station, Kobe' },
+  { group:'kobe', day:'12/13', seg:'JR 三ノ宮 → 舞子 (13:55)', tokens:[{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 神戶線 普通', pillBg:'#0072BC' }], dur:'24 分', freq:'15 分', fare:'320', orig:'JR Sannomiya Station, Kobe', dest:'Maiko Station, Kobe' },
+  { group:'kobe', day:'12/13', seg:'舞子 → JR 三ノ宮 (15:09)', tokens:[{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 山陽線 普通', pillBg:'#0072BC' }], dur:'23 分', freq:'15 分', fare:'320', orig:'Maiko Station, Kobe', dest:'JR Sannomiya Station, Kobe' },
+  { group:'kobe', day:'12/13', seg:'摩耶纜車＋空中纜車（來回）', tokens:[{ type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶 Viewline', pillBg:'#8E24AA' }], dur:'單程 20 分', freq:'20 分', fare:'1,560', orig:'Maya Cable Station, Kobe', dest:'Kikuseidai, Kobe' },
+  { group:'kobe', day:'12/13', seg:'摩耶纜車下 → 三宮 (19:02)', tokens:[{ type:'bus', label:'神戶市巴士 18' }], dur:'22 分', freq:'30 分', fare:'230', orig:'Maya Cable Station, Kobe', dest:'Sannomiya Station, Kobe' },
+  { group:'kobe', day:'12/14', seg:'三宮 ⇄ 市民廣場（會議來回）', tokens:[{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner ×2', pillBg:'#0082C8' }], dur:'單程 11 分', freq:'2–6 分', fare:'500', orig:'Sannomiya Station, Kobe', dest:'Shimin Hiroba Station, Kobe' },
+  { group:'kobe', day:'12/15', seg:'三宮 ⇄ 市民廣場（會議來回）', tokens:[{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner ×2', pillBg:'#0082C8' }], dur:'單程 11 分', freq:'2–6 分', fare:'500', orig:'Sannomiya Station, Kobe', dest:'Shimin Hiroba Station, Kobe' },
+  { group:'osaka', day:'12/16', seg:'三宮 ⇄ 市民廣場（報告來回）', tokens:[{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner ×2', pillBg:'#0082C8' }], dur:'單程 11 分', freq:'2–6 分', fare:'500', orig:'Sannomiya Station, Kobe', dest:'Shimin Hiroba Station, Kobe' },
+  { group:'osaka', day:'12/16', seg:'JR 三ノ宮 → JR 大阪 (15:37)', tokens:[{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 新快速', pillBg:'#0072BC' }], dur:'21 分', freq:'15 分', fare:'420', orig:'JR Sannomiya Station, Kobe', dest:'Osaka Station' },
+  { group:'osaka', day:'12/16', seg:'梅田 → 心齋橋 → 西長堀', tokens:[{ type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋＋長堀線', pillBg:'#E5171F' }], dur:'25 分', freq:'4–6 分', fare:'240', orig:'Osaka Station', dest:'Hotel It Osaka Shinmachi' },
+  { group:'osaka', day:'12/16', seg:'西長堀 → 淀屋橋（中之島）', tokens:[{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀＋御堂筋線', pillBg:'#9CC813' }], dur:'18 分', freq:'4–6 分', fare:'190', orig:'Hotel It Osaka Shinmachi', dest:'Yodoyabashi Station, Osaka' },
+  { group:'osaka', day:'12/16', seg:'淀屋橋 → 梅田 (19:21)', tokens:[{ type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 1 站', pillBg:'#E5171F' }], dur:'2 分', freq:'3–4 分', fare:'190', orig:'Yodoyabashi Station, Osaka', dest:'Umeda Station, Osaka' },
+  { group:'osaka', day:'12/16', seg:'梅田藍天 → 西長堀飯店', tokens:[{ type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋＋長堀線', pillBg:'#E5171F' }], dur:'33 分', freq:'5–7 分', fare:'240', orig:'Umeda Sky Building', dest:'Hotel It Osaka Shinmachi' },
+  { group:'kyoto', day:'12/18', seg:'西長堀 → 梅田 (09:07)', tokens:[{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀＋御堂筋線', pillBg:'#9CC813' }], dur:'25 分', freq:'4–6 分', fare:'240', orig:'Hotel It Osaka Shinmachi', dest:'Osaka-Umeda Station' },
+  { group:'kyoto', day:'12/18', seg:'大阪梅田 → 烏丸 (09:50)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急京都線 特急', pillBg:'#7A1C3A' }], dur:'41 分', freq:'10 分', fare:'410 (+500指定)', orig:'Osaka-Umeda Station', dest:'Karasuma Station, Kyoto' },
+  { group:'kyoto', day:'12/18', seg:'祇園四條 → 七條 (12:30)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急/準急', pillBg:'#E03C31' }], dur:'2–4 分', freq:'2/10 分', fare:'180', orig:'Gion-Shijo Station', dest:'Shichijo Station' },
+  { group:'kyoto', day:'12/18', seg:'三十三間堂前 → 五條坂 (13:31)', tokens:[{ type:'bus', label:'市公車 206' }], dur:'7 分', freq:'7–8 分', fare:'230', orig:'Hakubutsukan Sanjusangendo-mae', dest:'Gojozaka Bus Stop, Kyoto' },
+  { group:'kyoto', day:'12/19', seg:'烏丸 → 嵐山 (07:16)', tokens:[{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急（桂換車）', pillBg:'#7A1C3A' }], dur:'18–21 分', freq:'15–16 分', fare:'240', orig:'Karasuma Station, Kyoto', dest:'Hankyu Arashiyama Station' },
+  { group:'kyoto', day:'12/19', seg:'嵐山 → 龍安寺站 (11:53)', tokens:[{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電（帷子ノ辻換）', pillBg:'#6B2D8B' }], dur:'22 分', freq:'10 分', fare:'250', orig:'Randen Arashiyama Station', dest:'Ryoanji Station, Kyoto' },
+  { group:'kyoto', day:'12/19', seg:'龍安寺前 → 金閣寺道 (13:13)', tokens:[{ type:'bus', label:'市公車 59' }], dur:'7 分', freq:'15 分', fare:'230', orig:'Ryoanji-mae Bus Stop', dest:'Kinkakujimichi Bus Stop' },
+  { group:'kyoto', day:'12/19', seg:'金閣寺道 → 下鴨神社前 (14:31)', tokens:[{ type:'bus', label:'市公車 205' }], dur:'20 分', freq:'7–8 分', fare:'230', orig:'Kinkakujimichi Bus Stop', dest:'Shimogamojinja-mae Bus Stop' },
+  { group:'kyoto', day:'12/19', seg:'出町柳 → 祇園四條 (17:10)', tokens:[{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪本線 特急', pillBg:'#E03C31' }], dur:'5–6 分', freq:'5–9 分', fare:'240', orig:'Demachiyanagi Station', dest:'Gion-Shijo Station' },
+  { group:'kyoto', day:'12/20', seg:'烏丸御池 → 京都 → 稻荷 (07:16)', tokens:[{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線＋JR 奈良線', pillBg:'#1E8E3E' }], dur:'6+6 分', freq:'10/15 分', fare:'370', orig:'Karasuma Oike Station', dest:'Inari Station, Kyoto' },
+  { group:'kyoto', day:'12/20', seg:'稻荷 → JR 奈良 (09:39)', tokens:[{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' }], dur:'42 分', freq:'30 分', fare:'680', orig:'Inari Station, Kyoto', dest:'JR Nara Station' },
+  { group:'kyoto', day:'12/20', seg:'近鐵奈良 → 京都 (16:13/16:25)', tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵 急行 / 特急', kintetsu:true }], dur:'46/36 分', freq:'直達', fare:'760/1,280', orig:'Kintetsu-Nara Station', dest:'Kyoto Station' },
+  { group:'kix', day:'12/21', seg:'烏丸御池 → 京都站 (07:22)', tokens:[{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'地鐵烏丸線', pillBg:'#1E8E3E' }], dur:'5 分', freq:'7–8 分', fare:'220', orig:'Karasuma Oike Station', dest:'Kyoto Station' },
+  { group:'kix', day:'12/21', seg:'京都 → 關西機場 (07:48 Haruka 9)', tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'JR 特急 Haruka（7號月台）', pillBg:'#0072BC' }], dur:'85 分', freq:'23–35 分', fare:'2,700 (QR)', orig:'Kyoto Station', dest:'Kansai Airport Terminal 1' },
 ];
 
+// ============================================================================
+// PRE-TRIP DECISIONS (Expanded to Full 9-Day Kansai Trip)
+// ============================================================================
 const DECISIONS = [
-  { id:'dec_hankyu', num:'DECISION 01｜12/18 早上', q:'大阪梅田 → 烏丸，帶 27 吋行李要不要訂阪急 PRiVACE？',
-    opts:['訂第 4 節 PRiVACE 指定席（+¥500，有專屬大行李角＋插座，14 天前官網訂）', '搭一般車廂省 ¥500（09:42 提早到梅田始發站排隊搶靠門位）'],
-    note:'到烏丸站務必避開 15 號樓梯出口：走西改札 20–24 號電梯，或地下轉 1 站地鐵去烏丸御池 3-2 出口搭電梯（+¥220 最省力）。' },
-  { id:'dec_teamlab', num:'DECISION 02｜12/20 晚上', q:'12/20 晚上要不要先買 teamLab 時段票？',
-    opts:['先預訂 18:00–18:30 入場（須最晚 19:30 入場；搭 16:13 或 16:25 近鐵回京都最穩）', '不安排 teamLab，在京都站輕鬆吃拉麵小路／逛京都塔與伊勢丹'],
-    note:'teamLab 必須提前網購指定時段票；若決定要去，當天奈良回程就鎖定 16:13 急行或 16:25 特急。' },
-  { id:'dec_kintetsu', num:'DECISION 03｜12/20 回程', q:'近鐵奈良回京都，搭免費劃位急行還是直達特急？',
-    opts:['16:13 急行直達（¥760 免劃位，16:59 到；最晚 15:40 離開春日大社）', '16:25 特急直達（¥1,280 指定席，17:01 到；最晚 15:50 離開春日大社）', '16:46 急行直達（¥760，17:35 到；最晚 16:15 離開春日大社）'],
-    note:'三班車皆直達京都站免在大和西大寺轉車；特急僅需在近鐵奈良站紅色機台或官網加購 ¥520 特急券。' },
-  { id:'dec_cut', num:'DECISION 04｜下雨或走累時的取捨共識', q:'如果天氣差或體力見底，每天「優先先刪哪一站」？',
+  { id:'dec_haruka', num:'DECISION 01｜12/21 回程機場', q:'京都 → 關西機場，先買 WEST QR Haruka 還是現場購票？',
+    opts:['線上預購 WEST QR HARUKA 單程票（¥2,700 含指定席，每人省 ¥690、手機直過閘）', '搭 07:48 Haruka 9（7 號月台→09:13 到）vs 08:22 Haruka 11（7 號月台→09:36 到）'],
+    note:'週一沒有 07:30 班次；2026/11 新制退稅須在 KIX 經海關確認，搭 07:48 Haruka 9（距起飛 3 小時）最從容。' },
+  { id:'dec_maya', num:'DECISION 02｜12/13 神戶摩耶山', q:'15:32 舞子回三宮後，去摩耶纜車站搭計程車還是等 18 號公車？',
+    opts:['直接搭計程車（10–18 分、約 ¥1,700–2,100，穩接 16:00 纜車提早卡位看 16:48 日落）', '等 15:50 市巴士 18 號（¥230，16:14 到站搭 16:20 纜車，16:40 壓線到山頂）'],
+    note:'18 號公車每 30 分一班（15:20 / 15:50）；下山時再搭 18:32 或 19:02 公車回三宮即可省一半計程車費。' },
+  { id:'dec_osaka_move', num:'DECISION 03｜12/16 ＆ 12/18 大阪新町大行李', q:'進出大阪 Hotel It（西區新町），27 吋行李搭計程車還是轉地鐵？',
+    opts:['JR 大阪→Hotel It ＆ 12/18 Hotel It→阪急梅田 搭計程車（各約 ¥1,600–2,100，免轉兩次地鐵）', '全程地鐵省預算（西長堀↔心齋橋↔梅田 ¥240，或 12/18 走堺筋線直通淡路 ¥650 僅走 7 分）'],
+    note:'若 12/18 想搭 09:50 梅田始發阪急 PRiVACE 指定席（+¥500），搭計程車直達阪急梅田最輕鬆。' },
+  { id:'dec_hankyu', num:'DECISION 04｜12/18 阪急往京都', q:'大阪 → 烏丸，帶 27 吋行李要不要訂阪急 PRiVACE？',
+    opts:['訂第 4 節 PRiVACE 指定席（+¥500，有專屬大行李角＋插座，14 天前官網訂）', '搭一般車廂省 ¥500（或走 09:01 西長堀→淡路轉 09:38 阪急特急，10:12 抵烏丸）'],
+    note:'到京都烏丸站避開 15 號樓梯出口：走西改札 20–24 號電梯，或轉 1 站地鐵去烏丸御池 3-2 出口搭電梯。' },
+  { id:'dec_teamlab', num:'DECISION 05｜12/20 奈良回程 ＆ teamLab', q:'12/20 奈良搭哪班近鐵？晚上要不要先買 teamLab？',
+    opts:['16:13 急行（¥760，16:59 到）或 16:25 特急（¥1,280，17:01 到）＋ 預訂 teamLab 18:00–18:30', '不排 teamLab，搭 16:13 / 16:46 急行回京都站吃拉麵小路與逛伊勢丹'],
+    note:'搭 16:13 急行最晚 15:40 離開春日大社；搭 16:25 特急最晚 15:50 離開。' },
+  { id:'dec_cut', num:'DECISION 06｜天氣差或走累時的取捨共識', q:'如果下雨、起風或體力見底，優先先刪哪一站？',
     opts:null,
     cuts:[
-      '<strong>12/18 東山</strong>：先刪 <strong>白川巽橋／八坂塔繞巷</strong>；保留錦市場（全遮雨）＋三十三間堂（全室內）＋清水寺。雨大直接搭車回四條逛百貨。',
-      '<strong>12/19 嵐山・北區</strong>：先刪 <strong>鴨川三角洲</strong> → 若中午吃太晚次刪 <strong>龍安寺</strong>直奔金閣寺＋下鴨；14:45 沒上 205 一律改搭計程車。',
-      '<strong>12/20 稻荷・奈良</strong>：稻荷縮短為<strong>千本鳥居入口折返</strong>；奈良先刪 <strong>二月堂</strong> → 次刪 <strong>春日大社</strong>（保留興福寺＋東大寺大佛殿）。'
+      '<strong>12/13 神戶</strong>：摩耶山遇強風停駛或起霧 → 改逛三宮地下街／神戶港 Mosaic／全室內神戶動物王國。',
+      '<strong>12/16 大阪</strong>：下大雨縮短中之島戶外段，提早回梅田逛地下街＋40F 室內展望台；深夜直接計程車回新町。',
+      '<strong>12/18 東山</strong>：先刪白川巽橋／八坂塔繞巷，保留錦市場（遮雨）＋三十三間堂（室內）＋清水寺。',
+      '<strong>12/19 嵐山・北區</strong>：先刪鴨川三角洲 → 次刪龍安寺；14:45 沒上 205 一律改搭計程車保河合神社。',
+      '<strong>12/20 稻荷・奈良</strong>：稻荷千本鳥居折返；奈良先刪二月堂 → 次刪春日大社（保興福寺＋東大寺）。'
     ],
-    note:'行前先對齊刪減順序，現場遇雨或腿痠可以直接果斷切換，不會站在路邊猶豫。' },
+    note:'行前先對齊取捨順序，現場遇雨或腿痠可以直接果斷切換，不會站在路邊猶豫。' },
 ];
 
+// ============================================================================
+// POINT-AND-SHOW JAPANESE CARDS (All 3 Cities!)
+// ============================================================================
 const PHRASES = [
+  { label:'計程車｜回神戶飯店（BRENZA HOTEL）', jp:() => HOTELS.kobe.taxiJp, zh:HOTELS.kobe.taxiZh, hotelKey:'kobe' },
+  { label:'計程車｜回大阪飯店（Hotel It 新町）', jp:() => HOTELS.osaka.taxiJp, zh:HOTELS.osaka.taxiZh, hotelKey:'osaka' },
+  { label:'計程車｜回京都飯店（三條高倉 Tabist）', jp:() => HOTELS.kyoto.taxiJp, zh:HOTELS.kyoto.taxiZh, hotelKey:'kyoto' },
+  { label:'計程車｜去摩耶纜車站（12/13 推薦）', jp:() => '摩耶ケーブル駅までお願いします。', zh:'請載我們到摩耶纜車站（Maya Cable Station）。' },
   { label:'計程車｜去下鴨神社（12/19 備案）', jp:() => '下鴨神社（西駐車場付近）までお願いします。', zh:'請載我們到下鴨神社（西停車場附近）。' },
-  { label:'計程車｜回飯店（三條高倉）', jp:() => '三条高倉の「Tabist Kiki Hotel Kyoto Sanjo Takakura」（中京区東片町618）までお願いします。', zh:'請載我們回三條高倉的 Tabist Kiki Hotel（中京區東片町 618）。', isHotel:true },
-  { label:'飯店櫃檯｜入住前寄放行李', jp:() => 'チェックイン前ですが、荷物を預けてもいいですか？', zh:'還沒到入住時間，請問可以先寄放行李嗎？' },
+  { label:'飯店櫃檯｜入住前／退房後寄放行李', jp:() => 'チェックイン前（チェックアウト後）ですが、荷物を預けてもいいですか？', zh:'還沒到入住時間（或退房後），請問可以先寄放行李嗎？' },
   { label:'近鐵窗口｜買 16:25 特急券', jp:(n) => `京都行き 16:25 の特急券を ${n} 枚お願いします。`, zh:(n) => `請問我要買 ${n} 張 16:25 往京都的特急券。` },
   { label:'餐廳門口｜詢問有沒有位子', jp:(n) => `${n} 名です。今、席は空いていますか？`, zh:(n) => `我們有 ${n} 位，請問現在有座位嗎？` },
   { label:'餐廳點餐｜去冰・分開結帳', jp:() => 'お水は氷なしでお願いします。／ 別々のお会計はできますか？', zh:'水請幫我去冰。／請問可以分開結帳嗎？' },
 ];
 
 const FOOD_LINKS = [
+  { day:'12/13 神戶', area:'三宮站周邊（午／晚）', types:'神戶牛鐵板燒、洋食、拉麵、餃子、居酒屋', q:'三宮 美食 神戶牛 餐廳' },
+  { day:'12/16 晚', area:'梅田・JR 大阪周邊', types:'LUCUA / Grand Front 餐廳、大阪燒、串炸、拉麵', q:'梅田 晚餐 美食 餐廳 大阪' },
+  { day:'12/17 大阪', area:'新町・堀江・心齋橋', types:'堀江早午餐咖啡、心齋橋道頓堀美食、燒肉', q:'新町 南堀江 心齋橋 美食 餐廳' },
   { day:'12/18 午', area:'錦市場周邊', types:'玉子燒、京漬物、海鮮串燒、抹茶甜點', q:'錦市場 美食 餐廳 京都' },
   { day:'12/18 晚', area:'先斗町・四條河原町', types:'京野菜居酒屋、壽喜燒、拉麵、燒肉', q:'先斗町 四条河原町 晚餐 餐廳' },
   { day:'12/19 午', area:'嵐山・天龍寺門前', types:'湯豆腐、手打蕎麥麵、鰻魚飯（10:50 排第一輪）', q:'嵐山 天龍寺 ランチ 餐廳' },
@@ -1702,17 +2196,21 @@ const FOOD_LINKS = [
 ];
 
 const DEFAULT_CHECKS = [
-  { id:'c0', title:'決定 12/18 阪急要不要線上訂 PRiVACE 指定席（+¥500）', desc:'帶 27 吋行李箱推薦訂第 4 節車廂（14 天前開放預訂），有專屬大行李置放角與插座。', done:false },
-  { id:'c1', title:'記下烏丸站電梯路線（或轉地鐵至烏丸御池 3-2 出口）', desc:'Tabist Kiki Hotel 已確認入住前可免費寄放行李；避開僅有樓梯的烏丸 15 號出口。', done:false },
-  { id:'c2', title:'預訂 12/20 晚上 teamLab 時段票', desc:'須預約日期與時段，最晚 19:30 入場；搭 16:13 / 16:25 近鐵約 17:00 回京都站最穩。', done:false },
-  { id:'c3', title:'ICOCA / Suica 交通卡先儲值 ¥4,500', desc:'全程 11 段基本交通含市公車與嵐電都可感應扣款，手機綁定最省時。', done:false },
-  { id:'c4', title:'備妥寺社門票與小吃現金（¥10,000–15,000／人）', desc:'三十三間堂、天龍寺、龍安寺、金閣寺、東大寺、鹿仙貝多數只收現金，多備千圓鈔與百圓幣。', done:false },
-  { id:'c5', title:'留意春日大社御本殿暫停（12/20–1/7）與興福寺五重塔整修', desc:'春日大社於參拜所參拜；興福寺看中金堂外觀並順路看中谷堂高速搗麻糬。', done:false },
-  { id:'c6', title:'準備厚襪子、好穿脫的鞋、圍巾手套、行動電源、小垃圾袋與護照正本', desc:'12 月日落 16:47 降溫快；三十三間堂與龍安寺須脫鞋；2026/11 新制免稅需護照正本。', done:false },
+  { id:'c_talk', title:'備妥 IEEE AIoT 2026（12/16 08:30 AIoT-15）簡報雙備份與轉接頭', desc:'PPTX + PDF 存隨身碟與筆電；12/14 下午先順路勘察 2F Sumire 場地。', done:false },
+  { id:'c_flight', title:'12/11 起飛前 48 小時辦星宇 JX1834 網路報到（12/19 辦回程 JX821）', desc:'同時留意三間飯店免費取消期限：神戶 12/11、大阪 12/14、京都 12/16（日本時間 23:59）。', done:false },
+  { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
+  { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
+  { id:'c0', title:'決定 12/18 阪急要不要線上訂 PRiVACE 指定席（+¥500）', desc:'帶 27 吋行李推薦訂第 4 節車廂（14 天前開放），有專屬大行李置放角與插座。', done:false },
+  { id:'c1', title:'記下京都烏丸站電梯路線（或轉地鐵至烏丸御池 3-2 出口）', desc:'Tabist Kiki Hotel 入住前可免費寄行李；避開僅有樓梯的烏丸 15 號出口。', done:false },
+  { id:'c2', title:'決定是否預訂 12/20 晚上京都 teamLab 時段票', desc:'須預約時段，最晚 19:30 入場；搭 16:13 / 16:25 近鐵約 17:00 回京都站最穩。', done:false },
+  { id:'c3', title:'ICOCA / Suica 交通卡儲值（全程建議 ¥9,000／人）', desc:'Port Liner、JR 神戶線／奈良線、大阪地鐵、阪急、京阪、市公車與嵐電全程通刷。', done:false },
+  { id:'c4', title:'備妥現金（¥15,000–20,000／人，含千圓鈔與百圓幣）', desc:'京都・奈良寺社門票、鹿仙貝、部分小吃與計程車備用。', done:false },
+  { id:'c5', title:'留意 12/20 春日大社御本殿暫停與興福寺五重塔整修', desc:'春日大社於參拜所參拜；興福寺看中金堂並順路看中谷堂高速搗麻糬。', done:false },
+  { id:'c6', title:'必帶清單：護照正本、厚襪子、好穿脫鞋、毛帽圍巾手套、行動電源、小垃圾袋', desc:'摩耶山與鴨川極冷；三十三間堂與龍安寺須脫鞋；2026/11 新制免稅全程須護照正本。', done:false },
 ];
 
 // ============================================================================
-// Persistent Trip Log State (Visited / Skipped + User Short Field Note per Stop)
+// Persistent Trip Log State (Backward-Compatible Keys!)
 // ============================================================================
 const LOG_KEY = 'kyoto_nara_2026_triplog_v1';
 let tripLog = {};
@@ -1737,7 +2235,10 @@ window.setStopStatus = function(ev, dayKey, itemId, newStatus) {
   refreshStopUI(dayKey, itemId);
   const advancedInToday = !ev;
   renderTodayView(advancedInToday);
-  if (advancedInToday) document.querySelector('.next-title').focus({ preventScroll: true });
+  if (advancedInToday) {
+    const nt = document.querySelector('.next-title');
+    if (nt) nt.focus({ preventScroll: true });
+  }
   renderRealLogSummary();
 };
 
@@ -1788,7 +2289,7 @@ function refreshStopUI(dayKey, itemId) {
 }
 
 // ============================================================================
-// Weather State (Explicit Per-Day Data Status — Zero Fabricated Numbers!)
+// Weather State (4 Cities: Kobe, Osaka, Kyoto, Nara — Explicit Status!)
 // ============================================================================
 function wmoText(code) {
   if (code === null || code === undefined) return '';
@@ -1816,9 +2317,15 @@ function outfitAdvice(tmin, tmax, rain) {
 }
 
 const weatherState = {
-  day1: { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:47' },
-  day2: { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
-  day3: { city:'奈良', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:49' },
+  d1213: { city:'神戶', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  d1214: { city:'神戶', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  d1215: { city:'神戶', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  d1216: { city:'大阪', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  d1217: { city:'大阪', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  day1:  { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:47' },
+  day2:  { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:48' },
+  day3:  { city:'奈良', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:49' },
+  d1221: { city:'京都', state:'loading', updatedAt:'', code:null, tmin:null, tmax:null, rain:null, sunset:'16:49' },
 };
 
 function formatDayWeather(w) {
@@ -1829,7 +2336,7 @@ function formatDayWeather(w) {
     const temp = low !== null && high !== null ? `${low}–${high}°C`
       : low !== null ? `最低 ${low}°C`
       : high !== null ? `最高 ${high}°C` : '';
-    const rain = Number.isFinite(w.rain) ? `降雨機率 ${w.rain}%` : '';
+    const rain = Number.isFinite(w.rain) ? `降雨 ${w.rain}%` : '';
     const missing = [];
     if (!temp) missing.push('氣溫');
     else if (low === null) missing.push('最低溫');
@@ -1882,13 +2389,13 @@ function renderWeatherAll() {
   const partialCount = forecasts.filter(w => w.state === 'partial').length;
   const statusEl = document.getElementById('wx-status-line');
   if (statusEl) {
-    if (partialCount > 0) {
-      const complete = completeCount ? `${completeCount} 天有完整預報 · ` : '';
-      statusEl.textContent = `${complete}${partialCount} 天有部分預報`;
-    } else if (completeCount === forecasts.length) {
-      statusEl.textContent = `天氣預報 · ${forecasts[0].updatedAt} 更新`;
-    } else if (completeCount > 0) {
-      statusEl.textContent = `${completeCount}/${forecasts.length} 天有預報`;
+    if (completeCount === forecasts.length) {
+      statusEl.textContent = `四城預報 · ${forecasts[0].updatedAt} 更新`;
+    } else if (completeCount > 0 || partialCount > 0) {
+      const parts = [];
+      if (completeCount) parts.push(`${completeCount}/${forecasts.length} 天完整預報`);
+      if (partialCount) parts.push(`${partialCount} 天部分預報`);
+      statusEl.textContent = parts.join(' · ');
     } else if (forecasts.every(w => w.state === 'offline' || w.state === 'unavailable')) {
       statusEl.textContent = '連線或預報服務暫不可用';
     } else {
@@ -1896,13 +2403,11 @@ function renderWeatherAll() {
     }
   }
 
-  ['day1','day2','day3'].forEach(k => {
+  DAY_ORDER.forEach(k => {
     const w = weatherState[k];
     const fmt = formatDayWeather(w);
     const ovEl = document.getElementById(`wx-ov-${k}`);
-    if (ovEl) {
-      ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}`;
-    }
+    if (ovEl) ovEl.innerHTML = `<strong>${w.city}</strong>｜${fmt.headline}`;
     const railEl = document.getElementById(`wx-rail-${k}`);
     if (railEl) {
       railEl.innerHTML = `
@@ -1929,14 +2434,16 @@ function describeHourlyCoverage(hourly, date, missingTemperature, missingCode) {
   const contiguousFromMidnight = available.length > 0 && hours[0].time.endsWith('T00:00')
     && available.every((hour, index) => hour === hours[index]);
   return contiguousFromMidnight
-    ? `逐時資料只到 ${available.at(-1).time.slice(11, 16)}（日本時間）`
-    : `逐時資料只有 ${available.length}/24 小時`;
+    ? `逐時資料只到 ${available.at(-1).time.slice(11, 16)}`
+    : `逐時資料 ${available.length}/24 小時`;
 }
 
 async function fetchLiveWeather() {
   const forecastVariables = 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset';
   const locations = [
-    { latitude: 35.0116, longitude: 135.7681, days: { day1: '2026-12-18', day2: '2026-12-19' } },
+    { latitude: 34.6901, longitude: 135.1955, days: { d1213: '2026-12-13', d1214: '2026-12-14', d1215: '2026-12-15' } },
+    { latitude: 34.6937, longitude: 135.5023, days: { d1216: '2026-12-16', d1217: '2026-12-17' } },
+    { latitude: 35.0116, longitude: 135.7681, days: { day1: '2026-12-18', day2: '2026-12-19', d1221: '2026-12-21' } },
     { latitude: 34.6851, longitude: 135.8048, days: { day3: '2026-12-20' } }
   ];
   const updatedAt = new Intl.DateTimeFormat('zh-TW', {
@@ -1944,8 +2451,7 @@ async function fetchLiveWeather() {
   }).format(new Date());
 
   await Promise.all(locations.map(async ({ latitude, longitude, days }) => {
-    let daily;
-    let hourly;
+    let daily, hourly;
     if (navigator.onLine) {
       try {
         const url = new URL('https://api.open-meteo.com/v1/forecast');
@@ -1957,7 +2463,6 @@ async function fetchLiveWeather() {
         daily = null;
       }
     }
-
     for (const [day, date] of Object.entries(days)) {
       const slot = weatherState[day];
       if (!Array.isArray(daily?.time)) {
@@ -1966,10 +2471,10 @@ async function fetchLiveWeather() {
       }
       const index = daily.time.indexOf(date);
       const lastDate = daily.time.at(-1);
-      const code = daily.weather_code?.[index] ?? null;
-      const tmin = daily.temperature_2m_min?.[index] ?? null;
-      const tmax = daily.temperature_2m_max?.[index] ?? null;
-      const rain = daily.precipitation_probability_max?.[index] ?? null;
+      const code = index >= 0 ? (daily.weather_code?.[index] ?? null) : null;
+      const tmin = index >= 0 ? (daily.temperature_2m_min?.[index] ?? null) : null;
+      const tmax = index >= 0 ? (daily.temperature_2m_max?.[index] ?? null) : null;
+      const rain = index >= 0 ? (daily.precipitation_probability_max?.[index] ?? null) : null;
       const fields = [code, tmin, tmax, rain];
       const hasAny = fields.some(Number.isFinite);
       const hasAll = fields.every(Number.isFinite);
@@ -1977,7 +2482,7 @@ async function fetchLiveWeather() {
         code, tmin, tmax, rain, updatedAt,
         state: hasAll ? 'live' : hasAny ? 'partial' : 'pending',
         coverageNote: hasAny && !hasAll ? describeHourlyCoverage(hourly, date, tmin === null || tmax === null, code === null) : '',
-        sunset: daily.sunset?.[index]?.slice(-5) || slot.sunset,
+        sunset: (index >= 0 ? daily.sunset?.[index]?.slice(-5) : '') || slot.sunset,
         forecastThrough: lastDate && lastDate < date ? lastDate.slice(5).replace('-', '/') : ''
       });
     }
@@ -1986,14 +2491,29 @@ async function fetchLiveWeather() {
 }
 
 // ============================================================================
-// TODAY VIEW (Instant Next-Step Hero for 390px Phone & Offline Use)
+// TODAY VIEW (All 9 Days + Smart Per-Day Hotel Pocket)
 // ============================================================================
 const japanDateFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
 });
-const tripDateKeys = { '2026-12-18': 'day1', '2026-12-19': 'day2', '2026-12-20': 'day3' };
+const tripDateKeys = {
+  '2026-12-13': 'd1213', '2026-12-14': 'd1214', '2026-12-15': 'd1215',
+  '2026-12-16': 'd1216', '2026-12-17': 'd1217', '2026-12-18': 'day1',
+  '2026-12-19': 'day2',  '2026-12-20': 'day3',  '2026-12-21': 'd1221'
+};
 const currentTripDay = tripDateKeys[japanDateFormat.format(new Date())];
-let activeTodayKey = currentTripDay || 'day1';
+let activeTodayKey = currentTripDay || 'd1213';
+
+// Render 9-day switcher buttons
+document.getElementById('today-day-switch').innerHTML = DAY_ORDER.map(k => {
+  const d = DAYS[k];
+  return `<button class="tday-btn ${k === activeTodayKey ? 'active' : ''}" data-tkey="${k}"><strong>${d.date}</strong><span>${d.shortLabel}</span></button>`;
+}).join('');
+
+function getActiveHotel() {
+  const activeDay = DAYS[activeTodayKey] || DAYS[lastDailyView] || DAYS.d1213;
+  return HOTELS[activeDay.hotelKey] || HOTELS.kyoto;
+}
 
 function renderTodayView(animateNext = false) {
   document.querySelectorAll('#today-day-switch .tday-btn').forEach(b => {
@@ -2002,11 +2522,11 @@ function renderTodayView(animateNext = false) {
     b.setAttribute('aria-pressed', String(active));
   });
   const d = DAYS[activeTodayKey];
+  const dayHotel = HOTELS[d.hotelKey] || HOTELS.kyoto;
   const wx = formatDayWeather(weatherState[activeTodayKey]);
   const doneCount = d.items.filter(it => getStopLog(it.id).status === 'done').length;
   const skipCount = d.items.filter(it => getStopLog(it.id).status === 'skip').length;
 
-  // Find the first uncompleted/unskipped stop as the "Next Step"
   let nextIdx = d.items.findIndex(it => !getStopLog(it.id).status);
   const allDone = (nextIdx === -1);
   if (allDone) nextIdx = d.items.length - 1;
@@ -2029,9 +2549,8 @@ function renderTodayView(animateNext = false) {
   `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程，辛苦了！需要回飯店可點右下角或底部「回飯店」。</p>`;
 
   document.getElementById('today-body').innerHTML = `
-    <!-- Column 1: Next Step Hero (Visible immediately above the fold on 390px!) -->
     <div class="today-c1${animateNext ? ' next-updated' : ''}">
-      <div class="kicker">${allDone ? '本日已全部記錄' : `下一站・第 ${nextIdx + 1} 段`}</div>
+      <div class="kicker">${allDone ? '本日已全部記錄' : `${d.date} ${d.city} · 下一站（第 ${nextIdx + 1} 段）`}</div>
       <div class="next-time-big">${cur.time}</div>
       <h2 class="next-title" tabindex="-1">${cur.title}</h2>
       ${stripHtml}
@@ -2050,7 +2569,6 @@ function renderTodayView(animateNext = false) {
       </div>
     </div>
 
-    <!-- Column 2: Upcoming Next 3 Stops -->
     <div class="today-c2">
       <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--rule-dark);">
         <strong style="font-size:13.5px;">接下來行程</strong>
@@ -2064,22 +2582,21 @@ function renderTodayView(animateNext = false) {
       </div>
     </div>
 
-    <!-- Column 3: Offline Quick Pocket (Complete Hotel Info + Backups!) -->
     <div class="today-c3 offline-pocket">
       <div style="padding-bottom:10px;border-bottom:1px solid var(--rule-dark);margin-bottom:10px;">
-        <strong style="font-size:13.5px;color:var(--ink);">飯店資訊 ＆ 離線口袋資料</strong>
+        <strong style="font-size:13.5px;color:var(--ink);">當日住宿 ＆ 離線口袋資料</strong>
       </div>
-      <div><strong>住宿（京都住 3 晚）</strong></div>
-      <div class="offline-jp-addr">${HOTEL.jpName}<br>${HOTEL.jpAddr}</div>
+      <div><strong>${dayHotel.city}住宿（${dayHotel.nights}）</strong></div>
+      <div class="offline-jp-addr">${dayHotel.jpName}<br>${dayHotel.jpAddr}</div>
       <div style="font-size:12.2px;margin-bottom:8px;">
-        <div><strong>電話</strong>：<a class="link-ul" href="${HOTEL.telHref}">${HOTEL.phone}</a></div>
-        <div><strong>入住／退房</strong>：${HOTEL.checkIn} ／ ${HOTEL.checkOut}</div>
-        <div><strong>寄行李</strong>：${HOTEL.luggage}</div>
-        <div><strong>最近出口</strong>：${HOTEL.access}</div>
+        <div><strong>電話</strong>：<a class="link-ul" href="${dayHotel.telHref}">${dayHotel.phone}</a></div>
+        <div><strong>入住／退房</strong>：${dayHotel.checkIn} ／ ${dayHotel.checkOut}</div>
+        <div><strong>寄行李</strong>：${dayHotel.luggage}</div>
+        <div><strong>最近交通</strong>：${dayHotel.access}</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
-        <button class="link-ul accent" onclick="openBackToHotelCard()">放大給司機看 ↗</button>
-        <a class="link-ul" href="${HOTEL.url}" target="_blank" rel="noopener">飯店官網 ↗</a>
+        <button class="link-ul accent" onclick="openHotelTaxiCard('${dayHotel.key}')">放大給司機看 ↗</button>
+        <a class="link-ul" href="${dayHotel.url}" target="_blank" rel="noopener">地圖／官網 ↗</a>
         <button class="link-ul" onclick="openQuickPhraseTab()">全部日文卡 →</button>
       </div>
       <hr class="rule-hair">
@@ -2112,9 +2629,9 @@ window.jumpToDayStop = function(dayKey, itemId) {
 };
 
 // ============================================================================
-// PRE-TRIP DECISIONS ONE-PAGER (localStorage persistent)
+// PRE-TRIP DECISIONS ONE-PAGER
 // ============================================================================
-const DEC_KEY = 'kyoto_nara_2026_decisions_v1';
+const DEC_KEY = 'kyoto_nara_2026_decisions_v2';
 let savedDecs = {};
 try { savedDecs = JSON.parse(localStorage.getItem(DEC_KEY) || '{}'); } catch (e) { savedDecs = {}; }
 
@@ -2149,35 +2666,38 @@ window.pickDecision = function(decId, idx) {
 renderDecisions();
 
 // ============================================================================
-// OVERVIEW & OFFLINE SVG SCHEMATIC RENDERER
+// OVERVIEW (3 Chapters × 3 Days = Full 9-Day Grid) & OFFLINE SVG SCHEMATIC
 // ============================================================================
-const overviewDays = {
-  day1: '東山・祇園',
-  day2: '嵐山・京都北區',
-  day3: '伏見稻荷・奈良',
-};
-
-document.getElementById('overview-days').innerHTML = Object.entries(overviewDays).map(([key, title]) => {
-  const day = DAYS[key];
-  return `
-    <article class="ov-day-col ${key}">
-      <div class="ov-date-row">
-        <span class="ov-date">${day.date}</span>
-        <span class="ov-sub">${day.weekday.split('・')[0]}</span>
-      </div>
-      <div class="day-card-copy">
-        <h3 class="ov-route"><a class="day-card-link" href="#${key}">${title} <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span></a></h3>
-        <p class="ov-short-route">${day.shortRoute}</p>
-        <p class="ov-spots">${day.spotsSummary}</p>
-        <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
-      </div>
-      <div class="ov-foot">
-        <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
-        <div class="ov-key">${day.keyTime}</div>
-        <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
-      </div>
-    </article>`;
-}).join('');
+document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
+  <div class="chapter-head">
+    <strong>${ch.title}</strong>
+    <span class="chapter-hotel">${ch.hotel}</span>
+  </div>
+  <div class="overview-3col">
+    ${ch.days.map(key => {
+      const day = DAYS[key];
+      return `
+        <article class="ov-day-col ${key}">
+          <div class="ov-date-row">
+            <span class="ov-date">${day.date}</span>
+            <span class="ov-sub">${day.weekday.split('・')[0]}</span>
+            <span class="ov-city-tag ${day.isConf ? 'conf' : ''}">${day.cityTag}</span>
+          </div>
+          <div class="day-card-copy">
+            <h3 class="ov-route"><a class="day-card-link" href="#${key}">${day.ovTitle} <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span></a></h3>
+            <p class="ov-short-route">${day.shortRoute}</p>
+            <p class="ov-spots">${day.spotsSummary}</p>
+            <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
+          </div>
+          <div class="ov-foot">
+            <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
+            <div class="ov-key">${day.keyTime}</div>
+            <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
+          </div>
+        </article>`;
+    }).join('')}
+  </div>
+`).join('');
 
 function distanceFromHotel(lat, lon) {
   const toRadians = Math.PI / 180;
@@ -2193,7 +2713,7 @@ document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map
   <button type="button" class="region-row ${region.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${index})">
     <span class="region-row-top">
       <span>${region.name}</span>
-      <span class="region-dist">${distanceFromHotel(region.lat, region.lon)}</span>
+      <span class="region-dist">${region.city}</span>
     </span>
     <span class="gm-strip">${renderStrip(region.tokens, 'none')}</span>
   </button>
@@ -2207,6 +2727,10 @@ function buildOfflineDaySchematic(dayKey) {
     minLat = Math.min(minLat, it.lat); maxLat = Math.max(maxLat, it.lat);
     minLon = Math.min(minLon, it.lon); maxLon = Math.max(maxLon, it.lon);
   });
+  segs.forEach(s => s.pts.forEach(p => {
+    minLat = Math.min(minLat, p[0]); maxLat = Math.max(maxLat, p[0]);
+    minLon = Math.min(minLon, p[1]); maxLon = Math.max(maxLon, p[1]);
+  }));
   const padLat = (maxLat - minLat) * 0.14 || 0.005;
   const padLon = (maxLon - minLon) * 0.14 || 0.005;
   minLat -= padLat; maxLat += padLat; minLon -= padLon; maxLon += padLon;
@@ -2247,7 +2771,7 @@ function buildOfflineDaySchematic(dayKey) {
 }
 
 // ============================================================================
-// DAY 3-COLUMN WORKSPACES (With Mobile Collapsed Map + Timeline First + Trip Log)
+// DAY 3-COLUMN WORKSPACES (All 9 Days!)
 // ============================================================================
 const dayMaps = {};
 const dayMarkers = {};
@@ -2294,6 +2818,7 @@ function makePinIcon(label, color = '#D93025') {
 
 function buildDayView(dayKey) {
   const d = DAYS[dayKey];
+  const dayHotel = HOTELS[d.hotelKey] || HOTELS.kyoto;
   const container = document.getElementById(`view-${dayKey}`);
 
   const zonesHtml = d.zones.map((z, idx) =>
@@ -2302,7 +2827,7 @@ function buildDayView(dayKey) {
 
   const itemsHtml = d.items.map((it, idx) => {
     const log = getStopLog(it.id);
-    const stCls = log.status === 'done' ? 'st-done' : (log.status === 'skip' ? 'st-skip' : '');
+    const stCls = [log.status === 'done' ? 'st-done' : (log.status === 'skip' ? 'st-skip' : ''), it.isTalk ? 'is-talk' : ''].filter(Boolean).join(' ');
     const numPrefix = (it.pin && it.pin !== 'S') ? `<span class="tl-num">${it.pin}</span>` : '';
     const stripHtml = it.tokens ? `<div class="gm-strip">${renderStrip(it.tokens)}</div>` : '';
     const detailBtn = it.details
@@ -2335,7 +2860,7 @@ function buildDayView(dayKey) {
           </div>
           <div id="logshow-${it.id}" class="log-saved-note" style="display:${log.note?'block':'none'};">${log.note ? '實走筆記：' + log.note : ''}</div>
           <div id="loged-${it.id}" class="log-editor" onclick="event.stopPropagation()">
-            <input id="loginp-${it.id}" class="log-input" type="text" value="${escapedNote}" placeholder="例：這個出口有電梯／午餐排了 25 分／下次多留半小時" onkeydown="if(event.key==='Enter')saveStopNote(event,'${dayKey}','${it.id}')">
+            <input id="loginp-${it.id}" class="log-input" type="text" value="${escapedNote}" placeholder="例：這個出口有電梯／排隊時間／講者 QA 筆記" onkeydown="if(event.key==='Enter')saveStopNote(event,'${dayKey}','${it.id}')">
             <button class="log-save" onclick="saveStopNote(event,'${dayKey}','${it.id}')">儲存</button>
           </div>
           ${detailPanel}
@@ -2346,14 +2871,14 @@ function buildDayView(dayKey) {
   const notesHtml = d.notes.map(n => `<p class="note-item">${n}</p>`).join('');
   const isMobileInit = (typeof window !== 'undefined' && window.innerWidth <= 860);
 
-  const dates = Object.entries(overviewDays).map(([id, title]) =>
+  const dates = DAY_ORDER.map(id =>
     `<a href="#${id}" ${id === dayKey ? 'aria-current="page"' : ''}>
-      <strong>${DAYS[id].date}</strong><span>${title}</span>
+      <strong>${DAYS[id].date}</strong><span>${DAYS[id].shortLabel}</span>
     </a>`
   ).join('');
 
   container.innerHTML = `
-    <nav class="daily-nav" aria-label="切換每日行程">${dates}</nav>
+    <nav class="daily-nav" aria-label="切換九日行程">${dates}</nav>
     <div class="day-3col">
       <aside class="col-left">
         <div class="kicker">${d.kicker}</div>
@@ -2364,6 +2889,7 @@ function buildDayView(dayKey) {
           <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
           <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
           <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
+          <div class="fact-row"><span class="fact-k">當晚住宿</span><span class="fact-v"><button class="link-ul" onclick="openHotelTaxiCard('${dayHotel.key}')">${dayHotel.city}・${dayHotel.name.split(' ')[0]} ↗</button></span></div>
         </div>
         <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
         <button class="mobile-map-toggle" aria-expanded="${!isMobileInit}" aria-controls="pane-${dayKey}" onclick="toggleMobileMap('${dayKey}')">
@@ -2389,15 +2915,15 @@ function buildDayView(dayKey) {
         <div class="map-toolbar">
           <div class="map-legend-inline">
             <span class="lg-key"><span class="lg-line lg-walk"></span>步行（實際道路）</span>
-            <span class="lg-key"><span class="lg-line lg-rail"></span>電車／JR（實際軌道）</span>
-            <span class="lg-key"><span class="lg-line lg-bus"></span>市公車</span>
+            <span class="lg-key"><span class="lg-line lg-rail"></span>電車／JR／纜車</span>
+            <span class="lg-key"><span class="lg-line lg-bus"></span>公車／計程車</span>
           </div>
           <button class="map-reset-btn" onclick="selectZone('${dayKey}','all')">全覽此日路線</button>
         </div>
         <div id="map-${dayKey}" class="map-box"></div>
         <div id="offline-${dayKey}" class="offline-map-fallback">${buildOfflineDaySchematic(dayKey)}</div>
         <div class="map-hint">
-          <span>所有路線皆依實際街道與鐵軌繪製；斷網自動切換離線簡圖</span>
+          <span>斷網自動切換離線簡圖與備用班次</span>
           <span>左下角切換淡色／標準底圖</span>
         </div>
       </div>
@@ -2409,7 +2935,7 @@ function buildDayView(dayKey) {
     </div>`;
 }
 
-['day1','day2','day3'].forEach(buildDayView);
+DAY_ORDER.forEach(buildDayView);
 
 window.toggleStepDetail = function(ev, panelId, btn) {
   ev.stopPropagation();
@@ -2481,7 +3007,7 @@ window.focusDayItem = function(dayKey, idx) {
     if (pane && pane.classList.contains('mobile-collapsed')) {
       toggleMobileMap(dayKey);
     }
-    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), { animate: !reduceMotion.matches, duration: 0.45 });
+    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 14), { animate: !reduceMotion.matches, duration: 0.45 });
     m.openPopup();
   }
 };
@@ -2515,7 +3041,7 @@ window.toggleMobileMap = function(dayKey) {
   }
 };
 
-// ===== Overview Map =====
+// ===== Overview Map (4 Cities: Kobe, Osaka, Kyoto, Nara + KIX) =====
 const overviewCenter = [HOTEL.lat, HOTEL.lon];
 let overviewMap = null;
 let overviewRings = [];
@@ -2533,20 +3059,34 @@ function addOverviewMarker(lat, lon, { pin, label, direction, color, popup }) {
   return marker;
 }
 
-function showHotelOverview() {
-  const bounds = overviewRings.at(-1).getBounds();
-  const zoom = overviewMap.getBoundsZoom(bounds, false, L.point(34, 40));
+window.focusOverviewPreset = function(preset) {
+  if (!overviewMap) return;
   overviewMap.closePopup();
-  overviewMap.setView(overviewCenter, zoom, { animate: false });
-}
+  const cap = document.getElementById('overview-map-caption');
+  if (preset === 'kansai') {
+    overviewMap.fitBounds([[34.41, 135.01], [35.06, 135.87]], { padding: [26, 26], animate: !reduceMotion.matches });
+    if (cap) cap.textContent = '關西四城與機場全覽（神戶・大阪・京都・奈良・KIX）';
+  } else if (preset === 'kobe') {
+    overviewMap.fitBounds([[34.62, 135.02], [34.75, 135.25]], { padding: [26, 26], animate: !reduceMotion.matches });
+    if (cap) cap.textContent = '神戶據點（機場・波多比亞會場・三宮・舞子・摩耶山）';
+  } else if (preset === 'osaka') {
+    overviewMap.fitBounds([[34.66, 135.47], [34.715, 135.52]], { padding: [26, 26], animate: !reduceMotion.matches });
+    if (cap) cap.textContent = '大阪據點（新町飯店・御堂筋・中之島・梅田藍天）';
+  } else if (preset === 'kyoto') {
+    const bounds = overviewRings.at(-1).getBounds();
+    const zoom = overviewMap.getBoundsZoom(bounds, false, L.point(34, 40));
+    overviewMap.setView(overviewCenter, zoom, { animate: !reduceMotion.matches });
+    if (cap) cap.textContent = '京都飯店 3／6／9 公里直線同心圓';
+  }
+};
 
 function initOverviewMap() {
   const fallback = document.getElementById('offline-overview');
   const mapBox = document.getElementById('map-overview');
   if (!fallback.innerHTML) {
-    fallback.innerHTML = `<div class="kicker">離線分區距離（以飯店為中心）</div><ul class="offline-stop-list">${OVERVIEW_REGIONS.map(region =>
-      `<li><strong>${region.name}</strong><span>${distanceFromHotel(region.lat, region.lon)}</span></li>`
-    ).join('')}</ul><p>飯店：${HOTEL.jpAddr}</p>`;
+    fallback.innerHTML = `<div class="kicker">離線四城據點速查</div><ul class="offline-stop-list">${OVERVIEW_REGIONS.map(region =>
+      `<li><strong>${region.name}</strong><span>${region.city}</span></li>`
+    ).join('')}</ul><p>神戶：${HOTELS.kobe.jpAddr}｜大阪：${HOTELS.osaka.jpAddr}｜京都：${HOTELS.kyoto.jpAddr}</p>`;
   }
   if (typeof L === 'undefined' || !navigator.onLine) {
     mapBox.style.display = 'none';
@@ -2554,33 +3094,28 @@ function initOverviewMap() {
     return;
   }
   if (overviewMap) return;
-  overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView(overviewCenter, 11);
+  overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView([34.76, 135.48], 10);
   addGsiBasemap(overviewMap, 'offline-overview', 'map-overview');
 
   overviewRings = [3000, 6000, 9000].map(radius =>
-    L.circle(overviewCenter, { radius, color: '#514249', weight: 1.6, dashArray: '6, 5', fill: false, opacity: 0.9 }).addTo(overviewMap)
+    L.circle(overviewCenter, { radius, color: '#514249', weight: 1.4, dashArray: '6, 5', fill: false, opacity: 0.75 }).addTo(overviewMap)
   );
-  const station = [34.9858, 135.7588];
-  addOverviewMarker(...station, {
-    pin: 'S', label: '京都車站', direction: 'left',
-    popup: `<div class="pop-meta">距飯店 ${distanceFromHotel(...station)}</div><div class="pop-title">京都車站</div>
-      <a class="pop-link" href="${gmapsDir(HOTEL.name, 'Kyoto Station')}" target="_blank" rel="noopener">從飯店查路線 ↗</a>`
-  });
   addOverviewMarker(...overviewCenter, {
-    pin: 'H', label: '飯店・三條高倉', direction: 'left', color: '#1C1B19',
-    popup: `<div class="pop-meta">同心圓圓心</div><div class="pop-title">${HOTEL.name}</div><p class="pop-desc">${HOTEL.jpAddr}</p>
+    pin: 'H', label: '京都飯店', direction: 'top', color: '#1C1B19',
+    popup: `<div class="pop-meta">京都住宿 12/18–21</div><div class="pop-title">${HOTEL.name}</div><p class="pop-desc">${HOTEL.jpAddr}</p>
       <a class="pop-link" href="${HOTEL.url}" target="_blank" rel="noopener">飯店官網 ↗</a>`
   });
 
   overviewMarkers = OVERVIEW_REGIONS.map((region, index) => addOverviewMarker(region.lat, region.lon, {
-    pin: region.nara ? '奈' : String(index + 1),
+    pin: region.pin || String(index + 1),
     label: region.label,
     direction: region.labelDirection,
-    popup: `<div class="pop-meta">距飯店 ${distanceFromHotel(region.lat, region.lon)}</div><div class="pop-title">${region.name}</div>
+    color: region.color || '#D93025',
+    popup: `<div class="pop-meta">${region.city}</div><div class="pop-title">${region.name}</div>
       <div class="gm-strip">${renderStrip(region.tokens, 'none')}</div>
-      <a class="pop-link" href="${gmapsDir(HOTEL.name, `${region.lat},${region.lon}`)}" target="_blank" rel="noopener">從飯店查路線 ↗</a>`
+      <a class="pop-link" href="${gmapsPlace(`${region.lat},${region.lon}`)}" target="_blank" rel="noopener">Google Maps 開啟 ↗</a>`
   }));
-  showHotelOverview();
+  focusOverviewPreset('kansai');
 }
 
 window.focusOverviewRegion = function(index, openDetails = true) {
@@ -2588,15 +3123,12 @@ window.focusOverviewRegion = function(index, openDetails = true) {
   const region = OVERVIEW_REGIONS[index];
   const marker = overviewMarkers[index];
   overviewMap.closePopup();
-  overviewMap.setView(marker.getLatLng(), region.nara ? 13 : 12, { animate: !reduceMotion.matches });
+  overviewMap.setView(marker.getLatLng(), 13, { animate: !reduceMotion.matches });
   if (openDetails) marker.openPopup();
 };
 document.getElementById('overview-nara').addEventListener('click', () => {
   focusOverviewRegion(OVERVIEW_REGIONS.findIndex(region => region.nara), false);
 });
-window.resetOverviewMap = function() {
-  if (overviewMap) showHotelOverview();
-};
 
 // ===== Guide Sub-tabs =====
 const guideTabs = document.querySelectorAll('#guide-sub-tabs .inline-tab');
@@ -2613,7 +3145,7 @@ guideTabs.forEach(button => {
   });
 });
 
-// ===== Pocket Tools: Point-and-Show Japanese Cards, Currency & Food =====
+// ===== Pocket Tools: Point-and-Show Japanese Cards (Smart 3-Hotel Support!) =====
 let partySize = 2;
 
 function renderPhrases() {
@@ -2642,21 +3174,44 @@ document.querySelectorAll('.party-btn').forEach(btn => {
   });
 });
 
-window.openShowCard = function(idx) {
-  const p = PHRASES[idx];
-  document.getElementById('show-ctx').textContent = p.label;
-  document.getElementById('show-jp').textContent = p.jp(partySize);
-  document.getElementById('show-zh').textContent = typeof p.zh === 'function' ? p.zh(partySize) : p.zh;
-  const ex = document.getElementById('show-extra');
-  if (p.isHotel) {
-    ex.innerHTML = `<a class="btn-primary-line" href="${gmapsPlace(HOTEL.name)}" target="_blank" rel="noopener">開啟 Google Maps 導航回飯店 ↗</a>`;
-  } else {
-    ex.innerHTML = '';
-  }
+window.openHotelTaxiCard = function(hotelKey) {
+  const h = HOTELS[hotelKey] || getActiveHotel();
+  const sw = document.getElementById('show-hotel-switch');
+  sw.style.display = 'flex';
+  sw.innerHTML = ['kobe', 'osaka', 'kyoto'].map(k =>
+    `<button type="button" class="show-hotel-btn ${k === h.key ? 'active' : ''}" onclick="openHotelTaxiCard('${k}')">${HOTELS[k].city}｜${HOTELS[k].name.split(' ')[0]}</button>`
+  ).join('');
+  document.getElementById('show-ctx').textContent = `計程車｜回${h.city}飯店（${h.nights}）`;
+  document.getElementById('show-jp').textContent = h.taxiJp;
+  document.getElementById('show-zh').textContent = h.taxiZh;
+  document.getElementById('show-extra').innerHTML = `
+    <a class="btn-primary-line" href="${gmapsPlace(h.name)}" target="_blank" rel="noopener">開啟 Google Maps 導航回飯店 ↗</a>
+    <a class="btn-outline-line" href="${h.telHref}">撥打飯店 ${h.phone}</a>`;
   const dialog = document.getElementById('show-overlay');
   if (!dialog.open) dialog.showModal();
 };
-window.openBackToHotelCard = function() { openShowCard(1); };
+
+window.openShowCard = function(idx) {
+  const p = PHRASES[idx];
+  if (p.hotelKey) {
+    openHotelTaxiCard(p.hotelKey);
+    return;
+  }
+  document.getElementById('show-hotel-switch').style.display = 'none';
+  document.getElementById('show-ctx').textContent = p.label;
+  document.getElementById('show-jp').textContent = p.jp(partySize);
+  document.getElementById('show-zh').textContent = typeof p.zh === 'function' ? p.zh(partySize) : p.zh;
+  document.getElementById('show-extra').innerHTML = '';
+  const dialog = document.getElementById('show-overlay');
+  if (!dialog.open) dialog.showModal();
+};
+
+window.openBackToHotelCard = function() {
+  const activeDayKey = dailyViews.has(currentActiveView) ? currentActiveView : activeTodayKey;
+  const hKey = (DAYS[activeDayKey] && DAYS[activeDayKey].hotelKey) || 'kobe';
+  openHotelTaxiCard(hKey);
+};
+
 window.openQuickPhraseTab = function() {
   switchView('guide');
   document.querySelector('#guide-sub-tabs [data-sub="tools-sub"]').click();
@@ -2695,17 +3250,22 @@ document.getElementById('food-shortcuts').innerHTML = FOOD_LINKS.map(f => `
 
 // ===== Transit Table =====
 document.getElementById('transit-legend').innerHTML = [
+  [{ type:'rail', code:'P', codeBg:'#0082C8', label:'神戶 Port Liner（機場・會場）', pillBg:'#0082C8' }],
+  [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 神戶線（舞子・大阪新快速）', pillBg:'#0072BC' }],
+  [{ type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶 Viewline 纜車＋空中纜車', pillBg:'#8E24AA' }],
+  [{ type:'rail', code:'M', codeBg:'#E5171F', label:'大阪地鐵 御堂筋線・長堀線', pillBg:'#E5171F' }],
   [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急電鐵（京都・嵐山）', pillBg:'#7A1C3A' }],
   [{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪電車（本線特急）', pillBg:'#E03C31' }],
-  [{ type:'bus', label:'京都市公車 206・59・205' }],
+  [{ type:'bus', label:'神戶市巴 18・京都市巴 206/59/205' }],
   [{ type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電（嵐山・北野線）', pillBg:'#6B2D8B' }],
   [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'京都市營地下鐵 烏丸線', pillBg:'#1E8E3E' }],
   [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線・みやこ路快速', pillBg:'#9C6B30' }],
   [{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵（急行・直達特急）', kintetsu:true }],
-].map(t => `<div class="gm-strip" style="margin:0 0 9px;">${renderStrip(t,'none')}</div>`).join('');
+  [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'JR 特急 Haruka（京都→KIX）', pillBg:'#0072BC' }],
+].map(t => `<div class="gm-strip" style="margin:0 0 8px;">${renderStrip(t,'none')}</div>`).join('');
 
-function renderTransitTable(dayFilter = 'all') {
-  const rows = dayFilter === 'all' ? TRANSIT_LEGS : TRANSIT_LEGS.filter(x => x.day === dayFilter);
+function renderTransitTable(filterKey = 'all') {
+  const rows = filterKey === 'all' ? TRANSIT_LEGS : TRANSIT_LEGS.filter(x => x.group === filterKey);
   let lastDay = '';
   document.getElementById('transit-tbody').innerHTML = rows.map((r, i) => {
     const isStart = (r.day !== lastDay && i > 0);
@@ -2746,7 +3306,7 @@ document.querySelectorAll('.fare-btn').forEach(btn => {
 });
 
 // ===== Checklist & Real Trip Log Summary =====
-const STORAGE_KEY = 'kyoto_nara_2026_checklist_v3';
+const STORAGE_KEY = 'kansai_2026_checklist_v4';
 let checklist = [];
 try {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -2789,7 +3349,7 @@ renderChecklist();
 
 function renderRealLogSummary() {
   const entries = [];
-  ['day1','day2','day3'].forEach(k => {
+  DAY_ORDER.forEach(k => {
     const d = DAYS[k];
     d.items.forEach(it => {
       const l = getStopLog(it.id);
@@ -2801,7 +3361,7 @@ function renderRealLogSummary() {
   });
   const el = document.getElementById('real-log-summary');
   if (!entries.length) {
-    el.innerHTML = `<p style="font-size:13px;color:var(--muted);padding-top:12px;">尚未留下實走紀錄。<br>旅途中在 <strong>12/18、12/19、12/20</strong> 任一站點按「✓ 已去／✕ 略過」或「✎ 記實走筆記」（例如：電梯出口、排隊時間、下次想多留哪裡），所有紀錄都會自動彙整在這裡，方便回來一鍵複製保存。</p>`;
+    el.innerHTML = `<p style="font-size:13px;color:var(--muted);padding-top:12px;">尚未留下實走紀錄。<br>旅途中在 <strong>12/13–12/21</strong> 任一站點按「✓ 已去／✕ 略過」或「✎ 記實走筆記」（例如：會場設備筆記、電梯出口、排隊時間），所有紀錄都會自動彙整在這裡，方便回來一鍵複製保存。</p>`;
     return;
   }
   el.innerHTML = entries.map(e => `
@@ -2814,17 +3374,21 @@ function renderRealLogSummary() {
 renderRealLogSummary();
 
 window.copyTripLog = function() {
-  const lines = ['【京都・奈良 2026/12/18–20 實走紀錄】'];
-  ['day1','day2','day3'].forEach(k => {
+  const lines = ['【神戶・大阪・京都・奈良 2026/12/13–21 實走紀錄】'];
+  DAY_ORDER.forEach(k => {
     const d = DAYS[k];
-    lines.push(`\n■ ${d.date}（${d.weekday}）`);
+    const dayLines = [];
     d.items.forEach(it => {
       const l = getStopLog(it.id);
       const st = l.status === 'done' ? '[已去]' : (l.status === 'skip' ? '[略過]' : '[未記]');
       if (l.status || l.note) {
-        lines.push(`- ${st} ${it.time} ${it.title}${l.note ? '｜筆記：' + l.note : ''}`);
+        dayLines.push(`- ${st} ${it.time} ${it.title}${l.note ? '｜筆記：' + l.note : ''}`);
       }
     });
+    if (dayLines.length) {
+      lines.push(`\n■ ${d.date}（${d.weekday}）`);
+      lines.push(...dayLines);
+    }
   });
   const txt = lines.join('\n');
   const toast = document.getElementById('copy-toast');
@@ -2835,21 +3399,22 @@ window.copyTripLog = function() {
   }
 };
 
-// ===== Trip Countdown =====
+// ===== Trip Countdown (Starts 2026-12-13!) =====
 (function updateCountdown() {
   const date = japanDateFormat.format(new Date());
-  const daysUntil = Math.round((Date.parse('2026-12-18') - Date.parse(date)) / 86400000);
+  const daysUntil = Math.round((Date.parse('2026-12-13') - Date.parse(date)) / 86400000);
   const countdown = document.getElementById('trip-countdown');
   countdown.textContent = daysUntil > 0
-    ? `還有 ${daysUntil} 天`
-    : currentTripDay ? `旅程第 ${1 - daysUntil} 天` : '12/18–20';
+    ? `距離神戶出發還有 ${daysUntil} 天`
+    : currentTripDay ? `旅程第 ${1 - daysUntil} 天` : '12/13–21';
 })();
 
 // ===== Navigation =====
 const viewIds = new Set([...document.querySelectorAll('.view-panel')].map(panel => panel.id.slice(5)));
 const defaultView = currentTripDay ? 'today' : 'overview';
-const dailyViews = new Set(Object.keys(overviewDays));
-let lastDailyView = currentTripDay || 'day1';
+const dailyViews = new Set(DAY_ORDER);
+let lastDailyView = currentTripDay || 'd1213';
+let currentActiveView = defaultView;
 const siteMenu = document.getElementById('site-menu');
 const menuToggle = document.getElementById('menu-toggle');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -2870,10 +3435,14 @@ document.addEventListener('keydown', event => {
 function showView(viewId, moveFocus = false) {
   const panel = document.getElementById(`view-${viewId}`);
   if (!panel) return;
+  currentActiveView = viewId;
   const menuWasOpen = siteMenu.classList.contains('is-open');
   setMenu(false);
   const isDailyView = dailyViews.has(viewId);
-  if (isDailyView) lastDailyView = viewId;
+  if (isDailyView) {
+    lastDailyView = viewId;
+    activeTodayKey = viewId;
+  }
   document.querySelectorAll('nav [data-view]').forEach(control => {
     if (control.hasAttribute('data-daily-link')) {
       control.dataset.view = lastDailyView;
