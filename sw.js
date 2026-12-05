@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyoto-nara-2026-v13';
+const CACHE_NAME = 'kyoto-nara-2026-v14';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [
@@ -49,8 +49,12 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // Weather API: always try network first, never fake stale data if offline
-  if (url.hostname === 'api.open-meteo.com') {
+  // Live APIs (Weather & FX): always try network first, never fake stale data if offline
+  if (
+    url.hostname === 'api.open-meteo.com' ||
+    url.hostname === 'open.er-api.com' ||
+    url.hostname === 'cdn.jsdelivr.net'
+  ) {
     event.respondWith(fetch(req));
     return;
   }

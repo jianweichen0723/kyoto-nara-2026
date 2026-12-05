@@ -179,8 +179,13 @@
 .overview-map-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 #map-overview { height: 460px; min-height: 0; }
 #overview-region-list .region-row { width: 100%; text-align: left; color: var(--ink); }
+#overview-region-list .region-row-top { gap: 10px; align-items: baseline; }
+#overview-region-list .region-dist { white-space: nowrap; flex-shrink: 0; }
 #overview-region-list .region-row.nara { color: var(--accent); }
 #overview-region-list .gm-strip { margin: 3px 0 0; }
+.ed-tag, .ov-city-tag { white-space: nowrap; flex-shrink: 0; }
+.table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tr-col1, .tr-col2, .tr-col3, .prep-c1, .prep-c2, .prep-c3, .spread-col { min-width: 0; }
 #map-overview .overview-place-label {
   padding: 2px 4px;
   border-color: #b1ada0;
@@ -444,7 +449,10 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   #map-overview .overview-place-label { font-size: 12.5px; }
 
   /* stop the fare table from widening the whole page */
+  .today-3col, .transit-3col, .prep-3col, .spread-3col { grid-template-columns: minmax(0, 1fr); }
   .transit-3col > *, .prep-3col > *, .today-3col > *, .spread-3col > * { min-width: 0; }
+  .chapter-head { flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 0 6px; }
+  .overview-map-actions { gap: 8px 10px; }
 
   /* 44px touch targets */
   .detail-toggle, .st-btn, .zone-btn, .map-reset-btn, .inline-tab, .party-btn,
