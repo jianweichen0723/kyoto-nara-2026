@@ -37,6 +37,7 @@
   --track: 3px;           /* line weight */
   --tap: 44px;
   --bar: 52px;
+  --bar-safe-height: calc(var(--bar) + env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 861px) {
   :root {
@@ -227,10 +228,25 @@ details > summary span { text-decoration: underline; text-decoration-color: var(
 .top b { color: var(--ink); font-size: calc(14px * var(--k)); }
 .top-nav { display: none; gap: var(--air); }
 .top-nav a[aria-current] { color: var(--ink); font-weight: 700; box-shadow: 0 3px 0 var(--accent); }
-.bar { position: fixed; inset: auto 0 0 0; height: var(--bar); background: var(--paper); border-top: 1px solid var(--rule); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-.bar a, .bar button { display: grid; place-items: center; font-size: calc(13px * var(--k)); font-weight: 500; color: var(--ink-2); background: none; border: 0; font-family: inherit; }
+.bar {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  height: var(--bar-safe-height);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.bar a, .bar button { display: grid; place-items: center; font-size: calc(14px * var(--k)); font-weight: 600; color: var(--ink-2); background: none; border: 0; font-family: inherit; }
 .bar [aria-current] { color: var(--ink); font-weight: 800; box-shadow: inset 0 3px 0 var(--accent); }
-body.has-bar { padding-bottom: calc(var(--bar) + var(--air)); }
+body.has-bar { padding-bottom: calc(var(--bar-safe-height) + var(--air)); }
+@media (max-width: 860px) {
+  html:has(> body.has-bar) { scroll-padding-block-end: calc(var(--bar-safe-height) + var(--s2)); }
+}
 @media (min-width: 861px) { .bar, .top-menu { display: none; } .top-nav { display: flex; } .top { min-height: 56px; } body.has-bar { padding-bottom: var(--air); } }
 
 /* ---------- map frame (Leaflet is set up by the page; this is its frame) ---------- */
@@ -420,6 +436,32 @@ dialog.sheet::backdrop { background: var(--paper); }
 /* ---------- folds (C): a fold's toggle is ordinary text-size link text wherever it sits ---------- */
 details.more > summary { font: 400 var(--fs-text)/1.5 var(--font); color: var(--ink); }
 details.more > summary span { text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .sec-h h2 { font-size: var(--fs-text); }
+  .sec-h .sec-note { font-size: var(--fs-cap); }
+  .sec-h h2 span:not(.sec-note) { font-weight: inherit; color: inherit; }
+  details:is(.more, .fold) > summary {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s2);
+    padding-block: var(--s2);
+    border-top: 1px solid var(--rule);
+    font-size: var(--fs-text);
+    font-weight: 600;
+  }
+  details:is(.more, .fold) > summary span { text-decoration: none; }
+  details:is(.more, .fold) > summary::after {
+    content: "";
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline-end: var(--s1);
+    border-inline-end: 1.5px solid var(--ink-2);
+    border-block-end: 1.5px solid var(--ink-2);
+    rotate: -45deg;
+  }
+  details:is(.more, .fold)[open] > summary::after { rotate: 45deg; }
+}
 
 /* ---------- page.side-wide (C): main (the figure, a short list) narrow | side wide (e.g. tickets two by two) ---------- */
 @media (min-width: 861px) { .page.side-wide > .col-side { grid-row: 1 / span 2; } }

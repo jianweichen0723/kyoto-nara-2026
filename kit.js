@@ -150,7 +150,7 @@ const K = (() => {
   const kv = list => `<dl class="kv">${list.map(f => `<dt class="cap">${esc(f.k)}</dt><dd>${f.vHtml ?? esc(f.v)}</dd>`).join('')}</dl>`;
 
   /* sec({ title | titleHtml, note?, link?, bodyHtml, only?: 'd' | 'm' }) */
-  const sec = s => `<section class="sec${s.only ? ' only-' + s.only : ''}"><div class="sec-h"><h2>${s.titleHtml ?? esc(s.title)}${s.note ? `　<span>${esc(s.note)}</span>` : ''}</h2>${s.link ? link(s.link) : ''}</div>${s.bodyHtml}</section>`;
+  const sec = s => `<section class="sec${s.only ? ' only-' + s.only : ''}"><div class="sec-h"><h2>${s.titleHtml ?? esc(s.title)}${s.note ? `　<span class="sec-note">${esc(s.note)}</span>` : ''}</h2>${s.link ? link(s.link) : ''}</div>${s.bodyHtml}</section>`;
 
   /* note({ text | html, link?, only?: 'd' | 'm' }) — the one sentence that matters, plus a way to the rest */
   const note = n => `<p class="row cap${n.only ? ' only-' + n.only : ''}"><span>${n.html ?? esc(n.text)}</span>${n.link ? link(n.link) : ''}</p>`;

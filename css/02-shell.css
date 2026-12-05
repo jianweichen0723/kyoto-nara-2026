@@ -37,7 +37,7 @@
   z-index: 20;
   display: grid;
   align-content: start;
-  padding: 12px var(--gap) calc(var(--bar) + 24px);
+  padding: 12px var(--gap) calc(var(--bar-safe-height) + 24px);
   background: var(--paper);
   overflow-y: auto;
   overscroll-behavior: contain;
