@@ -668,18 +668,17 @@
 
     <div class="overview-map-layout">
       <div class="overview-map-heading">
-        <h2 class="display-h2">關西四城據點總覽</h2>
-        <p>涵蓋神戶（機場・會場・舞子・摩耶山）、大阪（新町・中之島・梅田）、京都（飯店 3/6/9 公里同心圓）、奈良與關西機場。</p>
+        <h2 class="display-h2">三地飯店同心圓 ＆ 據點總覽</h2>
+        <p id="overview-map-desc">神戶、大阪、京都三間飯店皆繪製等距同心圓與直線距離；切換城市即可聚焦各飯店周邊動線。</p>
       </div>
       <div class="overview-map-body">
         <div class="map-toolbar">
-          <span id="overview-map-caption">關西四城與機場全覽</span>
-          <div class="overview-map-actions">
-            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kansai')">關西全覽</button>
-            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kobe')">神戶</button>
-            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('osaka')">大阪</button>
-            <button type="button" class="map-reset-btn" onclick="focusOverviewPreset('kyoto')">京都飯店同心圓</button>
-            <button type="button" class="map-reset-btn" id="overview-nara">看奈良</button>
+          <span id="overview-map-caption">三城飯店同心圓全覽</span>
+          <div class="overview-map-actions" id="overview-preset-bar">
+            <button type="button" class="map-reset-btn" data-preset="kobe" onclick="focusOverviewPreset('kobe')">神戶 2/5/8km</button>
+            <button type="button" class="map-reset-btn" data-preset="osaka" onclick="focusOverviewPreset('osaka')">大阪 1.5/3/5km</button>
+            <button type="button" class="map-reset-btn" data-preset="kyoto" onclick="focusOverviewPreset('kyoto')">京都 3/6/9km</button>
+            <button type="button" class="map-reset-btn" data-preset="kansai" onclick="focusOverviewPreset('kansai')">關西全覽</button>
           </div>
         </div>
         <div id="map-overview" class="map-box"></div>
@@ -1338,27 +1337,99 @@ function guideSearch(kw) {
 }
 
 // ============================================================================
-// Overview Regions (All 4 Cities + Airports)
+// Overview Regions (Equal Hotel-Centered Concentric Maps for Kobe, Osaka, Kyoto!)
 // ============================================================================
-const OVERVIEW_REGIONS = [
-  { name: "神戶｜BRENZA HOTEL ＆ 三宮", label: "神戶三宮", city:"神戶", labelDirection: "top", lat: 34.6947, lon: 135.1984, pin:'H', color:'#1C1B19',
-    tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' }] },
-  { name: "神戶｜IEEE AIoT 會場（波多比亞飯店）", label: "AIoT 會場", city:"神戶", labelDirection: "right", lat: 34.6656, lon: 135.2127, pin:'會', color:'#A63224',
-    tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'市民廣場 11分', pillBg:'#0082C8' }] },
-  { name: "神戶｜舞子公園（明石海峽大橋）", label: "舞子大橋", city:"神戶", labelDirection: "left", lat: 34.6311, lon: 135.0347, pin:'1',
-    tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 普通 24分', pillBg:'#0072BC' }] },
-  { name: "神戶｜摩耶山掬星台夜景", label: "摩耶山", city:"神戶", labelDirection: "top", lat: 34.7347, lon: 135.2063, pin:'2',
-    tokens: [{ type:'bus', label:'計程車 15分' }, { type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車 20分', pillBg:'#8E24AA' }] },
-  { name: "大阪｜Hotel It 新町・中之島・梅田藍天", label: "大阪新町・梅田", city:"大阪", labelDirection: "top", lat: 34.6934, lon: 135.5040, pin:'H', color:'#1C1B19',
+const CITY_MAP_CONFIG = {
+  kobe: {
+    hotelKey: 'kobe',
+    title: '神戶｜以 BRENZA HOTEL（三宮）為圓心',
+    caption: '神戶同心圓：直線距離 2／5／8 公里（圓心：BRENZA HOTEL）',
+    rings: [2000, 5000, 8000],
+    ringLabels: ['2 km', '5 km', '8 km'],
+    ringColor: '#0068A8',
+    hotelLabel: '神戶飯店・BRENZA',
+    spots: [
+      { name: "生田神社・三宮中心街", label: "三宮・生田", labelDirection: "left", lat: 34.6948, lon: 135.1908, pin:'1',
+        tokens: [{ type:'walk', label:'步行 8分' }] },
+      { name: "摩耶纜車站（上山入口）", label: "摩耶纜車站", labelDirection: "right", lat: 34.7166, lon: 135.2179, pin:'2',
+        tokens: [{ type:'bus', label:'計程車 15分／18號公車' }] },
+      { name: "IEEE AIoT 會場（神戶波多比亞飯店）", label: "AIoT 會場", labelDirection: "left", lat: 34.6656, lon: 135.2127, pin:'會', color:'#A63224',
+        tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 市民廣場 11分', pillBg:'#0082C8' }] },
+      { name: "摩耶山掬星台（百萬夜景）", label: "摩耶山掬星台", labelDirection: "top", lat: 34.7347, lon: 135.2063, pin:'3',
+        tokens: [{ type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車＋空中纜車 20分', pillBg:'#8E24AA' }] },
+      { name: "神戶機場 第 2 航廈（星宇 JX1834）", label: "神戶機場", labelDirection: "right", lat: 34.6365, lon: 135.2286, pin:'機', color:'#0072BC',
+        tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' }] },
+      { name: "舞子公園（明石海峽大橋）", label: "舞子大橋", labelDirection: "top", lat: 34.6311, lon: 135.0347, pin:'4', nara: true,
+        tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 快速/普通 20–24分', pillBg:'#0072BC' }] },
+    ]
+  },
+  osaka: {
+    hotelKey: 'osaka',
+    title: '大阪｜以 Hotel It Osaka Shinmachi（西區新町）為圓心',
+    caption: '大阪同心圓：直線距離 1.5／3／5 公里（圓心：Hotel It 新町）',
+    rings: [1500, 3000, 5000],
+    ringLabels: ['1.5 km', '3 km', '5 km'],
+    ringColor: '#B83B2A',
+    hotelLabel: '大阪飯店・Hotel It',
+    spots: [
+      { name: "西長堀站（最近地鐵樞紐）", label: "西長堀站", labelDirection: "left", lat: 34.6756, lon: 135.4871, pin:'S',
+        tokens: [{ type:'walk', label:'步行 5分（270m）' }] },
+      { name: "心齋橋・道頓堀・難波", label: "心齋橋・難波", labelDirection: "right", lat: 34.6687, lon: 135.5013, pin:'1',
+        tokens: [{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線 3分', pillBg:'#9CC813' }, { type:'rail', code:'S', codeBg:'#E55596', label:'千日前線 4分', pillBg:'#E55596' }] },
+      { name: "本町（御堂筋銀杏點燈起點）", label: "本町・御堂筋", labelDirection: "right", lat: 34.6820, lon: 135.5006, pin:'2',
+        tokens: [{ type:'walk', label:'步行 19分' }, { type:'rail', code:'C', codeBg:'#008E46', label:'中央線 1站', pillBg:'#008E46' }] },
+      { name: "中之島（大阪市役所・中央公會堂光雕）", label: "中之島燈飾", labelDirection: "right", lat: 34.6934, lon: 135.5040, pin:'3',
+        tokens: [{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀＋御堂筋 18分', pillBg:'#9CC813' }] },
+      { name: "JR 大阪站・阪急梅田（晚餐／赴京都）", label: "JR 大阪・梅田", labelDirection: "right", lat: 34.7025, lon: 135.4959, pin:'4',
+        tokens: [{ type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線 25分／計程車 15分', pillBg:'#E5171F' }] },
+      { name: "梅田藍天大廈（聖誕市集・空中庭園）", label: "梅田藍天大廈", labelDirection: "left", lat: 34.7053, lon: 135.4897, pin:'5',
+        tokens: [{ type:'walk', label:'梅田走 12分／計程車回飯店 12分' }] },
+      { name: "大阪城公園（12/17 自由日參考）", label: "大阪城", labelDirection: "right", lat: 34.6873, lon: 135.5262, pin:'6',
+        tokens: [{ type:'rail', code:'N', codeBg:'#9CC813', label:'長堀線直達 12分', pillBg:'#9CC813' }] },
+    ]
+  },
+  kyoto: {
+    hotelKey: 'kyoto',
+    title: '京都｜以 Tabist Kiki Hotel（三條高倉）為圓心',
+    caption: '京都同心圓：直線距離 3／6／9 公里（圓心：Tabist Kiki 三條高倉）',
+    rings: [3000, 6000, 9000],
+    ringLabels: ['3 km', '6 km', '9 km'],
+    ringColor: '#514249',
+    hotelLabel: '京都飯店・三條高倉',
+    spots: [
+      { name: "錦市場・四條河原町", label: "錦市場", labelDirection: "right", lat: 35.0050, lon: 135.7655, pin:'1',
+        tokens: [{ type:'walk', label:'步行 3–8分' }] },
+      { name: "京都車站（轉 JR／搭 Haruka 赴機場）", label: "京都車站", labelDirection: "left", lat: 34.9858, lon: 135.7588, pin:'S',
+        tokens: [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分', pillBg:'#1E8E3E' }] },
+      { name: "東山（三十三間堂・清水寺・祇園）", label: "東山・清水寺", labelDirection: "right", lat: 34.9949, lon: 135.7850, pin:'2',
+        tokens: [{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪 2分', pillBg:'#E03C31' }, { type:'bus', label:'市公車 206' }] },
+      { name: "下鴨神社・河合神社・鴨川三角洲", label: "下鴨神社", labelDirection: "top", lat: 35.0392, lon: 135.7730, pin:'3',
+        tokens: [{ type:'bus', label:'市公車 205（20分）' }] },
+      { name: "金閣寺・龍安寺", label: "金閣寺・龍安寺", labelDirection: "left", lat: 35.0394, lon: 135.7292, pin:'4',
+        tokens: [{ type:'bus', label:'市公車 59・205' }] },
+      { name: "伏見稻荷大社", label: "伏見稻荷", labelDirection: "right", lat: 34.9671, lon: 135.7727, pin:'5',
+        tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線 6分', pillBg:'#9C6B30' }] },
+      { name: "嵐山（竹林小徑・天龍寺・渡月橋）", label: "嵐山", labelDirection: "top", lat: 35.0157, lon: 135.6738, pin:'6',
+        tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分（桂換車）', pillBg:'#7A1C3A' }] },
+      { name: "奈良公園（東大寺・春日大社）", label: "奈良", labelDirection: "right", lat: 34.6858, lon: 135.8398, pin:'奈', nara: true,
+        tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
+    ]
+  }
+};
+
+const KANSAI_HUBS = [
+  { name: "神戶據點（BRENZA・波多比亞會場・摩耶山）", label: "神戶（2/5/8km）", city:"神戶", preset:"kobe", labelDirection: "top", lat: 34.6947, lon: 135.1984, pin:'H', color:'#0068A8',
+    tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner', pillBg:'#0082C8' }, { type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車', pillBg:'#8E24AA' }] },
+  { name: "舞子公園（明石海峽大橋）", label: "舞子大橋", city:"神戶", preset:"kobe", labelDirection: "left", lat: 34.6311, lon: 135.0347, pin:'橋', color:'#0072BC',
+    tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 20–24分', pillBg:'#0072BC' }] },
+  { name: "大阪據點（Hotel It 新町・中之島・梅田藍天）", label: "大阪（1.5/3/5km）", city:"大阪", preset:"osaka", labelDirection: "top", lat: 34.6776, lon: 135.4864, pin:'H', color:'#B83B2A',
     tokens: [{ type:'rail', code:'A', codeBg:'#0072BC', label:'JR 新快速 21分', pillBg:'#0072BC' }, { type:'rail', code:'M', codeBg:'#E5171F', label:'御堂筋線', pillBg:'#E5171F' }] },
-  { name: "京都｜市中心飯店・錦市場・清水寺", label: "京都東山", city:"京都", labelDirection: "right", lat: 34.9949, lon: 135.7850, pin:'3',
-    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' }, { type:'bus', label:'公車 206' }] },
-  { name: "京都｜嵐山・金閣寺・下鴨神社", label: "嵐山・北區", city:"京都", labelDirection: "left", lat: 35.0157, lon: 135.6738, pin:'4',
-    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分', pillBg:'#7A1C3A' }, { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電 22分', pillBg:'#6B2D8B' }] },
-  { name: "奈良｜伏見稻荷 → 奈良公園一圈", label: "奈良", city:"奈良", labelDirection: "right", lat: 34.6858, lon: 135.8398, nara: true, pin:'奈',
+  { name: "京都據點（Tabist 三條高倉・東山・嵐山）", label: "京都（3/6/9km）", city:"京都", preset:"kyoto", labelDirection: "top", lat: 35.0094, lon: 135.7625, pin:'H', color:'#1C1B19',
+    tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急特急 41分', pillBg:'#7A1C3A' }, { type:'rail', code:'A', codeBg:'#6B2D8B', label:'嵐電', pillBg:'#6B2D8B' }] },
+  { name: "奈良（伏見稻荷 → 奈良公園一圈）", label: "奈良", city:"奈良", preset:"kyoto", labelDirection: "right", lat: 34.6858, lon: 135.8398, pin:'奈', color:'#9C6B30', nara: true,
     tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
-  { name: "關西國際機場 第 1 航廈（KIX）", label: "關西機場", city:"機場", labelDirection: "right", lat: 34.4342, lon: 135.2441, pin:'機', color:'#0072BC',
-    tokens: [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'Haruka 85分', pillBg:'#0072BC' }] },
+  { name: "關西國際機場 第 1 航廈（12/21 JX821）", label: "關西機場 KIX", city:"機場", preset:"kansai", labelDirection: "right", lat: 34.4342, lon: 135.2441, pin:'機', color:'#0072BC',
+    tokens: [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9（85分）', pillBg:'#0072BC' }] },
 ];
 
 // ============================================================================
@@ -2694,25 +2765,46 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
   </div>
 `).join('');
 
-function distanceFromHotel(lat, lon) {
+function distanceBetween(lat1, lon1, lat2, lon2) {
   const toRadians = Math.PI / 180;
-  const latDifference = (lat - HOTEL.lat) * toRadians;
-  const lonDifference = (lon - HOTEL.lon) * toRadians;
+  const latDifference = (lat2 - lat1) * toRadians;
+  const lonDifference = (lon2 - lon1) * toRadians;
   const haversine = Math.sin(latDifference / 2) ** 2
-    + Math.cos(HOTEL.lat * toRadians) * Math.cos(lat * toRadians) * Math.sin(lonDifference / 2) ** 2;
+    + Math.cos(lat1 * toRadians) * Math.cos(lat2 * toRadians) * Math.sin(lonDifference / 2) ** 2;
   const kilometers = 12742 * Math.asin(Math.sqrt(haversine));
   return `${kilometers.toFixed(1)} 公里`;
 }
 
-document.getElementById('overview-region-list').innerHTML = OVERVIEW_REGIONS.map((region, index) => `
-  <button type="button" class="region-row ${region.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${index})">
-    <span class="region-row-top">
-      <span>${region.name}</span>
-      <span class="region-dist">${region.city}</span>
-    </span>
-    <span class="gm-strip">${renderStrip(region.tokens, 'none')}</span>
-  </button>
-`).join('');
+let activeOverviewPreset = 'kansai';
+
+function renderOverviewRegionList(preset) {
+  const el = document.getElementById('overview-region-list');
+  if (!el) return;
+  if (preset === 'kansai') {
+    el.innerHTML = KANSAI_HUBS.map((hub, index) => `
+      <button type="button" class="region-row ${hub.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${index})">
+        <span class="region-row-top">
+          <span>${hub.name}</span>
+          <span class="region-dist">${hub.city}</span>
+        </span>
+        <span class="gm-strip">${renderStrip(hub.tokens, 'none')}</span>
+      </button>
+    `).join('');
+  } else {
+    const cfg = CITY_MAP_CONFIG[preset];
+    const h = HOTELS[cfg.hotelKey];
+    el.innerHTML = cfg.spots.map((spot, index) => `
+      <button type="button" class="region-row ${spot.nara ? 'nara' : ''}" onclick="focusOverviewRegion(${index})">
+        <span class="region-row-top">
+          <span>${spot.name}</span>
+          <span class="region-dist">${distanceBetween(h.lat, h.lon, spot.lat, spot.lon)}</span>
+        </span>
+        <span class="gm-strip">${renderStrip(spot.tokens, 'none')}</span>
+      </button>
+    `).join('');
+  }
+}
+renderOverviewRegionList('kansai');
 
 function buildOfflineDaySchematic(dayKey) {
   const d = DAYS[dayKey];
@@ -3036,52 +3128,122 @@ window.toggleMobileMap = function(dayKey) {
   }
 };
 
-// ===== Overview Map (4 Cities: Kobe, Osaka, Kyoto, Nara + KIX) =====
-const overviewCenter = [HOTEL.lat, HOTEL.lon];
+// ===== Overview Map (Equal Concentric Rings for Kobe, Osaka, Kyoto + Kansai All!) =====
 let overviewMap = null;
-let overviewRings = [];
+let overviewLayerGroup = null;
 let overviewMarkers = [];
 
-function addOverviewMarker(lat, lon, { pin, label, direction, color, popup }) {
+function addOverviewMarker(layer, lat, lon, { pin, label, direction, color, popup }) {
   const marker = L.marker([lat, lon], { icon: makePinIcon(pin, color), title: label, alt: label })
-    .addTo(overviewMap)
+    .addTo(layer)
     .bindPopup(popup)
     .bindTooltip(label, {
       permanent: true, direction, opacity: 1, interactive: true, className: 'overview-place-label',
-      offset: direction === 'top' ? [0, -30] : [direction === 'right' ? 12 : -12, -17]
+      offset: direction === 'top' ? [0, -30] : direction === 'bottom' ? [0, 6] : [direction === 'right' ? 12 : -12, -17]
     });
   marker.getTooltip().on('click', () => marker.openPopup());
   return marker;
 }
 
+function addHotelConcentricRings(layer, hotel, radii, labels, color, showLabels = true) {
+  const rings = radii.map((radius, idx) => {
+    const circle = L.circle([hotel.lat, hotel.lon], {
+      radius, color, weight: 1.6, dashArray: '6, 5', fill: false, opacity: 0.88
+    }).addTo(layer);
+    if (showLabels && labels[idx]) {
+      const northLat = hotel.lat + (radius / 111320);
+      L.marker([northLat, hotel.lon], {
+        interactive: false,
+        icon: L.divIcon({
+          className: '',
+          iconSize: [48, 16], iconAnchor: [24, 8],
+          html: `<div style="font:700 10px/1.2 var(--font-sans);color:${color};background:rgba(248,247,243,0.92);border:1px solid ${color};padding:1px 4px;border-radius:2px;text-align:center;white-space:nowrap;">${labels[idx]}</div>`
+        })
+      }).addTo(layer);
+    }
+    return circle;
+  });
+  return rings;
+}
+
+function renderOverviewMapLayer(preset) {
+  if (!overviewMap || !overviewLayerGroup) return;
+  overviewLayerGroup.clearLayers();
+  overviewMarkers = [];
+  activeOverviewPreset = preset;
+
+  document.querySelectorAll('#overview-preset-bar .map-reset-btn').forEach(btn => {
+    const isAct = btn.dataset.preset === preset;
+    btn.style.color = isAct ? 'var(--accent)' : '';
+    btn.style.borderColor = isAct ? 'var(--accent)' : '';
+  });
+
+  renderOverviewRegionList(preset);
+  const cap = document.getElementById('overview-map-caption');
+  const desc = document.getElementById('overview-map-desc');
+
+  if (preset === 'kansai') {
+    // Show ALL THREE hotels' concentric rings equally in Kansai overview!
+    ['kobe', 'osaka', 'kyoto'].forEach(ck => {
+      const cfg = CITY_MAP_CONFIG[ck];
+      addHotelConcentricRings(overviewLayerGroup, HOTELS[cfg.hotelKey], cfg.rings, cfg.ringLabels, cfg.ringColor, false);
+    });
+    overviewMarkers = KANSAI_HUBS.map(hub => addOverviewMarker(overviewLayerGroup, hub.lat, hub.lon, {
+      pin: hub.pin, label: hub.label, direction: hub.labelDirection, color: hub.color || '#D93025',
+      popup: `<div class="pop-meta">${hub.city}</div><div class="pop-title">${hub.name}</div>
+        <div class="gm-strip">${renderStrip(hub.tokens, 'none')}</div>
+        <div style="display:flex;gap:12px;margin-top:6px;">
+          ${hub.preset !== 'kansai' ? `<button class="pop-link" onclick="focusOverviewPreset('${hub.preset}')">進入${hub.city}同心圓 →</button>` : ''}
+          <a class="pop-link" href="${gmapsPlace(`${hub.lat},${hub.lon}`)}" target="_blank" rel="noopener">Google Maps ↗</a>
+        </div>`
+    }));
+    overviewMap.fitBounds([[34.41, 135.01], [35.06, 135.87]], { padding: [28, 28], animate: !reduceMotion.matches });
+    if (cap) cap.textContent = '三城飯店同心圓全覽（神戶・大阪・京都・奈良・KIX）';
+    if (desc) desc.textContent = '神戶（2/5/8 km）、大阪（1.5/3/5 km）、京都（3/6/9 km）三間飯店皆繪製等距同心圓；點上方按鈕切換單城細節。';
+    return;
+  }
+
+  const cfg = CITY_MAP_CONFIG[preset];
+  const hotel = HOTELS[cfg.hotelKey];
+  const rings = addHotelConcentricRings(overviewLayerGroup, hotel, cfg.rings, cfg.ringLabels, cfg.ringColor, true);
+
+  addOverviewMarker(overviewLayerGroup, hotel.lat, hotel.lon, {
+    pin: 'H', label: cfg.hotelLabel, direction: 'bottom', color: '#1C1B19',
+    popup: `<div class="pop-meta">${hotel.city}住宿（${hotel.nights}）・同心圓圓心</div><div class="pop-title">${hotel.name}</div><p class="pop-desc">${hotel.jpAddr}</p>
+      <a class="pop-link" href="${hotel.url}" target="_blank" rel="noopener">飯店地圖／官網 ↗</a>`
+  });
+
+  overviewMarkers = cfg.spots.map(spot => addOverviewMarker(overviewLayerGroup, spot.lat, spot.lon, {
+    pin: spot.pin, label: spot.label, direction: spot.labelDirection, color: spot.color || '#D93025',
+    popup: `<div class="pop-meta">距${hotel.city}飯店 ${distanceBetween(hotel.lat, hotel.lon, spot.lat, spot.lon)}</div><div class="pop-title">${spot.name}</div>
+      <div class="gm-strip">${renderStrip(spot.tokens, 'none')}</div>
+      <a class="pop-link" href="${gmapsDir(hotel.name, `${spot.lat},${spot.lon}`)}" target="_blank" rel="noopener">從飯店查路線 ↗</a>`
+  }));
+
+  const outerBounds = rings.at(-1).getBounds();
+  const zoom = overviewMap.getBoundsZoom(outerBounds, false, L.point(34, 40));
+  overviewMap.setView([hotel.lat, hotel.lon], zoom, { animate: !reduceMotion.matches });
+  if (cap) cap.textContent = cfg.caption;
+  if (desc) desc.textContent = `${cfg.title}。左側距離皆由飯店直線計算，點地名可看交通與一鍵導航。`;
+}
+
 window.focusOverviewPreset = function(preset) {
   if (!overviewMap) return;
   overviewMap.closePopup();
-  const cap = document.getElementById('overview-map-caption');
-  if (preset === 'kansai') {
-    overviewMap.fitBounds([[34.41, 135.01], [35.06, 135.87]], { padding: [26, 26], animate: !reduceMotion.matches });
-    if (cap) cap.textContent = '關西四城與機場全覽（神戶・大阪・京都・奈良・KIX）';
-  } else if (preset === 'kobe') {
-    overviewMap.fitBounds([[34.62, 135.02], [34.75, 135.25]], { padding: [26, 26], animate: !reduceMotion.matches });
-    if (cap) cap.textContent = '神戶據點（機場・波多比亞會場・三宮・舞子・摩耶山）';
-  } else if (preset === 'osaka') {
-    overviewMap.fitBounds([[34.66, 135.47], [34.715, 135.52]], { padding: [26, 26], animate: !reduceMotion.matches });
-    if (cap) cap.textContent = '大阪據點（新町飯店・御堂筋・中之島・梅田藍天）';
-  } else if (preset === 'kyoto') {
-    const bounds = overviewRings.at(-1).getBounds();
-    const zoom = overviewMap.getBoundsZoom(bounds, false, L.point(34, 40));
-    overviewMap.setView(overviewCenter, zoom, { animate: !reduceMotion.matches });
-    if (cap) cap.textContent = '京都飯店 3／6／9 公里直線同心圓';
-  }
+  renderOverviewMapLayer(preset);
 };
 
 function initOverviewMap() {
   const fallback = document.getElementById('offline-overview');
   const mapBox = document.getElementById('map-overview');
   if (!fallback.innerHTML) {
-    fallback.innerHTML = `<div class="kicker">離線四城據點速查</div><ul class="offline-stop-list">${OVERVIEW_REGIONS.map(region =>
-      `<li><strong>${region.name}</strong><span>${region.city}</span></li>`
-    ).join('')}</ul><p>神戶：${HOTELS.kobe.jpAddr}｜大阪：${HOTELS.osaka.jpAddr}｜京都：${HOTELS.kyoto.jpAddr}</p>`;
+    fallback.innerHTML = `<div class="kicker">離線三城飯店與據點速查</div>` +
+      ['kobe', 'osaka', 'kyoto'].map(ck => {
+        const cfg = CITY_MAP_CONFIG[ck];
+        const h = HOTELS[cfg.hotelKey];
+        return `<p style="margin:8px 0 4px;"><strong>${cfg.title}</strong>（${h.jpAddr}）</p><ul class="offline-stop-list">` +
+          cfg.spots.map(s => `<li><strong>${s.name}</strong><span>${distanceBetween(h.lat, h.lon, s.lat, s.lon)}</span></li>`).join('') + `</ul>`;
+      }).join('');
   }
   if (typeof L === 'undefined' || !navigator.onLine) {
     mapBox.style.display = 'none';
@@ -3091,39 +3253,25 @@ function initOverviewMap() {
   if (overviewMap) return;
   overviewMap = L.map('map-overview', { scrollWheelZoom: false }).setView([34.76, 135.48], 10);
   addGsiBasemap(overviewMap, 'offline-overview', 'map-overview');
-
-  overviewRings = [3000, 6000, 9000].map(radius =>
-    L.circle(overviewCenter, { radius, color: '#514249', weight: 1.4, dashArray: '6, 5', fill: false, opacity: 0.75 }).addTo(overviewMap)
-  );
-  addOverviewMarker(...overviewCenter, {
-    pin: 'H', label: '京都飯店', direction: 'top', color: '#1C1B19',
-    popup: `<div class="pop-meta">京都住宿 12/18–21</div><div class="pop-title">${HOTEL.name}</div><p class="pop-desc">${HOTEL.jpAddr}</p>
-      <a class="pop-link" href="${HOTEL.url}" target="_blank" rel="noopener">飯店官網 ↗</a>`
-  });
-
-  overviewMarkers = OVERVIEW_REGIONS.map((region, index) => addOverviewMarker(region.lat, region.lon, {
-    pin: region.pin || String(index + 1),
-    label: region.label,
-    direction: region.labelDirection,
-    color: region.color || '#D93025',
-    popup: `<div class="pop-meta">${region.city}</div><div class="pop-title">${region.name}</div>
-      <div class="gm-strip">${renderStrip(region.tokens, 'none')}</div>
-      <a class="pop-link" href="${gmapsPlace(`${region.lat},${region.lon}`)}" target="_blank" rel="noopener">Google Maps 開啟 ↗</a>`
-  }));
-  focusOverviewPreset('kansai');
+  overviewLayerGroup = L.layerGroup().addTo(overviewMap);
+  renderOverviewMapLayer('kansai');
 }
 
 window.focusOverviewRegion = function(index, openDetails = true) {
   if (!overviewMap) return;
-  const region = OVERVIEW_REGIONS[index];
+  if (activeOverviewPreset === 'kansai') {
+    const hub = KANSAI_HUBS[index];
+    if (hub && hub.preset && hub.preset !== 'kansai') {
+      renderOverviewMapLayer(hub.preset);
+      return;
+    }
+  }
   const marker = overviewMarkers[index];
+  if (!marker) return;
   overviewMap.closePopup();
   overviewMap.setView(marker.getLatLng(), 13, { animate: !reduceMotion.matches });
   if (openDetails) marker.openPopup();
 };
-document.getElementById('overview-nara').addEventListener('click', () => {
-  focusOverviewRegion(OVERVIEW_REGIONS.findIndex(region => region.nara), false);
-});
 
 // ===== Guide Sub-tabs =====
 const guideTabs = document.querySelectorAll('#guide-sub-tabs .inline-tab');
