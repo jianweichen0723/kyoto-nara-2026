@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyoto-nara-2026-v10';
+const CACHE_NAME = 'kyoto-nara-2026-v11';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [
@@ -55,23 +55,33 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Navigation & same-origin app shell: Stale-While-Revalidate (0ms offline open + background refresh)
+  // Navigation & same-origin HTML: Network-First so online users always see the latest version, with instant offline fallback
   if (url.origin === self.location.origin) {
+    if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+      event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
+        try {
+          const fresh = await fetch(req);
+          if (fresh && fresh.ok) cache.put(req, fresh.clone());
+          return fresh;
+        } catch {
+          return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('./index.html'));
+        }
+      })());
+      return;
+    }
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(req, { ignoreSearch: true }) || (req.mode === 'navigate' ? await cache.match('./index.html') : null);
+      const cached = await cache.match(req, { ignoreSearch: true });
       const fetchPromise = fetch(req).then(res => {
         if (res && res.ok) cache.put(req, res.clone());
         return res;
       }).catch(() => null);
-
       if (cached) {
         event.waitUntil(fetchPromise);
         return cached;
       }
-      const fresh = await fetchPromise;
-      if (fresh) return fresh;
-      return req.mode === 'navigate' ? cache.match('./index.html') : Response.error();
+      return (await fetchPromise) || Response.error();
     })());
     return;
   }

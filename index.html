@@ -1346,14 +1346,16 @@ const CITY_MAP_CONFIG = {
     caption: '神戶同心圓：直線距離 2／5／8 公里（圓心：BRENZA HOTEL）',
     rings: [2000, 5000, 8000],
     ringLabels: ['2 km', '5 km', '8 km'],
+    ringAngleDeg: 270,
     ringColor: '#0068A8',
     hotelLabel: '神戶飯店・BRENZA',
+    hotelDir: 'right',
     spots: [
       { name: "生田神社・三宮中心街", label: "三宮・生田", labelDirection: "left", lat: 34.6948, lon: 135.1908, pin:'1',
         tokens: [{ type:'walk', label:'步行 8分' }] },
       { name: "摩耶纜車站（上山入口）", label: "摩耶纜車站", labelDirection: "right", lat: 34.7166, lon: 135.2179, pin:'2',
         tokens: [{ type:'bus', label:'計程車 15分／18號公車' }] },
-      { name: "IEEE AIoT 會場（神戶波多比亞飯店）", label: "AIoT 會場", labelDirection: "left", lat: 34.6656, lon: 135.2127, pin:'會', color:'#A63224',
+      { name: "IEEE AIoT 會場（神戶波多比亞飯店）", label: "AIoT 會場", labelDirection: "right", lat: 34.6656, lon: 135.2127, pin:'會', color:'#A63224',
         tokens: [{ type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 市民廣場 11分', pillBg:'#0082C8' }] },
       { name: "摩耶山掬星台（百萬夜景）", label: "摩耶山掬星台", labelDirection: "top", lat: 34.7347, lon: 135.2063, pin:'3',
         tokens: [{ type:'rail', code:'M', codeBg:'#8E24AA', label:'摩耶纜車＋空中纜車 20分', pillBg:'#8E24AA' }] },
@@ -1369,8 +1371,10 @@ const CITY_MAP_CONFIG = {
     caption: '大阪同心圓：直線距離 1.5／3／5 公里（圓心：Hotel It 新町）',
     rings: [1500, 3000, 5000],
     ringLabels: ['1.5 km', '3 km', '5 km'],
+    ringAngleDeg: 0,
     ringColor: '#B83B2A',
     hotelLabel: '大阪飯店・Hotel It',
+    hotelDir: 'bottom',
     spots: [
       { name: "西長堀站（最近地鐵樞紐）", label: "西長堀站", labelDirection: "left", lat: 34.6756, lon: 135.4871, pin:'S',
         tokens: [{ type:'walk', label:'步行 5分（270m）' }] },
@@ -1394,8 +1398,10 @@ const CITY_MAP_CONFIG = {
     caption: '京都同心圓：直線距離 3／6／9 公里（圓心：Tabist Kiki 三條高倉）',
     rings: [3000, 6000, 9000],
     ringLabels: ['3 km', '6 km', '9 km'],
+    ringAngleDeg: 220,
     ringColor: '#514249',
     hotelLabel: '京都飯店・三條高倉',
+    hotelDir: 'top',
     spots: [
       { name: "錦市場・四條河原町", label: "錦市場", labelDirection: "right", lat: 35.0050, lon: 135.7655, pin:'1',
         tokens: [{ type:'walk', label:'步行 3–8分' }] },
@@ -1403,13 +1409,13 @@ const CITY_MAP_CONFIG = {
         tokens: [{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分', pillBg:'#1E8E3E' }] },
       { name: "東山（三十三間堂・清水寺・祇園）", label: "東山・清水寺", labelDirection: "right", lat: 34.9949, lon: 135.7850, pin:'2',
         tokens: [{ type:'rail', code:'KH', codeBg:'#1E3A8A', label:'京阪 2分', pillBg:'#E03C31' }, { type:'bus', label:'市公車 206' }] },
-      { name: "下鴨神社・河合神社・鴨川三角洲", label: "下鴨神社", labelDirection: "top", lat: 35.0392, lon: 135.7730, pin:'3',
+      { name: "下鴨神社・河合神社・鴨川三角洲", label: "下鴨神社", labelDirection: "right", lat: 35.0392, lon: 135.7730, pin:'3',
         tokens: [{ type:'bus', label:'市公車 205（20分）' }] },
-      { name: "金閣寺・龍安寺", label: "金閣寺・龍安寺", labelDirection: "left", lat: 35.0394, lon: 135.7292, pin:'4',
+      { name: "金閣寺・龍安寺", label: "金閣寺・龍安寺", labelDirection: "top", lat: 35.0394, lon: 135.7292, pin:'4',
         tokens: [{ type:'bus', label:'市公車 59・205' }] },
       { name: "伏見稻荷大社", label: "伏見稻荷", labelDirection: "right", lat: 34.9671, lon: 135.7727, pin:'5',
         tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR 奈良線 6分', pillBg:'#9C6B30' }] },
-      { name: "嵐山（竹林小徑・天龍寺・渡月橋）", label: "嵐山", labelDirection: "top", lat: 35.0157, lon: 135.6738, pin:'6',
+      { name: "嵐山（竹林小徑・天龍寺・渡月橋）", label: "嵐山", labelDirection: "bottom", lat: 35.0157, lon: 135.6738, pin:'6',
         tokens: [{ type:'rail', code:'HK', codeBg:'#7A1C3A', label:'阪急 21分（桂換車）', pillBg:'#7A1C3A' }] },
       { name: "奈良公園（東大寺・春日大社）", label: "奈良", labelDirection: "right", lat: 34.6858, lon: 135.8398, pin:'奈', nara: true,
         tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
@@ -3145,19 +3151,22 @@ function addOverviewMarker(layer, lat, lon, { pin, label, direction, color, popu
   return marker;
 }
 
-function addHotelConcentricRings(layer, hotel, radii, labels, color, showLabels = true) {
+function addHotelConcentricRings(layer, hotel, radii, labels, color, showLabels = true, angleDeg = 0) {
+  const rad = angleDeg * Math.PI / 180;
+  const lonScale = 111320 * Math.cos(hotel.lat * Math.PI / 180);
   const rings = radii.map((radius, idx) => {
     const circle = L.circle([hotel.lat, hotel.lon], {
       radius, color, weight: 1.6, dashArray: '6, 5', fill: false, opacity: 0.88
     }).addTo(layer);
     if (showLabels && labels[idx]) {
-      const northLat = hotel.lat + (radius / 111320);
-      L.marker([northLat, hotel.lon], {
+      const lblLat = hotel.lat + (radius * Math.cos(rad)) / 111320;
+      const lblLon = hotel.lon + (radius * Math.sin(rad)) / lonScale;
+      L.marker([lblLat, lblLon], {
         interactive: false,
         icon: L.divIcon({
           className: '',
           iconSize: [48, 16], iconAnchor: [24, 8],
-          html: `<div style="font:700 10px/1.2 var(--font-sans);color:${color};background:rgba(248,247,243,0.92);border:1px solid ${color};padding:1px 4px;border-radius:2px;text-align:center;white-space:nowrap;">${labels[idx]}</div>`
+          html: `<div style="font:700 10px/1.2 var(--font-sans);color:${color};background:rgba(248,247,243,0.94);border:1px solid ${color};padding:1px 4px;border-radius:2px;text-align:center;white-space:nowrap;">${labels[idx]}</div>`
         })
       }).addTo(layer);
     }
@@ -3205,10 +3214,10 @@ function renderOverviewMapLayer(preset) {
 
   const cfg = CITY_MAP_CONFIG[preset];
   const hotel = HOTELS[cfg.hotelKey];
-  const rings = addHotelConcentricRings(overviewLayerGroup, hotel, cfg.rings, cfg.ringLabels, cfg.ringColor, true);
+  const rings = addHotelConcentricRings(overviewLayerGroup, hotel, cfg.rings, cfg.ringLabels, cfg.ringColor, true, cfg.ringAngleDeg || 0);
 
   addOverviewMarker(overviewLayerGroup, hotel.lat, hotel.lon, {
-    pin: 'H', label: cfg.hotelLabel, direction: 'bottom', color: '#1C1B19',
+    pin: 'H', label: cfg.hotelLabel, direction: cfg.hotelDir || 'bottom', color: '#1C1B19',
     popup: `<div class="pop-meta">${hotel.city}住宿（${hotel.nights}）・同心圓圓心</div><div class="pop-title">${hotel.name}</div><p class="pop-desc">${hotel.jpAddr}</p>
       <a class="pop-link" href="${hotel.url}" target="_blank" rel="noopener">飯店地圖／官網 ↗</a>`
   });
