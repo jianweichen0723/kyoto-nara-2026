@@ -589,7 +589,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=17">
+<link rel="stylesheet" href="./travel-ui.css?v=18">
 </head>
 <body>
 
@@ -639,18 +639,18 @@
       </div>
       <a class="cover-button" href="#today">今日行程 <span aria-hidden="true">→</span></a>
     </div>
-    <dl class="trip-facts">
+    <dl class="trip-facts" aria-label="航班住宿、報告與交通">
       <div class="trip-hotel">
         <dt>航班與三地住宿</dt>
-        <dd><a href="#booking">去 12/13 08:20 JX1834（桃園→神戶）｜回 12/21 12:20 JX821（關西→桃園） <span aria-hidden="true">↗</span></a><span class="fact-note">12/13 11:45 抵神戶 T2・12/21 14:40 抵桃園 T1｜BRENZA（3晚）→ Hotel It（2晚）→ Tabist（3晚）</span></dd>
+        <dd><a href="#booking"><span class="fact-link-full">去 12/13 08:20 JX1834（桃園→神戶）｜回 12/21 12:20 JX821（關西→桃園）</span><span class="fact-link-short">航班住宿</span> <span class="fact-link-arrow" aria-hidden="true">↗</span></a><span class="fact-note">12/13 11:45 抵神戶 T2・12/21 14:40 抵桃園 T1｜BRENZA（3晚）→ Hotel It（2晚）→ Tabist（3晚）</span></dd>
       </div>
       <div>
         <dt>我的報告｜IEEE AIoT 2026</dt>
-        <dd><a href="#d1216">12/16（三）08:30–10:30・AIoT-15 <span aria-hidden="true">↗</span></a><span class="fact-note">神戶波多比亞飯店 2F Sumire・5 篇第 3 篇（SensiQuant）</span></dd>
+        <dd><a href="#d1216"><span class="fact-link-full">12/16（三）08:30–10:30・AIoT-15</span><span class="fact-link-short">我的報告</span> <span class="fact-link-arrow" aria-hidden="true">↗</span></a><span class="fact-note">神戶波多比亞飯店 2F Sumire・5 篇第 3 篇（SensiQuant）</span></dd>
       </div>
       <div class="trip-fare">
         <dt>全程交通試算</dt>
-        <dd><a href="#transit">36 段大眾運輸・基本 ¥13,870／人 <span aria-hidden="true">↗</span></a><span class="fact-note">含摩耶纜車來回與 Haruka WEST QR（¥2,700 省 ¥690）</span></dd>
+        <dd><a href="#transit"><span class="fact-link-full">36 段大眾運輸・基本 ¥13,870／人</span><span class="fact-link-short">交通試算</span> <span class="fact-link-arrow" aria-hidden="true">↗</span></a><span class="fact-note">含摩耶纜車來回與 Haruka WEST QR（¥2,700 省 ¥690）</span></dd>
       </div>
     </dl>
     <div class="section-head">
@@ -995,12 +995,13 @@
       </div>
       <div class="tr-col3">
         <div class="inline-tabs" id="transit-day-filters">
-          <button class="inline-tab active" data-tday="all">全部（36 段）</button>
+          <button class="inline-tab active" data-tday="all">全部（33 列）</button>
           <button class="inline-tab" data-tday="kobe">12/13–15 神戶</button>
           <button class="inline-tab" data-tday="osaka">12/16–17 大阪</button>
           <button class="inline-tab" data-tday="kyoto">12/18–20 京奈</button>
           <button class="inline-tab" data-tday="kix">12/21 回程機場</button>
         </div>
+        <p class="fact-note">三組會議往返各合併成一列。摩耶纜車依來回套票計價。</p>
         <div class="table-scroll">
         <table class="ed-table">
           <thead>
@@ -1110,7 +1111,7 @@
 
     <!-- Sub-panel B: 14-Meal En-Route 10-Pick Restaurant Hub -->
     <div id="sub-food-sub" style="display:none;">
-      <div class="food-zone-tabs" id="food-zone-tabs" role="tablist" aria-label="依餐段篩選順路餐廳"></div>
+      <div class="food-zone-tabs" id="food-zone-tabs" role="group" aria-label="依餐段篩選順路餐廳"></div>
       <div id="food-hub-body"></div>
     </div>
 
@@ -2906,13 +2907,13 @@ function renderTodayView(animateNext = false) {
       <h2 class="next-title" tabindex="-1">${cur.title}</h2>
       ${stripHtml}
       <div class="next-deadline">時間提醒 <strong>${cur.latest || cur.time}</strong></div>
-      <p style="font-size:13.5px;color:var(--muted);margin:0;">${cur.desc}</p>
+      <p class="next-description">${cur.desc}</p>
       <div class="next-actions">
-        <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener">Google Maps 導航 ↗</a>
+        <a class="btn-primary-line" href="${cur.navUrl}" target="_blank" rel="noopener"><span><span class="next-maps-label">Google Maps </span>導航 ↗</span></a>
         <button class="btn-outline-line" onclick="setStopStatus(null,'${d.id}','${cur.id}','done')">${curLog.status==='done'?'✓ 已去（點此取消）':'已去・下一站'}</button>
         <button class="link-ul" onclick="setStopStatus(null,'${d.id}','${cur.id}','skip')">略過這站</button>
-        ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<button type="button" class="link-ul accent" data-open-lbl="▾ 收合 10 選餐廳" data-close-lbl="▸ 順路 10 選餐廳" onclick="toggleFoodPanel(event,'today-food-panel','${cur.foodZone}',this)">▸ 順路 10 選餐廳</button>` : ''}
-        ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<button type="button" class="link-ul accent" data-open-lbl="▾ 收合咖啡・甜點" data-close-lbl="▸ 順路咖啡・甜點" onclick="toggleFoodPanel(event,'today-cafe-panel','${cur.cafeZone}',this)">▸ 順路咖啡・甜點</button>` : ''}
+        ${cur.foodZone && RESTAURANTS[cur.foodZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-food-panel" data-open-lbl="▾ 收合 10 選餐廳" data-close-lbl="▸ 順路 10 選餐廳" onclick="toggleFoodPanel(event,'today-food-panel','${cur.foodZone}',this)">▸ 順路 10 選餐廳</button>` : ''}
+        ${cur.cafeZone && RESTAURANTS[cur.cafeZone] ? `<button type="button" class="link-ul accent" aria-expanded="false" aria-controls="today-cafe-panel" data-open-lbl="▾ 收合咖啡・甜點" data-close-lbl="▸ 順路咖啡・甜點" onclick="toggleFoodPanel(event,'today-cafe-panel','${cur.cafeZone}',this)">▸ 順路咖啡・甜點</button>` : ''}
         ${cur.officialUrl ? `<a class="link-ul" href="${cur.officialUrl}" target="_blank" rel="noopener">${cur.officialLabel || '官網'} ↗</a>` : ''}
         ${cur.extraUrl ? (cur.extraUrl === '#tax-guide' ? `<button type="button" class="link-ul accent" onclick="openTaxGuideTab()">${cur.extraLabel || '退稅指南'} ↗</button>` : `<a class="link-ul" href="${cur.extraUrl}" target="_blank" rel="noopener">${cur.extraLabel || '介紹'} ↗</a>`) : ''}
       </div>
@@ -2967,6 +2968,7 @@ document.querySelectorAll('#today-day-switch .tday-btn').forEach(btn => {
     if (activeTodayKey === btn.dataset.tkey) return;
     activeTodayKey = btn.dataset.tkey;
     renderTodayView(true);
+    revealSelectedDate(document.getElementById('view-today'));
   });
 });
 
@@ -3039,20 +3041,58 @@ document.getElementById('overview-days').innerHTML = CHAPTERS.map(ch => `
             <span class="ov-city-tag ${day.isConf ? 'conf' : ''}">${day.cityTag}</span>
           </div>
           <div class="day-card-copy">
-            <h3 class="ov-route"><a class="day-card-link" href="#${key}">${day.ovTitle} <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span></a></h3>
+            <h3 class="ov-route">
+              <a class="day-card-link" href="#${key}">
+                <span>${day.ovTitle}</span>
+                <span class="ov-route-action">時刻・地圖 <span aria-hidden="true">↗</span></span>
+              </a>
+            </h3>
             <p class="ov-short-route">${day.shortRoute}</p>
-            <p class="ov-spots">${day.spotsSummary}</p>
-            <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
           </div>
-          <div class="ov-foot">
-            <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
-            <div class="ov-key">${day.keyTime}</div>
-            <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
-          </div>
+          <details class="ov-day-details" open>
+            <summary>交通・天氣・重點</summary>
+            <div class="ov-detail-content">
+              <p class="ov-spots">${day.spotsSummary}</p>
+              <div class="gm-strip" aria-label="當日交通">${renderStrip(day.overviewTokens)}</div>
+              <div class="ov-foot">
+                <div class="ov-cost"><strong>${day.departLabel}</strong><span>${day.ridesLabel}</span></div>
+                <div class="ov-key">${day.keyTime}</div>
+                <div id="wx-ov-${key}" class="wx-inline">讀取天氣預報…</div>
+              </div>
+            </div>
+          </details>
         </article>`;
     }).join('')}
   </div>
 `).join('');
+
+const phoneLayout = window.matchMedia('(max-width: 860px)');
+function syncResponsiveDetails() {
+  document.querySelectorAll('.ov-day-details, .day-brief').forEach(details => {
+    details.open = !phoneLayout.matches;
+  });
+}
+phoneLayout.addEventListener('change', () => {
+  syncResponsiveDetails();
+  revealSelectedDate(document.querySelector('.view-panel.active'));
+  if (dailyViews.has(currentActiveView)) refreshVisibleDayMap(currentActiveView);
+});
+
+function revealSelectedDate(panel) {
+  if (!phoneLayout.matches) return;
+  const rail = panel?.querySelector('.today-day-switch, .daily-nav');
+  revealRailSelection(rail);
+}
+
+function revealRailSelection(rail) {
+  const selected = rail?.querySelector('[aria-pressed="true"], [aria-current="page"]');
+  if (!selected || !phoneLayout.matches) return;
+  const viewport = rail.getBoundingClientRect();
+  const item = selected.getBoundingClientRect();
+  if (item.left < viewport.left + 8 || item.right > viewport.right - 8) {
+    rail.scrollLeft += item.left - viewport.left - (viewport.width - item.width) / 2;
+  }
+}
 
 function distanceBetween(lat1, lon1, lat2, lon2) {
   const toRadians = Math.PI / 180;
@@ -3240,7 +3280,7 @@ function buildDayView(dayKey) {
               ${detailBtn}
               ${it.officialUrl ? `<a class="nav-ext" href="${it.officialUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.officialLabel || '官網'} ↗</a>` : ''}
               ${it.extraUrl ? (it.extraUrl === '#tax-guide' ? `<button type="button" class="nav-ext" style="color:var(--accent);border-color:var(--accent);" onclick="event.stopPropagation();openTaxGuideTab()">${it.extraLabel || '退稅指南'} ↗</button>` : `<a class="nav-ext" href="${it.extraUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.extraLabel || '介紹'} ↗</a>`) : ''}
-              <a class="nav-ext" href="${it.navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航 ↗</a>
+              <a class="nav-ext tl-navigation" href="${it.navUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航 ↗</a>
             </span>
           </div>
           <div class="log-bar" onclick="event.stopPropagation()">
@@ -3261,7 +3301,6 @@ function buildDayView(dayKey) {
   }).join('');
 
   const notesHtml = d.notes.map(n => `<p class="note-item">${n}</p>`).join('');
-  const isMobileInit = (typeof window !== 'undefined' && window.innerWidth <= 860);
 
   const dates = DAY_ORDER.map(id =>
     `<a href="#${id}" ${id === dayKey ? 'aria-current="page"' : ''}>
@@ -3277,15 +3316,18 @@ function buildDayView(dayKey) {
         <h1 class="display-h2">${d.title}</h1>
         <div class="focal-clock">${d.focalClock}</div>
         <div class="focal-sub">${d.focalSub}</div>
-        <div class="day-facts">
-          <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
-          <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
-          <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
-          <div class="fact-row"><span class="fact-k">當晚住宿</span><span class="fact-v"><button class="link-ul" onclick="openHotelTaxiCard('${dayHotel.key}')">${dayHotel.city}・${dayHotel.name.split(' ')[0]} ↗</button></span></div>
-        </div>
-        <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
-        <button class="mobile-map-toggle" aria-expanded="${!isMobileInit}" aria-controls="pane-${dayKey}" onclick="toggleMobileMap('${dayKey}')">
-          <span>${isMobileInit ? '展開互動地圖' : '收合互動地圖'}</span><span aria-hidden="true">⌄</span>
+        <details class="day-brief" open>
+          <summary>出發・住宿・天氣</summary>
+          <div class="day-facts">
+            <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
+            <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
+            <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
+            <div class="fact-row"><span class="fact-k">當晚住宿</span><span class="fact-v"><button class="link-ul" onclick="openHotelTaxiCard('${dayHotel.key}')">${dayHotel.city}・${dayHotel.name.split(' ')[0]} ↗</button></span></div>
+          </div>
+          <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
+        </details>
+        <button class="mobile-map-toggle" aria-expanded="false" aria-controls="pane-${dayKey}" onclick="toggleMobileMap('${dayKey}')">
+          <span>展開互動地圖</span><span aria-hidden="true">⌄</span>
         </button>
         <div class="zone-nav-label">地圖分區聚焦（同步跳轉時刻）</div>
         <div class="zone-list">${zonesHtml}</div>
@@ -3303,7 +3345,7 @@ function buildDayView(dayKey) {
         <div class="timeline">${itemsHtml}</div>
       </div>
 
-      <div class="col-right ${isMobileInit ? 'mobile-collapsed' : ''}" id="pane-${dayKey}">
+      <div class="col-right mobile-collapsed" id="pane-${dayKey}">
         <div class="map-toolbar">
           <div class="map-legend-inline">
             <span class="lg-key"><span class="lg-line lg-walk"></span>步行（實際道路）</span>
@@ -3328,6 +3370,7 @@ function buildDayView(dayKey) {
 }
 
 DAY_ORDER.forEach(buildDayView);
+syncResponsiveDetails();
 
 window.toggleStepDetail = function(ev, panelId, btn) {
   ev.stopPropagation();
@@ -3396,7 +3439,7 @@ window.focusDayItem = function(dayKey, idx) {
   const m = dayMarkers[dayKey] && dayMarkers[dayKey][idx];
   if (map && m) {
     const pane = document.getElementById(`pane-${dayKey}`);
-    if (pane && pane.classList.contains('mobile-collapsed')) {
+    if (phoneLayout.matches && pane.classList.contains('mobile-collapsed')) {
       toggleMobileMap(dayKey);
     }
     map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 14), { animate: !reduceMotion.matches, duration: 0.45 });
@@ -3594,6 +3637,7 @@ guideTabs.forEach(button => {
       pane.style.display = active ? '' : 'none';
       pane.classList.toggle('guide-pane-enter', active);
     });
+    if (button.dataset.sub === 'food-sub') revealRailSelection(document.getElementById('food-zone-tabs'));
   });
 });
 
@@ -3754,13 +3798,14 @@ function renderFoodHub() {
   if (!tabsEl || !bodyEl) return;
   const totalFavs = Object.values(foodFavs).filter(Boolean).length;
   tabsEl.innerHTML =
-    `<button type="button" class="food-ztab fav-tab ${activeFoodHubZone === '__fav__' ? 'active' : ''}" onclick="selectFoodHubZone('__fav__')">★ 我的想吃清單（${totalFavs}）</button>` +
+    `<button type="button" class="food-ztab fav-tab ${activeFoodHubZone === '__fav__' ? 'active' : ''}" aria-pressed="${activeFoodHubZone === '__fav__'}" onclick="selectFoodHubZone('__fav__')">★ 我的想吃清單（${totalFavs}）</button>` +
     FOOD_ZONE_ORDER.map(z => {
       const zObj = RESTAURANTS[z.key];
       if (!zObj) return '';
       const cnt = zObj.items.filter((_, i) => foodFavs[favId(z.key, i)]).length;
-      return `<button type="button" class="food-ztab ${activeFoodHubZone === z.key ? 'active' : ''}" onclick="selectFoodHubZone('${z.key}')">${z.short}${cnt ? ` ★${cnt}` : ''}</button>`;
+      return `<button type="button" class="food-ztab ${activeFoodHubZone === z.key ? 'active' : ''}" aria-pressed="${activeFoodHubZone === z.key}" onclick="selectFoodHubZone('${z.key}')">${z.short}${cnt ? ` ★${cnt}` : ''}</button>`;
     }).join('');
+  revealRailSelection(tabsEl);
 
   if (activeFoodHubZone === '__fav__') {
     const starred = [];
@@ -4079,6 +4124,18 @@ document.addEventListener('keydown', event => {
   }
 });
 
+function refreshVisibleDayMap(dayKey) {
+  const pane = document.getElementById(`pane-${dayKey}`);
+  if (phoneLayout.matches && pane.classList.contains('mobile-collapsed')) return;
+  initDayMap(dayKey);
+  const map = dayMaps[dayKey];
+  if (!map) return;
+  setTimeout(() => {
+    map.invalidateSize();
+    map.fitBounds(DAYS[dayKey].zones[0].bounds, { padding: [24, 24] });
+  }, 60);
+}
+
 function showView(viewId, moveFocus = false) {
   const panel = document.getElementById(`view-${viewId}`);
   if (!panel) return;
@@ -4111,21 +4168,13 @@ function showView(viewId, moveFocus = false) {
     initOverviewMap();
     if (overviewMap) setTimeout(() => overviewMap.invalidateSize(), 60);
   } else if (isDailyView) {
-    const pane = document.getElementById(`pane-${viewId}`);
-    if (!pane || !pane.classList.contains('mobile-collapsed')) {
-      initDayMap(viewId);
-      if (dayMaps[viewId]) {
-        setTimeout(() => {
-          dayMaps[viewId].invalidateSize();
-          dayMaps[viewId].fitBounds(DAYS[viewId].zones[0].bounds, { padding: [24, 24] });
-        }, 60);
-      }
-    }
+    refreshVisibleDayMap(viewId);
   } else if (viewId === 'today') {
     renderTodayView();
   } else if (viewId === 'prep') {
     renderRealLogSummary();
   }
+  revealSelectedDate(panel);
 }
 
 function viewFromHash() {
