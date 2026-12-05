@@ -390,6 +390,9 @@
 
 .today-topbar { align-items: end; padding-bottom: 11px; border-bottom-width: 2px; }
 .today-topbar .view-title { margin-bottom: 10px; }
+#today-status-right { display: flex; justify-content: flex-end; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; }
+.today-weather-glance { text-decoration: underline; text-underline-offset: 3px; }
+.phone-date-picker { display: none; }
 .today-day-switch, .daily-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 15px; }
 .tday-btn, .daily-nav a {
   display: inline-flex;
@@ -518,8 +521,11 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .upnext-row { grid-template-columns: 72px minmax(0, 1fr); }
 }
 
-.fact-link-short, .phone-label { display: none; }
+.fact-link-short, .phone-label, .trip-facts .trip-phone-weather { display: none; }
 .trip-facts .fact-link-full, .trip-facts .fact-link-short { color: inherit; }
+.guide-heading { margin-bottom: 14px; }
+.fx-status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -4px 0 10px; color: var(--muted); font-size: 11.5px; }
+.fx-status-row button { font-size: inherit; }
 .next-description { color: var(--muted); font-size: 13.5px; margin: 0; }
 
 .disclosure > summary {
@@ -719,10 +725,11 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   }
   .main-wrap { padding: 16px var(--phone-gutter-end) 32px var(--phone-gutter-start); }
   .section-head h2, .view-title { font-size: 22px; }
+  .desktop-copy { display: none; }
 
   .trip-masthead {
     display: block;
-    padding: 6px 0 12px;
+    padding: 4px 0 12px;
     border-bottom: 1px solid var(--rule-dark);
   }
   .trip-edition { margin-bottom: 4px; gap: 2px 6px; font-size: 13px; }
@@ -740,24 +747,18 @@ body:has(.show-overlay[open]) { overflow: hidden; }
     color: var(--muted);
     letter-spacing: 0;
   }
-  .cover-button {
-    background: none;
-    color: var(--accent);
-    gap: 8px;
-    padding: 0 10px 0 0;
-    margin-top: 3px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-  .cover-button:hover { background: none; color: var(--ink); }
+  .masthead-actions { display: none; }
   .trip-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 18px;
+    justify-content: space-between;
+    gap: 0 clamp(4px, 1.6vw, 7px);
     margin: 0 0 17px;
     border-bottom: 1px solid var(--rule);
   }
   .trip-facts > div, .trip-facts > div + div { padding: 0; border: 0; }
+  .trip-facts .trip-phone-weather { display: block; }
+  .trip-phone-weather a { color: var(--accent); }
   .trip-facts .trip-desktop-exchange { display: none; }
   .trip-facts dt, .fact-note, .trip-facts .fact-link-full { display: none; }
   .trip-facts dd { margin: 0; }
@@ -766,11 +767,16 @@ body:has(.show-overlay[open]) { overflow: hidden; }
     align-items: center;
     gap: 4px;
     min-height: 44px;
-    font-size: 13px;
+    font-size: clamp(12px, 3.35vw, 13px);
+    white-space: nowrap;
   }
+  .trip-facts a .fact-link-arrow { margin-inline-start: 0; }
   .fact-link-short { display: inline; }
   .overview-weather { font-size: 13px; }
   .weather-link, .weather-date-link { min-height: 44px; }
+  .weather-layout { gap: 17px; }
+  .weather-header { gap: 5px; }
+  .weather-table :is(th, td) { padding-block: 3px; }
   .overview-chapter { padding: 16px 0; }
   .ov-date { font-size: 19px; }
   .day-card-link { min-height: 28px; }
@@ -808,34 +814,44 @@ body:has(.show-overlay[open]) { overflow: hidden; }
 
   .today-topbar { display: block; padding-bottom: 9px; border-bottom-width: 1px; }
   .today-topbar .view-title { margin-bottom: 7px; }
-  #today-status-right { margin-top: 3px; }
-  .today-day-switch, .daily-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 6px;
-    overflow-x: auto;
-    padding: 4px 2px 5px;
+  #today-status-right { justify-content: space-between; align-items: center; min-height: 34px; }
+  .today-day-switch, .daily-nav { display: none; }
+  .phone-date-picker {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    margin-bottom: 12px;
+    border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-    scrollbar-width: thin;
-    scrollbar-color: var(--rule) transparent;
   }
-  .daily-nav { margin-bottom: 12px; }
-  .tday-btn, .daily-nav a {
-    display: flex;
-    flex: 0 0 auto;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0;
-    min-height: 50px;
-    padding: 4px 8px;
-    border-bottom: 2px solid transparent;
-    font-size: 13px;
-    line-height: 1.35;
-    white-space: nowrap;
+  #today-phone-dates .phone-date-picker { margin-bottom: 0; }
+  .phone-date-picker button { color: var(--accent); min-height: 44px; font-size: 23px; line-height: 1; }
+  .phone-date-picker button:disabled { color: var(--faint); opacity: .45; cursor: default; }
+  .phone-date-select { position: relative; border-inline: 1px solid var(--rule); }
+  .phone-date-select::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - 5px);
+    right: 13px;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+    pointer-events: none;
   }
-  .tday-btn.active, .daily-nav a[aria-current] { border-color: var(--accent); color: var(--accent); }
+  .phone-date-select select {
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 27px 5px 10px;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    background: transparent;
+    font: 700 16px/1.25 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
   .today-3col { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 13px; }
   .today-c1 {
     display: flex;
@@ -849,17 +865,22 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .next-title { font-size: clamp(20px, 5.4vw, 27px); line-height: 1.35; }
   .next-deadline { padding: 7px 0 0; margin: 4px 0 0; background: none; border-top: 1px solid var(--rule); }
   .next-description { font-size: 14px; line-height: 1.65; }
+  .next-primary { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 8px; }
+  .next-primary > :is(a, button) { width: 100%; text-align: center; justify-content: center; }
   .next-secondary .link-ul { padding: 0 2px; }
   .next-maps-label { display: none; }
-  .upnext-row { grid-template-columns: minmax(66px, 24%) minmax(0, 1fr); padding-block: 12px; }
+  .upnext-row { grid-template-columns: minmax(84px, 24%) minmax(0, 1fr); padding-block: 12px; }
+  .upnext-time { white-space: nowrap; }
   .upnext-meta { line-height: 1.6; }
 
   .day-3col { gap: 12px; }
   .col-left, .col-right { width: 100%; min-width: 0; }
   .day-kicker { display: none; }
-  .col-left .display-h2 { font-size: 22px; line-height: 1.35; }
-  .col-left .focal-clock { margin: 7px 0 4px; font-size: 33px; }
-  .col-left .focal-sub { margin-bottom: 8px; }
+  .col-left .display-h2 { font-size: clamp(20px, 5.5vw, 26px); line-height: 1.35; }
+  .day-focal { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 10px; margin-top: 8px; }
+  .col-left .focal-clock { margin: 0; font-size: 27px; }
+  .col-left .focal-sub { margin: 0; }
+  .day-brief .day-heading-context { display: block; margin: 3px 0 6px; font-size: 14px; font-weight: 700; }
   .day-brief { margin: 10px 0 0; border-top: 1px solid var(--rule); }
   .day-brief > summary { justify-content: space-between; padding: 0 2px; }
   .day-facts { margin-block: 8px 7px; }
@@ -941,6 +962,9 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   }
   .phone-tab-row button.active { color: var(--accent); }
   .section-nav button { color: var(--accent); font-weight: 700; }
+  #view-booking .section-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  :is(#transit-day-filters, #guide-sub-tabs).phone-tab-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  :is(#transit-day-filters, #guide-sub-tabs) button { padding-inline: 2px; }
   #view-booking .spread-title { border-color: var(--rule); }
   #view-booking .spread-3col + .kicker { margin-top: 20px !important; }
 
@@ -974,7 +998,10 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .st-btn { padding-inline: 6px; }
   .fare-toggle { gap: 0 16px; }
   #view-guide .link-ul { white-space: normal; overflow-wrap: anywhere; }
-  #sub-tools-sub .quick-jpy { gap: 4px 10px; }
+  .fx-status-row { margin-top: 0; }
+  .fx-status-row button { min-height: 44px; }
+  .conv-rate-input, .add-check-input { font-size: 16px; }
+  #sub-tools-sub .quick-jpy { display: grid; grid-template-columns: repeat(auto-fit, minmax(51px, 1fr)); gap: 4px; }
   #sub-tools-sub .quick-jpy button { min-height: 44px; min-width: 44px; }
 
   #view-transit .transit-3col { gap: 0; }

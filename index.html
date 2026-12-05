@@ -502,9 +502,9 @@
   .prep-col-title { font-size: calc(max(14.5px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; }
   .prep-progress-big { font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1.05; margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
   .check-row { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--rule); cursor: pointer; align-items: start; }
-  .check-box { width: 17px; height: 17px; margin-top: 3px; border: 1.5px solid var(--rule-dark); display: inline-flex; align-items: center; justify-content: center; font-size: calc(max(11px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; color: #fff; }
-  .check-row.done .check-box { background: var(--accent); border-color: var(--accent); }
-  .check-row.done .check-title { text-decoration: line-through; color: var(--faint); }
+  .check-box { width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--accent); }
+  .check-box:checked + .check-copy .check-title { text-decoration: line-through; color: var(--faint); }
+  .check-title, .check-desc { display: block; }
   .check-title { font-size: calc(max(14px, var(--fs-min, 0px)) * var(--fs-scale, 1)); font-weight: 700; }
   .check-desc { font-size: calc(max(12.5px, var(--fs-min, 0px)) * var(--fs-scale, 1)); color: var(--muted); margin-top: 3px; }
   .add-check-form { display: flex; gap: 10px; margin-top: 14px; }
@@ -577,7 +577,7 @@
     .dec-cell { break-inside: avoid; }
   }
 </style>
-<link rel="stylesheet" href="./travel-ui.css?v=28">
+<link rel="stylesheet" href="./travel-ui.css?v=29">
 </head>
 <body>
 
@@ -613,6 +613,7 @@
       <div>
         <h1 class="view-title">今日行程</h1>
         <div class="today-day-switch" id="today-day-switch" role="group" aria-label="選擇行程日期"></div>
+        <div id="today-phone-dates"></div>
       </div>
       <div style="font-size:12.5px;color:var(--muted);" id="today-status-right" aria-live="polite"></div>
     </div>
@@ -632,6 +633,10 @@
       </div>
     </div>
     <dl class="trip-facts" aria-label="航班住宿、報告與交通">
+      <div class="trip-phone-weather">
+        <dt>天氣</dt>
+        <dd><a href="#weather">九日天氣 <span aria-hidden="true">→</span></a></dd>
+      </div>
       <div class="trip-hotel">
         <dt>航班與三地住宿</dt>
         <dd><a href="#booking"><span class="fact-link-full"><span class="heading-unit">去 12/13 08:20 JX1834（桃園→神戶）</span> <span class="heading-unit">回 12/21 12:20 JX821（關西→桃園）</span></span><span class="fact-link-short">航班住宿</span><span class="fact-link-arrow" aria-hidden="true">&#8288;↗</span></a><span class="fact-note">12/13 11:45 抵神戶 T2・12/21 14:40 抵桃園 T1｜BRENZA（3晚）→ Hotel It（2晚）→ Tabist（3晚）</span></dd>
@@ -1073,8 +1078,8 @@
 
   <!-- ==================== VIEW: GUIDE & TOOLS ==================== -->
   <section id="view-guide" class="view-panel">
-    <div class="kicker">現場助手 ＆ 實戰指南</div>
-    <h1 class="display-h1" style="margin-bottom:14px;">日圓換匯、日文卡與旅行指南</h1>
+    <div class="kicker desktop-copy">現場助手 ＆ 實戰指南</div>
+    <h1 class="display-h1 guide-heading"><span class="desktop-copy">日圓換匯、日文卡與旅行指南</span><span class="phone-label">旅行工具</span></h1>
     <div class="inline-tabs phone-tab-row" id="guide-sub-tabs" role="group" aria-label="旅行工具">
       <button type="button" class="inline-tab active" data-sub="tools-sub" aria-pressed="true"><span class="desktop-label">日圓換匯・雨天備案</span><span class="phone-label">換匯</span></button>
       <button type="button" class="inline-tab" data-sub="food-sub" aria-pressed="false"><span class="desktop-label">順路美食與咖啡甜點</span><span class="phone-label">美食</span></button>
@@ -1089,11 +1094,11 @@
         <h2 class="spread-title" id="exchange-title" tabindex="-1">日圓 ⇄ 台幣換算</h2>
         <div class="ed-block">
           <div class="conv-rate-row">
-            <label for="fx-rate">1 JPY = <input id="fx-rate" class="conv-rate-input" type="number" step="0.0001" value="0.2055"> TWD</label>
+            <label for="fx-rate">1 JPY = <input id="fx-rate" class="conv-rate-input" type="number" inputmode="decimal" step="0.0001" value="0.2055"> TWD</label>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin:-4px 0 10px;">
+          <div class="fx-status-row">
             <span id="fx-status">讀取即時匯率…</span>
-            <button type="button" class="link-ul" style="font-size:11.5px;" onclick="fetchLiveFx(true)">更新匯率 ↻</button>
+            <button type="button" class="link-ul" onclick="fetchLiveFx(true)">更新匯率 ↻</button>
           </div>
           <div class="conv-grid">
             <div>
@@ -1114,9 +1119,9 @@
             <button class="quick-btn" onclick="setJpy(10000)">¥10,000</button>
           </div>
           <div class="tax-note">
-            <strong>2026/11/1 起日本免稅新制（先付含稅、出境退稅）</strong><br>
+            <strong>2026/11/1 起日本免稅新制<span class="heading-unit">（先付含稅、出境退稅）</span></strong><br>
             同一免稅店同日合計達<strong>未稅 ¥5,000</strong>（10% 含稅 ¥5,500）即可適用；新制<strong>取消消耗品密封袋與 50 萬上限</strong>，但改為<strong>店內先付含稅價 → 線上平台登記 → 12/21 關西機場 T1 4F 先海關確認再託運行李</strong>。<br>
-            <button type="button" class="link-ul accent" style="margin-top:6px;" onclick="openTaxGuideTab()">看 J-TaxRefund・JPrefund・KIX 完整退稅流程 →</button>
+            <button type="button" class="link-ul accent" style="margin-top:6px;" onclick="openTaxGuideTab()"><span class="desktop-copy">看 J-TaxRefund・JPrefund・KIX 完整退稅流程</span><span class="phone-label">查看完整退稅流程</span> →</button>
           </div>
         </div>
         <div class="ed-block">
@@ -1386,7 +1391,7 @@
         </div>
         <div id="checklist-container"></div>
         <form id="add-check-form" class="add-check-form">
-          <input id="add-check-input" class="add-check-input" type="text" placeholder="新增待辦或攜帶物品（如：簡報筆、轉接頭、暖暖包）…">
+          <input id="add-check-input" class="add-check-input" type="text" aria-label="新增待辦或攜帶物品" placeholder="新增待辦或攜帶物品">
           <button class="add-check-btn" type="submit">＋ 新增</button>
         </form>
       </div>
@@ -1531,8 +1536,10 @@ function renderStrip(tokens, sep = 'chev') {
 
 const headingUnits = [
   String.raw`(?:桃園|神戶|關西)(?:機場)?\s*T[12](?:\s*[（(](?:\d{1,2}:\d{2}|[A-Z]{2}\d{3,4})[）)])?`,
-  String.raw`\b(?:BRENZA HOTEL|Tabist Kiki Hotel|Hotel It|Port Liner|Haruka \d+|IEEE AIoT(?: 2026)?|[A-Z]{2}\d{3,4})\b`,
-  String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s+JR 快速)?`,
+  String.raw`星宇航空\s+[A-Z]{2}\d{3,4}|稻荷\s*\d+\s*號月台`,
+  String.raw`\b(?:BRENZA HOTEL|Tabist Kiki Hotel|Hotel It|Port Liner|WEST QR Haruka|Haruka \d+|IEEE AIoT(?: 2026)?|[A-Z]{2}\d{3,4})\b`,
+  String.raw`[（(]\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?[）)]`,
+  String.raw`\d{1,2}:\d{2}(?:\s*[–～／/]\s*\d{1,2}:\d{2})?(?:\s*(?:結束|入住)|\s+JR 快速)?`,
   String.raw`\d{1,2}/\d{1,2}|[¥￥]\s*\d[\d,]*`,
   String.raw`搭\s*\d+\s*站`,
   '落地三宮|先入住換裝|入住換裝|寄行李|早點補眠|傍晚直攻|傍晚|摩耶山夜景|摩耶山|百萬夜景|大阪新町|難波八阪|大阪夜景|獅子殿|御堂筋北段|梅田夜景|奈良公園|順走一圈|走回祇園|京都車站|近鐵奈良站',
@@ -3059,11 +3066,28 @@ const tripDateKeys = {
 const currentTripDay = tripDateKeys[japanDateFormat.format(new Date())];
 let activeTodayKey = currentTripDay || 'd1213';
 
-// Render 9-day switcher buttons
+function phoneDatePicker(view, selected) {
+  const index = DAY_ORDER.indexOf(selected);
+  const options = DAY_ORDER.map(key => {
+    const day = DAYS[key];
+    return `<option value="${key}" ${key === selected ? 'selected' : ''}>${day.date} ・ ${day.shortLabel}</option>`;
+  }).join('');
+  return `
+    <div class="phone-date-picker" data-phone-date="${view}" role="group" aria-label="切換日期">
+      <button type="button" data-date-step="-1" aria-label="前一天" ${index === 0 ? 'disabled' : ''}><span aria-hidden="true">‹</span></button>
+      <div class="phone-date-select">
+        <select aria-label="選擇行程日期">${options}</select>
+      </div>
+      <button type="button" data-date-step="1" aria-label="後一天" ${index === DAY_ORDER.length - 1 ? 'disabled' : ''}><span aria-hidden="true">›</span></button>
+    </div>`;
+}
+
 document.getElementById('today-day-switch').innerHTML = DAY_ORDER.map(k => {
   const d = DAYS[k];
   return `<button class="tday-btn ${k === activeTodayKey ? 'active' : ''}" data-tkey="${k}"><strong>${d.date}</strong><span>${d.shortLabel}</span></button>`;
 }).join('');
+document.getElementById('today-phone-dates').innerHTML = phoneDatePicker('today', activeTodayKey);
+const todayPhoneDates = document.querySelector('#today-phone-dates .phone-date-picker');
 
 function getActiveHotel() {
   const activeDay = DAYS[activeTodayKey] || DAYS[lastDailyView] || DAYS.d1213;
@@ -3076,6 +3100,10 @@ function renderTodayView(animateNext = false) {
     b.classList.toggle('active', active);
     b.setAttribute('aria-pressed', String(active));
   });
+  const dayIndex = DAY_ORDER.indexOf(activeTodayKey);
+  todayPhoneDates.querySelector('select').value = activeTodayKey;
+  todayPhoneDates.querySelector('[data-date-step="-1"]').disabled = dayIndex === 0;
+  todayPhoneDates.querySelector('[data-date-step="1"]').disabled = dayIndex === DAY_ORDER.length - 1;
   const d = DAYS[activeTodayKey];
   const dayHotel = HOTELS[d.hotelKey] || HOTELS.kyoto;
   const wx = formatDayWeather(weatherState[activeTodayKey]);
@@ -3088,9 +3116,13 @@ function renderTodayView(animateNext = false) {
   const cur = d.items[nextIdx];
   const upcoming = d.items.slice(nextIdx + 1, nextIdx + 4);
 
-  const weatherLabel = ['live', 'partial'].includes(weatherState[activeTodayKey].state) ? `${wx.tempShort} · ${wx.statusTag}` : wx.statusTag;
+  const dayWeather = weatherState[activeTodayKey];
+  const weatherLabel = ['live', 'partial'].includes(dayWeather.state)
+    ? [weatherConditionLabel(dayWeather.code), wx.tempShort].filter(Boolean).join(' ')
+    : wx.statusTag;
   document.getElementById('today-status-right').innerHTML =
-    `已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''} · ${weatherLabel}`;
+    `<span>已完成 <strong>${doneCount}</strong> / ${d.items.length}${skipCount ? `（略過 ${skipCount}）` : ''}</span>
+     <a class="today-weather-glance" href="#weather" aria-label="九日天氣，${wmoText(dayWeather.code)} ${wx.tempShort}">${weatherLabel}</a>`;
 
   const stripHtml = cur.tokens ? `<div class="gm-strip" style="margin:10px 0;">${renderStrip(cur.tokens)}</div>` : '';
   const curLog = getStopLog(cur.id);
@@ -3103,11 +3135,11 @@ function renderTodayView(animateNext = false) {
       <span class="upnext-title">${renderHeading(it.title)}</span>
       <span class="upnext-meta">${it.latest || it.meta}</span>
     </button>
-  `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程，辛苦了！需要回飯店可點右下角或底部「回飯店」。</p>`;
+  `).join('') : `<p style="font-size:13px;color:var(--muted);">已到本日最後一段行程。${d.noStay ? '' : '需要回飯店可點底部「回飯店」。'}</p>`;
 
   document.getElementById('today-body').innerHTML = `
     <div class="today-c1${animateNext ? ' next-updated' : ''}">
-      <div class="kicker">${allDone ? '本日已全部記錄' : `${d.date} ${d.city} · 下一站（第 ${nextIdx + 1} 段）`}</div>
+      <div class="kicker">${allDone ? '本日已全部記錄' : `<span class="desktop-copy">${d.date} ${d.city} · </span>下一站（第 ${nextIdx + 1} 段）`}</div>
       <div class="next-time-big">${cur.time}</div>
       <h2 class="next-title" tabindex="-1">${renderHeading(cur.title)}</h2>
       ${stripHtml}
@@ -3150,8 +3182,13 @@ function renderTodayView(animateNext = false) {
 
     <div class="today-c3 offline-pocket">
       <div style="padding-bottom:10px;border-bottom:1px solid var(--rule-dark);margin-bottom:10px;">
-        <strong style="font-size:13.5px;color:var(--ink);">當日住宿 ＆ 離線口袋資料</strong>
+        <strong style="font-size:13.5px;color:var(--ink);">${d.noStay ? '回程航班與離線資料' : '當日住宿 ＆ 離線口袋資料'}</strong>
       </div>
+      ${d.noStay ? `
+      <div><strong>星宇 JX821｜12:20 關西機場 T1 起飛</strong></div>
+      <div>14:40 抵桃園 T1（台灣時間）</div>
+      <a class="weather-link" href="#booking">航班資訊 <span aria-hidden="true">→</span></a>
+      ` : `
       <div><strong>${dayHotel.city}住宿（${dayHotel.nights}）</strong></div>
       <div class="offline-jp-addr">${dayHotel.jpName}<br>${dayHotel.jpAddr}</div>
       <div style="font-size:12.2px;margin-bottom:8px;">
@@ -3165,6 +3202,7 @@ function renderTodayView(animateNext = false) {
         <a class="link-ul" href="${dayHotel.url}" target="_blank" rel="noopener">地圖／官網 ↗</a>
         <button class="link-ul" onclick="openQuickPhraseTab()">全部日文卡 →</button>
       </div>
+      `}
       <hr class="rule-hair">
       <div><strong>本日備用班次速查（離線可用）</strong></div>
       <p style="margin:5px 0 10px;font-size:12.2px;line-height:1.58;">${d.offlineBackups}</p>
@@ -3173,13 +3211,14 @@ function renderTodayView(animateNext = false) {
   `;
 }
 
+function chooseTodayDate(key) {
+  if (activeTodayKey === key) return;
+  activeTodayKey = key;
+  renderTodayView(true);
+}
+
 document.querySelectorAll('#today-day-switch .tday-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (activeTodayKey === btn.dataset.tkey) return;
-    activeTodayKey = btn.dataset.tkey;
-    renderTodayView(true);
-    revealSelectedDate(document.getElementById('view-today'));
-  });
+  btn.addEventListener('click', () => chooseTodayDate(btn.dataset.tkey));
 });
 
 window.jumpToDayStop = function(dayKey, itemId) {
@@ -3287,15 +3326,8 @@ function syncTransitDetails() {
 syncTransitDetails();
 compactTransitLayout.addEventListener('change', syncTransitDetails);
 phoneLayout.addEventListener('change', () => {
-  revealSelectedDate(document.querySelector('.view-panel.active'));
   if (dailyViews.has(currentActiveView)) refreshVisibleDayMap(currentActiveView);
 });
-
-function revealSelectedDate(panel) {
-  if (!phoneLayout.matches) return;
-  const rail = panel?.querySelector('.today-day-switch, .daily-nav');
-  revealRailSelection(rail);
-}
 
 function revealRailSelection(rail) {
   const selected = rail?.querySelector('[aria-pressed="true"], [aria-current="page"]');
@@ -3523,14 +3555,18 @@ function buildDayView(dayKey) {
 
   container.innerHTML = `
     <nav class="daily-nav" aria-label="切換九日行程">${dates}</nav>
+    ${phoneDatePicker('daily', dayKey)}
     <div class="day-3col">
       <aside class="col-left">
         <div class="kicker day-kicker"><time datetime="${d.iso}">${d.date}</time> · ${d.weekday}</div>
-        <h1 class="display-h2">${renderHeading(d.title)}</h1>
-        <div class="focal-clock">${d.focalClock}</div>
-        <div class="focal-sub">${renderHeading(d.focalSub)}</div>
+        <h1 class="display-h2"><span class="desktop-copy">${renderHeading(d.title)}</span><span class="phone-label">${renderHeading(d.ovTitle)}</span></h1>
+        <div class="day-focal">
+          <div class="focal-clock">${d.focalClock}</div>
+          <div class="focal-sub">${renderHeading(d.focalSub)}</div>
+        </div>
         <details class="disclosure day-brief">
-          <summary>出發・住宿・天氣</summary>
+          <summary>${d.noStay ? '出發・回程・天氣' : '出發・住宿・天氣'}</summary>
+          <p class="phone-label day-heading-context">${renderHeading(d.title)}</p>
           <p class="day-route-context">${d.kicker}</p>
           <div class="day-facts">
             <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
@@ -4249,24 +4285,36 @@ function saveChecklist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist)); } catch (e) {}
 }
 
-function renderChecklist() {
+const checklistContainer = document.getElementById('checklist-container');
+
+function renderChecklistProgress() {
   const doneCount = checklist.filter(x => x.done).length;
   document.getElementById('prep-progress-big').textContent = `${doneCount} / ${checklist.length}`;
-  document.getElementById('checklist-container').innerHTML = checklist.map((item, idx) => `
-    <div class="check-row ${item.done ? 'done' : ''}" onclick="toggleCheck(${idx})">
-      <span class="check-box">${item.done ? '✓' : ''}</span>
-      <div>
-        <div class="check-title">${item.title}</div>
-        ${item.desc ? `<div class="check-desc">${item.desc}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
 }
-window.toggleCheck = function(idx) {
-  checklist[idx].done = !checklist[idx].done;
+
+function renderChecklist() {
+  renderChecklistProgress();
+  checklistContainer.replaceChildren(...checklist.map((item, index) => {
+    const row = document.createElement('label');
+    row.className = 'check-row';
+    row.innerHTML = '<input class="check-box" type="checkbox"><span class="check-copy"><span class="check-title"></span><span class="check-desc"></span></span>';
+    const box = row.querySelector('input');
+    box.dataset.checkIndex = index;
+    box.checked = item.done;
+    row.querySelector('.check-title').textContent = item.title;
+    const description = row.querySelector('.check-desc');
+    if (item.desc) description.textContent = item.desc;
+    else description.remove();
+    return row;
+  }));
+}
+checklistContainer.addEventListener('change', event => {
+  const box = event.target.closest('[data-check-index]');
+  if (!box) return;
+  checklist[Number(box.dataset.checkIndex)].done = box.checked;
   saveChecklist();
-  renderChecklist();
-};
+  renderChecklistProgress();
+});
 document.getElementById('add-check-form').addEventListener('submit', e => {
   e.preventDefault();
   const inp = document.getElementById('add-check-input');
@@ -4357,6 +4405,11 @@ function setMenu(open) {
 }
 
 menuToggle.addEventListener('click', () => setMenu(!siteMenu.classList.contains('is-open')));
+document.addEventListener('click', event => {
+  if (siteMenu.classList.contains('is-open') && !siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+    setMenu(false);
+  }
+});
 document.querySelectorAll('[data-section-jump]').forEach(button => {
   button.addEventListener('click', () => {
     const target = document.getElementById(button.dataset.sectionJump);
@@ -4424,7 +4477,6 @@ function showView(viewId, moveFocus = false) {
   } else if (viewId === 'prep') {
     renderRealLogSummary();
   }
-  revealSelectedDate(panel);
 }
 
 function viewFromHash() {
@@ -4437,6 +4489,30 @@ window.switchView = function(viewId) {
   if (location.hash !== `#${viewId}`) history.pushState(null, '', `#${viewId}`);
   showView(viewId);
 };
+
+function choosePhoneDate(picker, key, focusSelector = 'select') {
+  if (picker.dataset.phoneDate === 'today') {
+    chooseTodayDate(key);
+  } else {
+    switchView(key);
+    picker = document.querySelector(`#view-${key} .phone-date-picker`);
+  }
+  const control = picker.querySelector(focusSelector);
+  (control.disabled ? picker.querySelector('select') : control).focus({ preventScroll: true });
+}
+
+document.addEventListener('change', event => {
+  const select = event.target.closest('[data-phone-date] select');
+  if (select) choosePhoneDate(select.closest('[data-phone-date]'), select.value);
+});
+document.addEventListener('click', event => {
+  const step = event.target.closest('[data-date-step]');
+  if (!step) return;
+  const picker = step.closest('[data-phone-date]');
+  const index = DAY_ORDER.indexOf(picker.querySelector('select').value);
+  const key = DAY_ORDER[index + Number(step.dataset.dateStep)];
+  if (key) choosePhoneDate(picker, key, `[data-date-step="${step.dataset.dateStep}"]`);
+});
 
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
