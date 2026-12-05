@@ -553,13 +553,19 @@ body:has(.show-overlay[open]) { overflow: hidden; }
   .tl-meta-line { gap: 3px; }
   .tl-meta-line > :first-child { flex: 1 1 100%; }
   .tl-actions { gap: 4px 8px; }
-  .tl-actions > :is(.detail-toggle, .nav-ext) { display: inline-flex; align-items: center; min-height: 44px; }
-  .tl-actions .tl-navigation {
-    color: var(--accent);
-    border: 0;
+  .tl-actions > :is(.detail-toggle, .food-toggle, .nav-ext) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0;
+    border-bottom: 0;
+    line-height: 1.4;
+  }
+  .tl-actions > .nav-ext {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  .tl-actions .tl-navigation { color: var(--accent); }
   .log-bar { gap: 4px 8px; }
   .log-input { font-size: 16px; }
 
