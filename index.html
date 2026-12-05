@@ -1457,6 +1457,7 @@ const HOTELS = {
   kobe: {
     key: 'kobe', city: '神戶', nights: '12/13–12/16・3 晚',
     name: 'BRENZA HOTEL（布倫扎酒店）',
+    shortName: 'BRENZA',
     jpName: 'BRENZA HOTEL（ブレンザホテル）',
     jpAddr: '〒651-0096 兵庫県神戸市中央区雲井通6-1-1',
     taxiJp: '三宮の「ブレンザホテル（BRENZA HOTEL）」（中央区雲井通6-1-1）までお願いします。',
@@ -1471,6 +1472,7 @@ const HOTELS = {
   osaka: {
     key: 'osaka', city: '大阪', nights: '12/16–12/18・2 晚',
     name: 'Hotel It Osaka Shinmachi',
+    shortName: 'Hotel It',
     jpName: 'hotel it. osaka shinmachi（ホテル イット 大阪新町）',
     jpAddr: '〒550-0013 大阪府大阪市西区新町4-6-20',
     taxiJp: '西区新町の「ホテル イット 大阪新町（hotel it.）」（大阪市西区新町4-6-20）までお願いします。',
@@ -1485,6 +1487,7 @@ const HOTELS = {
   kyoto: {
     key: 'kyoto', city: '京都', nights: '12/18–12/21・3 晚',
     name: 'Tabist Kiki Hotel Kyoto Sanjo Takakura',
+    shortName: 'Tabist Kiki',
     jpName: 'Tabist kiki HOTEL KYOTO Sanjo Takakura',
     jpAddr: '〒604-8183 京都府京都市中京区東片町618',
     taxiJp: '三条高倉の「Tabist Kiki Hotel Kyoto Sanjo Takakura」（中京区東片町618）までお願いします。',
@@ -2445,7 +2448,7 @@ const DAYS = {
   },
 
   d1221: {
-    id: 'd1221', date: '12/21', shortLabel: '返台', iso: '2026-12-21', city: '京都', hotelKey: 'kyoto', weekday: '週一・關西機場',
+    id: 'd1221', date: '12/21', shortLabel: '返台', iso: '2026-12-21', city: '京都', hotelKey: 'kyoto', noStay: true, weekday: '週一・關西機場',
     ovTitle: '京都 → Haruka → 關西機場返台', cityTag: '回程返台',
     kicker: '12/21（一）・京都退房 → JR Haruka → 關西機場 KIX T1 → 桃園（JX821）',
     title: '搭 07:48 Haruka 9（7 號月台！）直達關西機場，從容報到退稅',
@@ -3533,7 +3536,9 @@ function buildDayView(dayKey) {
             <div class="fact-row"><span class="fact-k">出發</span><span class="fact-v">${d.departLabel}</span></div>
             <div class="fact-row"><span class="fact-k">交通</span><span class="fact-v">${d.ridesLabel}</span></div>
             <div class="fact-row"><span class="fact-k">關鍵</span><span class="fact-v accent">${d.keyTime}</span></div>
-            <div class="fact-row"><span class="fact-k">當晚住宿</span><span class="fact-v"><button class="link-ul" onclick="openHotelTaxiCard('${dayHotel.key}')">${dayHotel.city}・${dayHotel.name.split(' ')[0]} ↗</button></span></div>
+            ${d.noStay
+              ? `<div class="fact-row"><span class="fact-k">當晚</span><span class="fact-v">返台・14:40 抵桃園 T1</span></div>`
+              : `<div class="fact-row"><span class="fact-k">當晚住宿</span><span class="fact-v"><button class="link-ul" onclick="openHotelTaxiCard('${dayHotel.key}')">${dayHotel.city}・${dayHotel.shortName} ↗</button></span></div>`}
           </div>
           <div id="wx-rail-${dayKey}" class="wx-rail">讀取天氣狀態…</div>
         </details>
