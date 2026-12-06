@@ -1,1 +1,30 @@
-/* view-day.css — the daily route page is laid out by the kit (css/kit.css); nothing page-specific is left. */
+/* The expanded stop uses the body text rhythm for its copy and controls. */
+.page.route .rail-more .stop-b {
+  gap: var(--s2);
+  font-size: var(--fs-text);
+  line-height: 1.5;
+}
+
+.stop-copy,
+.stop-advice {
+  display: grid;
+  max-width: 30em;
+}
+
+.stop-copy { gap: var(--s2); }
+.stop-advice { gap: var(--s1); }
+
+.stop-copy > .cap,
+.page.route .rail-more .stop-b > :is(.links, p.cap) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.stop-advice h4 {
+  font: inherit;
+  font-weight: 700;
+}
+
+.page.route .rail-more .stop-b > :is(.links, .toggles) {
+  column-gap: var(--s3);
+}
