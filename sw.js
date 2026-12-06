@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kyoto-nara-2026-v41';
+const CACHE_NAME = 'kyoto-nara-2026-v42';
 const RUNTIME_CACHE = 'kyoto-nara-runtime-v1';
 
 const CORE_ASSETS = [

@@ -15,7 +15,7 @@
 .stop-advice { gap: var(--s1); }
 
 .stop-copy > .cap,
-.page.route .rail-more .stop-b > :is(.links, p.cap) {
+.page.route .rail-more .stop-b > .links {
   font-size: inherit;
   line-height: inherit;
 }
@@ -25,6 +25,6 @@
   font-weight: 700;
 }
 
-.page.route .rail-more .stop-b > :is(.links, .toggles) {
+.page.route .rail-more .stop-b > .links {
   column-gap: var(--s3);
 }
