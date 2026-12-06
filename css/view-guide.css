@@ -1,2 +1,49 @@
-/* view-guide.css — intentionally empty. The 指南・工具 page (five tabs) is assembled only from the layout kit
-   (css/kit.css + kit.js, K.*); it has no page-specific layout rules. */
+.food-select {
+  display: grid;
+  grid-template-areas: "label" "control";
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.food-select > .cap { grid-area: label; }
+
+.food-select select {
+  grid-area: control;
+  appearance: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding-inline-end: var(--air);
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  font-size: max(16px, var(--fs-text));
+  text-overflow: ellipsis;
+}
+
+.food-select::after {
+  content: "";
+  grid-area: control;
+  place-self: center end;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline-end: var(--s1);
+  border-inline-end: 1.5px solid var(--ink);
+  border-block-end: 1.5px solid var(--ink);
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.food-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s2);
+}
+
+.food-search > .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  white-space: nowrap;
+}
