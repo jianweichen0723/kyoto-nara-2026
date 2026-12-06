@@ -1,3 +1,12 @@
+.food-heading {
+  display: grid;
+  gap: var(--air);
+}
+
+@media (min-width: 861px) {
+  .food-heading { gap: var(--s1); }
+}
+
 .food-select {
   display: grid;
   grid-template-areas: "label" "control";
