@@ -1,6 +1,11 @@
 /* The expanded stop uses the body text rhythm for its copy and controls. */
+.page.route .rail-b > .rail-more[open] > summary {
+  min-height: calc(var(--tap) - var(--s2));
+}
+
 .page.route .rail-more .stop-b {
-  gap: var(--s2);
+  gap: var(--s1);
+  padding-block: 0 var(--s2);
   font-size: var(--fs-text);
   line-height: 1.5;
 }
@@ -8,11 +13,9 @@
 .stop-copy,
 .stop-advice {
   display: grid;
+  gap: var(--s1);
   max-width: 30em;
 }
-
-.stop-copy { gap: var(--s2); }
-.stop-advice { gap: var(--s1); }
 
 .stop-copy > .cap,
 .page.route .rail-more .stop-b > .links {
@@ -26,5 +29,5 @@
 }
 
 .page.route .rail-more .stop-b > .links {
-  column-gap: var(--s3);
+  column-gap: var(--s2);
 }

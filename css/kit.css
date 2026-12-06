@@ -448,10 +448,10 @@ details.more > summary span { text-decoration: underline 1px var(--rule); text-u
     justify-content: space-between;
     gap: var(--s2);
     padding-block: var(--s2);
-    border-top: 1px solid var(--rule);
     font-size: var(--fs-text);
     font-weight: 600;
   }
+  details:is(.more, .fold):not(.rail-more, [data-food]) > summary { border-top: 1px solid var(--rule); }
   details:is(.more, .fold):not(.rail-more) > summary span { text-decoration: none; }
   details:is(.more, .fold):not(.rail-more) > summary::after {
     content: "";
