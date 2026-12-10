@@ -59,7 +59,7 @@
       <a data-view="decision" href="#decision">行前決策</a>
       <a data-view="transit" href="#transit">交通</a>
       <a data-view="guide" href="#guide">指南</a>
-      <a data-view="prep" href="#prep">清單</a>
+      <a data-view="prep" href="#prep">行前確認</a>
     </nav>
   </header>
   <div id="trip-line"></div>
@@ -114,7 +114,7 @@
   </section>
 
   <!-- ==================== VIEW: PREP & REAL TRIP LOGS ==================== -->
-  <section id="view-prep" class="view-panel" aria-label="清單・實走">
+  <section id="view-prep" class="view-panel" aria-label="行前確認・實走">
     <div id="prep-body"></div>
   </section>
 
@@ -2061,6 +2061,11 @@ const DEFAULT_CHECKS = [
   { id:'c_talk', title:'備妥 IEEE AIoT 2026（12/16 08:30 AIoT-15）簡報雙備份與轉接頭', desc:'PPTX + PDF 存隨身碟與筆電；12/14 下午先順路勘察 2F Sumire 場地。', done:false },
   { id:'c_tax', title:'出發前先在台灣註冊 J-TaxRefund 與 JPrefund 並備好英文地址', desc:'先綁好收款卡免漫遊收不到簡訊 OTP；J-TaxRefund 的「登入 ID」會寄到 Email 務必存下！買完立刻拍 QR 與序號；12/21 KIX 務必先海關確認再託運。', done:false },
   { id:'c_flight', title:'12/11 起飛前 48 小時辦星宇 JX1834 網路報到（12/19 辦回程 JX821）', desc:'同時留意三間飯店免費取消期限：神戶 12/11、大阪 12/14、京都 12/16（日本時間 23:59）。', done:false },
+  { id:'c_departure', title:'確認役男短期出境許可（如適用）', desc:'核准後才算完成；不適用可勾選略過。', done:false },
+  { id:'c_vjw', title:'完成 Visit Japan Web 並備份 QR', desc:'完成入境審查與海關申報，離線也找得到備份。', done:false },
+  { id:'c_roaming', title:'確認日本漫遊或旅遊 eSIM', desc:'核對 12/13–12/21 全程涵蓋，依方案設定啟用。', done:false },
+  { id:'c_documents', title:'備妥護照正本、保險及離線文件', desc:'備份機票、住宿、會議和入境資料；行動電源隨身帶。', done:false },
+  { id:'c_kyoto_desk', title:'通知京都飯店寄放行李並確認早退房', desc:'用原訂房平台聯絡，詢問 12/21 清晨還房卡方式。', done:false },
   { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
   { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
   { id:'c_osaka17', title:'確認 12/17 海遊館開館時間並預購時段票，以及決定是否買大阪周遊卡 1 日券', desc:'海遊館 12 月部分平日為 10:30 開館（一般 10:00），務必先查官網月曆買 15 分時段票；一般成人買大阪周遊卡 ¥3,500 現省 ¥1,450+。', done:false },
@@ -4523,11 +4528,16 @@ renderBookingView();
 
 // ===== Checklist & Real Trip Log Summary =====
 const STORAGE_KEY = 'kansai_2026_checklist_v5';
-let checklist = [];
+let checklist = DEFAULT_CHECKS.map(item => ({ ...item }));
 try {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  checklist = saved ? JSON.parse(saved) : DEFAULT_CHECKS;
-} catch (e) { checklist = DEFAULT_CHECKS; }
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if (Array.isArray(saved)) {
+    const savedById = new Map(saved.filter(item => item && typeof item.id === 'string').map(item => [item.id, item]));
+    const defaultIds = new Set(DEFAULT_CHECKS.map(item => item.id));
+    checklist = DEFAULT_CHECKS.map(item => ({ ...item, done: savedById.get(item.id)?.done === true }));
+    checklist.push(...Array.from(savedById.values()).filter(item => !defaultIds.has(item.id)));
+  }
+} catch (e) { /* Keep defaults when storage is unavailable or invalid. */ }
 
 function saveChecklist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checklist)); } catch (e) {}
@@ -4541,6 +4551,47 @@ const PREP_REMINDERS = [
   { k: '線上票', v: 'Haruka WEST QR ¥2,700' },
   { k: '必帶', v: '護照正本、簡報備份、厚襪、暖暖包' },
 ];
+const PREP_ACTION_GROUPS = [
+  { title: '① 先辦出境、入境和網路', actions: [
+    { title: '役男短期出境（如適用）', desc: '備妥身分證與護照資料，填寫短期出境申請。以系統顯示核准為準，下載核准通知備查；只送件還不算完成。已服役、免役或不適用就跳過。',
+      links: [['開始線上申請', 'https://service.dca.moi.gov.tw/departure/'], ['確認適用條件', 'https://www.gov.tw/News_Content_2_371238']] },
+    { title: 'Visit Japan Web', desc: '準備護照、去程航班 JX1834 和第一晚住宿 BRENZA HOTEL 的資料。註冊旅程後完成入境審查與海關申報，出發前開一次 QR 頁並留離線備份。這是免費的官方服務。',
+      links: [['開啟 Visit Japan Web', 'https://www.vjw.digital.go.jp/'], ['日本數位廳操作說明', 'https://services.digital.go.jp/en/visit-japan-web/']] },
+    { title: '日本上網：原門號漫遊或另買 eSIM，選一種', desc: '原門號漫遊：選電信商，查 12/13–12/21 是否都在效期內並確認生效日。用旅遊 eSIM：先依供應商說明確認相容與起算時間；抵日將行動數據切到旅遊 eSIM，關閉台灣門號的數據漫遊。',
+      links: [['中華電信', 'https://www.cht.com.tw/home/campaign/roamingplan/index/plan?itemid=67A5C38026544E43B2F7726177CFD023&source=CMS'], ['台灣大哥大', 'https://cs.taiwanmobile.com/travel/postpaid-roaming-jp.html'], ['遠傳電信', 'https://www.fetnet.net/content/cbu/tw/roaming/country/Asia-Pacific/JPN.html']] },
+    { title: '星宇網路報到', desc: '12/11 08:20（台灣時間）起可辦去程 JX1834。回程 JX821 是 12/19 12:20（日本時間）起。備妥訂位代號和護照，自行在官網填寫。',
+      links: [['星宇網路報到', 'https://www.starlux-airlines.com/zh-TW/check-in']] },
+  ] },
+  { title: '② 按行程訂票和指定席', actions: [
+    { title: '優先｜12/21 Haruka 9 京都 → 關西機場', desc: '依行程選 07:48 → 09:13。買票時選「京都 → 關西機場」和 WEST QR 方案；收到憑證後依連結登錄，再選 12/21、Haruka 9 和座位。買到憑證不等於已劃位。不要提早按「使用車票」。',
+      links: [['前往購票（KKday）', 'https://www.kkday.com/zh-tw/product/18940-kansai-airport-haruka-ticket-japan'], ['JR 西日本：資格、票價及劃位', 'https://www.westjr.co.jp/global/en/ticket/westqr/haruka/']] },
+    { title: '優先｜12/17 海遊館', desc: '選 12/17 最早合適的入館時段，核對日期、入場時間和人數。大阪周遊卡不含海遊館。',
+      links: [['選海遊館時段票', 'https://webket.jp/pc/ticket/index?fc=00290&ac=0000'], ['海遊館購票說明', 'https://www.kaiyukan.com/info/ticket/kaiyukan/']] },
+    { title: '選配｜12/18 阪急 PRiVACE、12/20 近鐵特急', desc: '阪急普通車廂不用預約；若選 09:50 大阪梅田 → 烏丸的 PRiVACE，另付 ¥500 並選座。奈良回京都搭 16:13 急行不用訂；若改搭 16:25 特急，先買指定席特急券。',
+      links: [['阪急 PRiVACE 查位／預約', 'https://privace.hankyu.co.jp/'], ['近鐵官方特急券入口', 'https://www.kintetsu.co.jp/gyoumu/Express/A10002.html']] },
+    { title: '選配｜道頓堀遊船與京都 teamLab', desc: '12/17 想鎖定遊船夜航可直接買船票；用大阪周遊卡則當天白天到碼頭兌換班次，不要重複買。12/20 確定要去 teamLab，再選 18:00–18:30 的入場時段。',
+      links: [['道頓堀遊船預約', 'https://www.ipponmatsu.co.jp/support/reserve.html'], ['京都 teamLab 時段票', 'https://kyoto.tickets.teamlab.art/']] },
+  ] },
+  { title: '③ 出門前最後確認', actions: [
+    { title: '護照、保險與離線備份', desc: '帶有效護照正本，備份班機、訂房、會議和入境資料。若要保旅遊險，出發前核對保期、海外醫療與緊急救援；確認陪同旅客也有自己的文件。行動電源放隨身行李，不託運。',
+      links: [['星宇鋰電池規定', 'https://www.starlux-airlines.com/zh-TW/check-in-fly/baggage-information/general/restrictions-and-prohibited-items/lithium-batteries']] },
+    { title: '京都飯店：先通知寄放，也問早退房', desc: '在原訂房平台聯絡飯店，告知 12/18 預計先寄放的時間，順便確認 12/21 若在 07:00 前離開怎麼歸還房卡。住址、核准文件、票券 QR 和訂位代號都不要填在本頁。', links: [] },
+  ] },
+];
+
+function renderPrepActions() {
+  return PREP_ACTION_GROUPS.map(group => K.sec({
+    title: group.title,
+    bodyHtml: group.actions.map(action =>
+      K.sec({
+        title: action.title,
+        bodyHtml: K.note({ text: action.desc }) +
+          K.links(action.links.map(([label, href]) => ({ label, href, ext: true }))),
+      })
+    ).join(''),
+  }));
+}
+
 const prepHero = () => {
   const done = checklist.filter(x => x.done).length, left = checklist.length - done;
   return K.hero({ figure: `${done} / ${checklist.length}`, label: '行前準備進度', name: left ? `還有 ${left} 項` : '全部完成' });
@@ -4558,6 +4609,7 @@ function renderChecklist() {
     layout: 'wide-main',
     main: [
       prepHero(),
+      ...renderPrepActions(),
       K.sec({ title: '出發前確認清單', note: '自動儲存', bodyHtml:
         K.checks({ label: '出發前確認清單', flow: true, todo: true, items: checklist.map((item, index) => ({ title: item.title, sub: item.desc, done: item.done, data: { 'check-index': index } })) }) +
         `<form id="add-check-form">${K.field({ id: 'add-check-input', aria: '新增待辦或攜帶物品', placeholder: '新增待辦或攜帶物品', submit: '新增' })}</form>` }),
