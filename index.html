@@ -46,7 +46,11 @@
 .prep-grid { list-style: none; padding: 0; margin: var(--s2) 0; }
 .prep-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, 44px); gap: 6px; align-items: start; padding-block: 8px; border-top: 1px solid var(--ink-2); }
 .prep-row > div { min-width: 0; overflow-wrap: anywhere; }
+.prep-info > div { grid-column: 1 / -1; }
 .prep-row .cap { display: block; }
+.prep-row .links { margin-top: var(--s1); }
+.prep-person[data-slot="a"] { grid-column: 2; }
+.prep-person[data-slot="b"] { grid-column: 3; }
 .prep-person { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; font-size: var(--fs-cap); color: var(--ink); cursor: pointer; }
 .prep-person input { width: 19px; height: 19px; margin: 0; accent-color: var(--ink); cursor: pointer; }
 </style>
@@ -2067,7 +2071,7 @@ const FOOD_LINKS = [
 ];
 
 const DEFAULT_CHECKS = [
-  { id:'c_talk', title:'備妥 IEEE AIoT 2026（12/16 08:30 AIoT-15）簡報雙備份與轉接頭', desc:'PPTX + PDF 存隨身碟與筆電；12/14 下午先順路勘察 2F Sumire 場地。', done:false },
+  { id:'c_talk', people:['a'], title:'備妥 IEEE AIoT 2026（12/16 08:30 AIoT-15）簡報雙備份與轉接頭', desc:'PPTX + PDF 存隨身碟與筆電；12/14 下午先順路勘察 2F Sumire 場地。', done:false },
   { id:'c_tax', title:'出發前先在台灣註冊 J-TaxRefund 與 JPrefund 並備好英文地址', desc:'先綁好收款卡免漫遊收不到簡訊 OTP；J-TaxRefund 的「登入 ID」會寄到 Email 務必存下！買完立刻拍 QR 與序號；12/21 KIX 務必先海關確認再託運。', done:false },
   { id:'c_flight', title:'12/11 起飛前 48 小時辦星宇 JX1834 網路報到（12/19 辦回程 JX821）', desc:'同時留意三間飯店免費取消期限：神戶 12/11、大阪 12/14、京都 12/16（日本時間 23:59）。', done:false },
   { id:'c_departure', title:'確認役男短期出境許可（如適用）', desc:'核准後才算完成；不適用可勾選略過。', done:false },
@@ -2077,6 +2081,8 @@ const DEFAULT_CHECKS = [
   { id:'c_insurance', title:'完成旅遊險投保', desc:'兩人各自確認列為被保險人、保障涵蓋整趟 12/13–12/21 行程，核對海外醫療及緊急救援；離線存好保單與救援電話。', done:false },
   { id:'c_kyoto_desk', title:'通知京都飯店寄放行李並確認早退房', desc:'用原訂房平台聯絡，詢問 12/21 清晨還房卡方式。', done:false },
   { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
+  { id:'c_kintetsu', title:'決定 12/20 近鐵要不要訂位', done:false },
+  { id:'c_tombori', title:'決定是否預訂道頓堀遊船', done:false },
   { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
   { id:'c_osaka17', title:'確認 12/17 海遊館開館時間並預購時段票，以及決定是否買大阪周遊卡 1 日券', desc:'海遊館 12 月部分平日為 10:30 開館（一般 10:00），務必先查官網月曆買 15 分時段票；一般成人買大阪周遊卡 ¥3,500 現省 ¥1,450+。', done:false },
   { id:'c0', title:'決定 12/18 阪急要不要線上訂 PRiVACE 指定席（+¥500）', desc:'帶 27 吋行李推薦訂第 4 節車廂（14 天前開放），有專屬大行李置放角與插座。', done:false },
@@ -4569,55 +4575,49 @@ const PREP_REMINDERS = [
 ];
 const PREP_ACTION_GROUPS = [
   { title: '① 先辦出境、入境和網路', actions: [
-    { title: '役男短期出境（如適用）', desc: '備妥身分證與護照資料，填寫短期出境申請。以系統顯示核准為準，下載核准通知備查；只送件還不算完成。已服役、免役或不適用就跳過。',
+    { id: 'c_departure', title: '役男短期出境（如適用）', desc: '備妥身分證與護照資料，填寫短期出境申請。以系統顯示核准為準，下載核准通知備查；只送件還不算完成。已服役、免役或不適用就跳過。',
       links: [['開始線上申請', 'https://service.dca.moi.gov.tw/departure/'], ['確認適用條件', 'https://www.gov.tw/News_Content_2_371238']] },
-    { title: 'Visit Japan Web', desc: '準備護照、去程航班 JX1834 和第一晚住宿 BRENZA HOTEL 的資料。註冊旅程後完成入境審查與海關申報，出發前開一次 QR 頁並留離線備份。這是免費的官方服務。',
+    { id: 'c_vjw', title: 'Visit Japan Web', desc: '準備護照、去程航班 JX1834 和第一晚住宿 BRENZA HOTEL 的資料。註冊旅程後完成入境審查與海關申報，出發前開一次 QR 頁並留離線備份。這是免費的官方服務。',
       links: [['開啟 Visit Japan Web', 'https://www.vjw.digital.go.jp/'], ['日本數位廳操作說明', 'https://services.digital.go.jp/en/visit-japan-web/']] },
-    { title: '日本上網：原門號漫遊或另買 eSIM，選一種', desc: '原門號漫遊：選電信商，查 12/13–12/21 是否都在效期內並確認生效日。用旅遊 eSIM：先依供應商說明確認相容與起算時間；抵日將行動數據切到旅遊 eSIM，關閉台灣門號的數據漫遊。',
+    { id: 'c_roaming', title: '日本上網：原門號漫遊或另買 eSIM，選一種', desc: '原門號漫遊：選電信商，查 12/13–12/21 是否都在效期內並確認生效日。用旅遊 eSIM：先依供應商說明確認相容與起算時間；抵日將行動數據切到旅遊 eSIM，關閉台灣門號的數據漫遊。',
       links: [['中華電信', 'https://www.cht.com.tw/home/campaign/roamingplan/index/plan?itemid=67A5C38026544E43B2F7726177CFD023&source=CMS'], ['台灣大哥大', 'https://cs.taiwanmobile.com/travel/postpaid-roaming-jp.html'], ['遠傳電信', 'https://www.fetnet.net/content/cbu/tw/roaming/country/Asia-Pacific/JPN.html']] },
-    { title: '星宇網路報到', desc: '12/11 08:20（台灣時間）起可辦去程 JX1834。回程 JX821 是 12/19 12:20（日本時間）起。備妥訂位代號和護照，自行在官網填寫。',
+    { id: 'c_flight', title: '星宇網路報到', desc: '12/11 08:20（台灣時間）起可辦去程 JX1834。回程 JX821 是 12/19 12:20（日本時間）起。備妥訂位代號和護照，自行在官網填寫。',
       links: [['星宇網路報到', 'https://www.starlux-airlines.com/zh-TW/check-in']] },
   ] },
   { title: '② 訂票、指定席與車程（日本時間）', actions: [
-    { title: '優先｜12/21 Haruka 9 京都 → 關西機場', desc: '07:48 京都 → 09:13 關西機場，車程 1 小時 25 分。這段要趕飛機，先買兩張 WEST QR，再登錄憑證、選 12/21 Haruka 9 並劃相鄰兩席。車上行李區共用，不用買大箱票，也不隨座位保留；建議 07:28–07:33 到月台。不要提早按「使用車票」。',
+    { id: 'c_haruka', title: '優先｜12/21 Haruka 9 京都 → 關西機場', desc: '07:48 京都 → 09:13 關西機場，車程 1 小時 25 分。這段要趕飛機，先買兩張 WEST QR，再登錄憑證、選 12/21 Haruka 9 並劃相鄰兩席。車上行李區共用，不用買大箱票，也不隨座位保留；建議 07:28–07:33 到月台。不要提早按「使用車票」。',
       links: [['前往購票（KKday）', 'https://www.kkday.com/zh-tw/product/18940-kansai-airport-haruka-ticket-japan'], ['JR 西日本：資格、票價及劃位', 'https://www.westjr.co.jp/global/en/ticket/westqr/haruka/']] },
-    { title: '優先｜12/17 海遊館', desc: '選 12/17 最早合適的入館時段，核對日期、入場時間和人數。大阪周遊卡不含海遊館。',
+    { id: 'c_osaka17', title: '優先｜12/17 海遊館', desc: '先查 12/17 開館時間，再選最早合適的時段，核對日期、入場時間和人數。大阪周遊卡不含海遊館，其他景點的周遊卡另外決定。',
       links: [['選海遊館時段票', 'https://webket.jp/pc/ticket/index?fc=00290&ac=0000'], ['海遊館購票說明', 'https://www.kaiyukan.com/info/ticket/kaiyukan/']] },
-    { title: '建議劃位｜12/18 阪急 PRiVACE 大阪梅田 → 烏丸', desc: '09:50 大阪梅田 → 10:31 烏丸，車程 41 分。查該班是否有 PRiVACE，若有就另付 ¥500／人劃兩席，基本車資照刷 ICOCA。行李區共用；普通車廂可帶符合尺寸的行李，不用訂位。',
+    { id: 'c0', title: '建議劃位｜12/18 阪急 PRiVACE 大阪梅田 → 烏丸', desc: '09:50 大阪梅田 → 10:31 烏丸，車程 41 分。查該班是否有 PRiVACE，若有就另付 ¥500／人劃兩席，基本車資照刷 ICOCA。行李區共用；普通車廂可帶符合尺寸的行李，不用訂位。',
       links: [['阪急 PRiVACE 查位／預約', 'https://privace.hankyu.co.jp/'], ['阪急行李規則', 'https://www.hankyu.co.jp/ticket/temawari.html']] },
-    { title: '想坐著就訂｜12/20 近鐵特急 近鐵奈良 → 京都', desc: '16:25 近鐵奈良 → 17:01 京都，車程 36 分。搭這班須另外買指定席特急券；不想鎖時間就搭 16:13 急行，約 46 分且不用訂位。這天沒有拖大箱，不必為了行李買特急。',
+    { id: 'c_kintetsu', title: '想坐著就訂｜12/20 近鐵特急 近鐵奈良 → 京都', desc: '16:25 近鐵奈良 → 17:01 京都，車程 36 分。搭這班須另外買指定席特急券；不想鎖時間就搭 16:13 急行，約 46 分且不用訂位。這天沒有拖大箱，不必為了行李買特急。',
       links: [['近鐵官方特急券入口', 'https://www.kintetsu.co.jp/gyoumu/ticket/']] },
     { title: '不用先訂｜Port Liner、JR 新快速、地鐵', desc: '神戶機場 → 三宮的 Port Liner 約 18 分（不含 T2 到車站）；三宮 → 市民廣場約 10 分。12/16 JR 三ノ宮 → 大阪新快速約 21 分。這些都是車上時間，推箱找電梯和轉乘要另外留時間；車太擠就等下一班。', links: [] },
-    { title: '選配｜道頓堀遊船與京都 teamLab', desc: '12/17 想鎖定遊船夜航可直接買船票；用大阪周遊卡則當天白天到碼頭兌換班次，不要重複買。12/20 確定要去 teamLab，再選 18:00–18:30 的入場時段。',
-      links: [['道頓堀遊船預約', 'https://www.ipponmatsu.co.jp/support/reserve.html'], ['京都 teamLab 時段票', 'https://kyoto.tickets.teamlab.art/']] },
+    { id: 'c_tombori', title: '選配｜12/17 道頓堀遊船', desc: '想鎖定夜航可直接買船票；用大阪周遊卡則當天白天到碼頭兌換班次，不要重複買。',
+      links: [['道頓堀遊船預約', 'https://www.ipponmatsu.co.jp/support/reserve.html']] },
+    { id: 'c2', title: '選配｜12/20 京都 teamLab', desc: '確定要去，再選 18:00–18:30 的入場時段。',
+      links: [['京都 teamLab 時段票', 'https://kyoto.tickets.teamlab.art/']] },
   ] },
-  { title: '③ 出門前最後確認', actions: [
-    { title: '護照與離線備份', desc: '帶有效護照正本，備份班機、訂房、會議和入境資料。兩人都要備妥自己的文件。行動電源放隨身行李，不託運。',
+  { title: '③ 保險、行李與出門前確認', actions: [
+    { id: 'c_insurance' },
+    { id: 'c_documents', title: '護照與離線備份', desc: '帶有效護照正本，備份班機、訂房和入境資料。兩人都要備妥自己的文件。行動電源放隨身行李，不託運。',
       links: [['星宇鋰電池規定', 'https://www.starlux-airlines.com/zh-TW/check-in-fly/baggage-information/general/restrictions-and-prohibited-items/lithium-batteries']] },
-    { title: '京都飯店：先通知寄放，也問早退房', desc: '在原訂房平台聯絡飯店，告知 12/18 預計先寄放的時間，順便確認 12/21 若在 07:00 前離開怎麼歸還房卡。住址、核准文件、票券 QR 和訂位代號都不要填在本頁。', links: [] },
+    { id: 'c_kyoto_desk', title: '京都飯店：先通知寄放，也問早退房', desc: '在原訂房平台聯絡飯店，告知 12/18 預計先寄放的時間，順便確認 12/21 若在 07:00 前離開怎麼歸還房卡。住址、核准文件、票券 QR 和訂位代號都不要填在本頁。', links: [] },
+    ...['c_tax','c_maya','c1','c3','c4','c5','c6'].map(id => ({ id })),
   ] },
+  { title: '④ IEEE AIoT 會議｜僅旅客 A', actions: [{ id: 'c_talk' }] },
 ];
 
-function renderPrepActions() {
-  return PREP_ACTION_GROUPS.map(group => K.sec({
-    title: group.title,
-    bodyHtml: group.actions.map(action =>
-      K.sec({
-        title: action.title,
-        bodyHtml: K.note({ text: action.desc }) +
-          K.links(action.links.map(([label, href]) => ({ label, href, ext: true }))),
-      })
-    ).join(''),
-  }));
-}
-
 const PREP_PEOPLE = ['a', 'b'];
-const prepCounts = () => PREP_PEOPLE.map(p => checklist.filter(item => item.checks[p]).length);
-const prepProgress = () => prepCounts().map((done, i) =>
-  `旅客 ${PREP_PEOPLE[i].toUpperCase()}：${done} / ${checklist.length}`).join('　');
+const peopleForPrep = item => item.people ?? PREP_PEOPLE;
+const prepProgress = () => PREP_PEOPLE.map(p => {
+  const applicable = checklist.filter(item => peopleForPrep(item).includes(p));
+  return `旅客 ${p.toUpperCase()}：${applicable.filter(item => item.checks[p]).length} / ${applicable.length}`;
+}).join('　');
 const prepHero = () => {
-  const done = checklist.filter(x => x.checks.a && x.checks.b).length;
-  return K.hero({ figure: `${done} / ${checklist.length}`, label: '行前準備進度', name: '兩人都已確認的項目' });
+  const done = checklist.filter(item => peopleForPrep(item).every(p => item.checks[p])).length;
+  return K.hero({ figure: `${done} / ${checklist.length}`, label: '行前準備進度', name: '已確認的項目' });
 };
 
 function renderChecklistProgress() {
@@ -4627,16 +4627,36 @@ function renderChecklistProgress() {
   if (progress) progress.textContent = prepProgress();
 }
 
-function renderPrepRows() {
-  return `<ol class="prep-grid" aria-label="出發前確認清單">${checklist.map((item, index) =>
-    `<li class="prep-row">
-      <div><b id="prep-title-${index}">${K.esc(item.title)}</b>${item.desc ? `<span class="cap">${K.esc(item.desc)}</span>` : ''}</div>
-      ${PREP_PEOPLE.map(person => `<label class="prep-person">
-        <input type="checkbox" data-check-index="${index}" data-person="${person}"
-          aria-labelledby="prep-title-${index} prep-person-${index}-${person}"${item.checks[person] ? ' checked' : ''}>
-        <span id="prep-person-${index}-${person}">旅客 ${person.toUpperCase()}</span>
-      </label>`).join('')}
-    </li>`).join('')}</ol>`;
+function renderPrepItem(item, action, index) {
+  const title = action.title ?? item?.title;
+  const desc = action.desc ?? item?.desc;
+  return `<li class="prep-row${item ? '' : ' prep-info'}">
+    <div><b${item ? ` id="prep-title-${index}"` : ''}>${K.esc(title)}</b>${desc ? `<span class="cap">${K.esc(desc)}</span>` : ''}
+      ${K.links((action.links ?? []).map(([label, href]) => ({ label, href, ext: true })))}</div>
+    ${item ? peopleForPrep(item).map(person => `<label class="prep-person" data-slot="${person}">
+      <input type="checkbox" data-check-index="${index}" data-person="${person}"
+        aria-labelledby="prep-title-${index} prep-person-${index}-${person}"${item.checks[person] ? ' checked' : ''}>
+      <span id="prep-person-${index}-${person}">旅客 ${person.toUpperCase()}</span>
+    </label>`).join('') : ''}
+  </li>`;
+}
+
+function renderPrepGroups() {
+  const byId = new Map(checklist.map((item, index) => [item.id, { item, index }]));
+  const groups = PREP_ACTION_GROUPS.map(group => K.sec({
+    title: group.title,
+    bodyHtml: `<ol class="prep-grid">${group.actions.map(action => {
+      if (!action.id) return renderPrepItem(null, action);
+      const row = byId.get(action.id);
+      byId.delete(action.id);
+      return row ? renderPrepItem(row.item, action, row.index) : '';
+    }).join('')}</ol>`,
+  }));
+  return [...groups, K.sec({
+    title: '自訂清單',
+    bodyHtml: `<ol class="prep-grid">${[...byId.values()].map(({ item, index }) => renderPrepItem(item, {}, index)).join('')}</ol>` +
+      `<form id="add-check-form">${K.field({ id: 'add-check-input', aria: '新增待辦或攜帶物品', placeholder: '新增待辦或攜帶物品', submit: '新增' })}</form>`,
+  })];
 }
 
 function renderChecklist() {
@@ -4646,12 +4666,9 @@ function renderChecklist() {
     layout: 'wide-main',
     main: [
       prepHero(),
-      K.sec({ title: '出發前確認清單', bodyHtml:
-        '<p class="cap">兩人各自打勾；共同事項確認後兩欄都可勾。不適用的項目可勾選略過。勾選只存於目前瀏覽器，不跨裝置同步。</p>' +
-        `<p id="prep-progress" class="cap prep-progress" aria-live="polite">${prepProgress()}</p>` +
-        renderPrepRows() +
-        `<form id="add-check-form">${K.field({ id: 'add-check-input', aria: '新增待辦或攜帶物品', placeholder: '新增待辦或攜帶物品', submit: '新增' })}</form>` }),
-      ...renderPrepActions(),
+      K.note({ html: '<p class="cap">連結和勾選都在各項內。不適用的項目可以勾選略過。勾選只存在目前瀏覽器，不跨裝置同步。</p>' +
+        `<p id="prep-progress" class="cap prep-progress" aria-live="polite">${prepProgress()}</p>` }),
+      ...renderPrepGroups(),
     ],
     side: [
       K.sec({ title: '九日實走紀錄', link: { label: '前往今日', href: '#today' }, bodyHtml:
@@ -4667,7 +4684,7 @@ document.getElementById('prep-body').addEventListener('change', event => {
   const box = event.target.closest('[data-check-index]');
   if (!box || !PREP_PEOPLE.includes(box.dataset.person)) return;
   const item = checklist[Number(box.dataset.checkIndex)];
-  if (!item) return;
+  if (!item || !peopleForPrep(item).includes(box.dataset.person)) return;
   item.checks[box.dataset.person] = box.checked;
   saveChecklist();
   renderChecklistProgress();
