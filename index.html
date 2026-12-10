@@ -463,6 +463,7 @@ const STOP_PLACES = {
 // Action times already recorded in the itinerary. boardAt points to the next row that owns the boarding time.
 // A local board value can pick one option from that row's schedule.
 const TRAVEL_TIMES = {
+  k0_flight: { leave: ['02:20', '民雄家出發（和運接送）'] },
   k0_0: { board: ['12:20', '搭 Port Liner'] },
   k0_3: { leave: ['15:35', '飯店出發'], board: ['16:00', '搭摩耶纜車'], boardAt: 'k0_4' },
   k0_4: { leave: ['18:10', '搭空中纜車下山'], boardAt: 'k0_5' },
@@ -1177,10 +1178,10 @@ const DAYS = {
     kicker: '12/13（日）・神戶機場 → 三宮午餐＆入住 → 摩耶山夜景',
     title: '落地三宮先入住換裝，傍晚直攻摩耶山百萬夜景早點補眠',
     focalClock: '16:00', focalSub: '摩耶山纜車上山（18:10 下山接 18:32 公車）',
-    shortRoute: '08:20 桃園起飛 → 11:45 神戶機場 → 三宮午餐 → 15:00 入住 → 摩耶山夜景',
-    spotsSummary: '星宇 JX1834 08:20 桃園 T1 起飛、11:45 抵達神戶 T2、BRENZA 寄行李、三宮午餐＆咖啡休息、15:00 進房換保暖裝備小歇、摩耶山掬星台看 16:48 日落與夜景、18:10 下山吃晚餐早休。',
-    departLabel: '08:20 桃園起飛 (JX1834)', ridesLabel: '3 段・¥2,130（+計程車）', keyTime: '08:20 起飛｜11:45 落地｜16:48 日落',
-    offlineBackups: '星宇 JX1834 08:20 TPE T1 → 11:45 UKB T2｜Port Liner 機場→三宮每 10 分（12:20/12:30/12:40，18 分 ¥340）｜三宮→摩耶纜車站建議 15:35 計程車（10–18 分），18 號公車班次為 15:20/15:50（24 分 ¥230）｜摩耶山冬季週日末班 19:50｜山下 18 號公車回三宮 18:32/19:02/19:31/20:01。',
+    shortRoute: '02:20 民雄出發 → 08:20 桃園起飛 → 11:45 神戶機場 → 三宮午餐 → 15:00 入住 → 摩耶山夜景',
+    spotsSummary: '02:20 和運機場接送從民雄家出發、星宇 JX1834 08:20 桃園 T1 起飛、11:45 抵達神戶 T2、BRENZA 寄行李、三宮午餐＆咖啡休息、15:00 進房換保暖裝備小歇、摩耶山掬星台看 16:48 日落與夜景、18:10 下山吃晚餐早休。',
+    departLabel: '02:20 民雄出發（和運接送）', ridesLabel: '3 段・¥2,130（+計程車）', keyTime: '08:20 起飛｜11:45 落地｜16:48 日落',
+    offlineBackups: '和運機場接送 02:20 民雄家出發 → 桃園 T1（台灣時間）｜星宇 JX1834 08:20 TPE T1 → 11:45 UKB T2｜Port Liner 機場→三宮每 10 分（12:20/12:30/12:40，18 分 ¥340）｜三宮→摩耶纜車站建議 15:35 計程車（10–18 分），18 號公車班次為 15:20/15:50（24 分 ¥230）｜摩耶山冬季週日末班 19:50｜山下 18 號公車回三宮 18:32/19:02/19:31/20:01。',
     overviewTokens: [
       { type:'rail', code:'JX', codeBg:'#6C584C', label:'08:20 飛神戶 11:45', pillBg:'#6C584C' },
       { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' },
@@ -1193,13 +1194,19 @@ const DAYS = {
     ],
     items: [
       { id:'k0_flight', time:'08:20–11:45', latest:'星宇 JX1834｜08:20 桃園 T1 起飛 → 11:45 抵達神戶 T2（2 小時 25 分）', pin:'飛', pinColor:'#6C584C', title:'【去程航班】星宇航空 JX1834｜桃園 T1 (08:20) → 神戶 T2 (11:45)', jpName:'STARLUX JX1834 TPE T1 (08:20) → UKB Kobe Airport T2 (11:45)', lat:34.6335, lon:135.2225,
-        desc:'<strong>08:20 桃園國際機場第 1 航廈起飛</strong> → <strong>11:45（日本時間）降落神戶機場第 2 航廈</strong>（直飛 2 小時 25 分，A321neo 經濟艙）。12/11 起飛前 48 小時開放星宇網路報到，建議最晚 06:20 前完成行李託運與安檢。',
+        desc:'<strong>02:20 和運機場接送從民雄家出發</strong>（廂型車，已訂好也已付款）直達桃園機場第 1 航廈。<br><strong>08:20 桃園國際機場第 1 航廈起飛</strong> → <strong>11:45（日本時間）降落神戶機場第 2 航廈</strong>（直飛 2 小時 25 分，A321neo 經濟艙）。12/11 起飛前 48 小時開放星宇網路報到，建議最晚 06:20 前完成行李託運與安檢。',
         remind:'最晚 06:20 前完成行李託運與安檢',
-        backup:'前晚睡機場記得帶頸枕、耳塞與薄外套，機上補眠保留體力給傍晚摩耶山。',
+        backup:'凌晨 02:20 就出門，記得帶頸枕、耳塞與薄外套，車上和機上補眠保留體力給傍晚摩耶山。',
+        detailLabel:'台灣段機場接送',
+        details:[
+          '<strong>和運租車機場接送</strong>：12/13 02:20（台灣時間）從民雄家上車，廂型車直達桃園機場 T1，已付款。',
+          '<strong>別讓司機等</strong>：訂單註明乘客晚到會加收等候費，02:20 前帶齊行李在門口等車。',
+          '<strong>有狀況找客服</strong>：和運租車客服 (02) 5589-0800。'
+        ],
         meta:'星宇 JX1834｜A321neo｜桃園 T1 → 神戶 T2',
         navUrl: gmapsPlace('桃園國際機場第一航廈'),
         officialUrl: 'https://www.starlux-airlines.com/', officialLabel: '星宇網路報到' },
-      { id:'k0_0', time:'11:45–13:05', latest:'前晚睡機場別趕，從容過關領行李搭 Port Liner', pin:'機', pinColor:'#0072BC', title:'神戶機場 T2（JX1834）→ Port Liner → BRENZA HOTEL 寄行李', jpName:'神戸空港第2ターミナル → ポートライナー → 三宮駅 → BRENZA HOTEL', lat:34.6365, lon:135.2286,
+      { id:'k0_0', time:'11:45–13:05', latest:'凌晨就出門了別趕，從容過關領行李搭 Port Liner', pin:'機', pinColor:'#0072BC', title:'神戶機場 T2（JX1834）→ Port Liner → BRENZA HOTEL 寄行李', jpName:'神戸空港第2ターミナル → ポートライナー → 三宮駅 → BRENZA HOTEL', lat:34.6365, lon:135.2286,
         tokens:[{ type:'walk', label:'6分/接駁2分' }, { type:'rail', code:'P', codeBg:'#0082C8', label:'Port Liner 18分', pillBg:'#0082C8' }, { type:'walk', label:'4分' }],
         desc:'11:45 降落神戶機場 T2（國際線）；過關領 27 吋行李後搭免費接駁車（2–3 分）或步行 6 分至 T1 旁 Port Liner 站（每 10 分一班：12:20 / 12:30 / 12:40，18 分、¥340）。抵三宮走 4 分（300m）至 BRENZA HOTEL 寄行李。',
         backup:'若入境排隊較久改搭 12:50／13:00 Port Liner，中午行程彈性寬裕。',
@@ -1212,12 +1219,12 @@ const DAYS = {
         navUrl: gmapsDir('Kobe Airport', 'BRENZA HOTEL Kobe', 'transit'),
         officialUrl: 'https://www.kairport.co.jp/', officialLabel: '神戶機場官網' },
       { id:'k0_1', time:'13:05–14:55', latest:'三宮悠閒午餐＋喝杯咖啡休息（不用趕火車！）', pin:'1', title:'三宮悠閒午餐 ＆ 咖啡廳／周邊散步', jpName:'三宮ランチ・ミント神戸・三宮センター街', lat:34.6936, lon:135.1950, foodZone:'kobe_day1_lunch', cafeZone:'cafe_kobe',
-        desc:'放完大行李就在三宮周邊（Mint 神戶、三宮中心街、生田神社或咖啡廳）慢慢吃午餐、坐著回神。前晚睡機場千萬別把第一天中午排滿，把體力留給傍晚摩耶山和明天 08:30 會議開幕！',
+        desc:'放完大行李就在三宮周邊（Mint 神戶、三宮中心街、生田神社或咖啡廳）慢慢吃午餐、坐著回神。凌晨就出門，千萬別把第一天中午排滿，把體力留給傍晚摩耶山和明天 08:30 會議開幕！',
         backup:'精神不錯可步行去附近的生田神社（走 8 分）或逛三宮地下街（Santica）。',
         meta:'步行範圍都在飯店 5–10 分內',
         navUrl: gmapsPlace('三宮 午餐 咖啡廳 神戶') },
       { id:'k0_2', time:'15:00–15:35', latest:'15:00 準時進房！洗把臉、換全套防風保暖裝備、小歇 20 分', pin:'H', pinColor:'#1C1B19', title:'BRENZA HOTEL 辦理入住・換保暖衣回血', jpName:'BRENZA HOTEL チェックイン（中央区雲井通6-1-1）', lat:34.6947, lon:135.1984,
-        desc:'15:00 一到立刻進房把 27 吋大箱放好、洗臉、充電、換上上摩耶山用的<strong>發熱衣＋防風大衣＋毛帽圍巾手套＋暖暖包</strong>，順便在床上躺 15–20 分鐘消除睡機場疲勞！',
+        desc:'15:00 一到立刻進房把 27 吋大箱放好、洗臉、充電、換上上摩耶山用的<strong>發熱衣＋防風大衣＋毛帽圍巾手套＋暖暖包</strong>，順便在床上躺 15–20 分鐘補一下凌晨出門的睡眠！',
         backup:'出門前順手開摩耶纜車官網確認無強風停駛。',
         meta:'15:00 起入住｜飯店門口即可攔計程車',
         navUrl: gmapsPlace('BRENZA HOTEL Kobe') },
@@ -1228,7 +1235,7 @@ const DAYS = {
         meta:'計程車約 ¥1,700–2,100（2人平分很划算）',
         detailLabel:'計程車 vs 18 號公車比一比',
         details:[
-          '<strong>體力考量</strong>：前晚睡機場＋明天要開會，花 ¥1,700–2,100（每人不到台幣 200 元）從飯店門口直達纜車站，免吹風等公車、又多出 20 分鐘在房間休息。',
+          '<strong>體力考量</strong>：凌晨出門＋明天要開會，花 ¥1,700–2,100（每人不到台幣 200 元）從飯店門口直達纜車站，免吹風等公車、又多出 20 分鐘在房間休息。',
           '<strong>日文指差卡</strong>：點底部「日文卡」選「計程車｜去摩耶纜車站」直接給司機看。'
         ],
         navUrl: gmapsDir('BRENZA HOTEL Kobe', 'Maya Cable Station, Kobe', 'driving') },
@@ -1248,7 +1255,7 @@ const DAYS = {
         extraUrl: guideSearch('神戶 摩耶山 掬星台 夜景'), extraLabel: '夜景攻略' },
       { id:'k0_5', time:'18:32–20:30', latest:'18:32 公車回三宮吃熱晚餐，20:30 回房早睡補眠！', pin:'H', pinColor:'#1C1B19', title:'18 號公車回三宮 → 熱呼呼晚餐 → 早回飯店補眠', jpName:'摩耶ケーブル下(18:32) → 三宮夕食 → BRENZA HOTEL', lat:34.6947, lon:135.1984, foodZone:'kobe_day1_dinner',
         tokens:[{ type:'bus', label:'18:32 18號公車 22分' }, { type:'walk', label:'5分' }],
-        desc:'18:32 從摩耶ケーブル下搭 18 號公車（22 分、¥230），18:54 回到三宮吃拉麵／神戶牛／熱鍋晚餐，<strong>20:30 左右回 BRENZA 洗熱水澡早點睡</strong>，把前晚睡機場的睡眠一次補回來！',
+        desc:'18:32 從摩耶ケーブル下搭 18 號公車（22 分、¥230），18:54 回到三宮吃拉麵／神戶牛／熱鍋晚餐，<strong>20:30 左右回 BRENZA 洗熱水澡早點睡</strong>，把凌晨出門少睡的一次補回來！',
         backup:'下山若排公車太冷或人太多，直接搭計程車 15 分回三宮。',
         meta:'¥230｜明天 07:55 出門開會',
         navUrl: gmapsDir('Maya Cable Station, Kobe', 'BRENZA HOTEL Kobe', 'transit') },
@@ -1919,8 +1926,8 @@ const DAYS = {
     kicker: '12/21（一）・京都退房 → JR Haruka → 關西機場 KIX T1 → 桃園（JX821）',
     title: '搭 07:48 Haruka 9（7 號月台！）直達關西機場，從容報到退稅',
     focalClock: '07:48', focalSub: 'Haruka 9（京都站 7 號月台！09:13 抵機場）',
-    shortRoute: 'Tabist Kiki 退房 → 京都站 → Haruka 9 → KIX T1 → 桃園',
-    spotsSummary: '06:45 退房赴京都站（留足 40–45 分推大箱找電梯、掃 WEST QR 閘口與 7 號月台）、07:48 Haruka 9 直達關西機場（09:13 到站）、T1 4F 先海關確認免稅品再辦星宇 JX821 託運、12:20 飛桃園（14:40 到）。',
+    shortRoute: 'Tabist Kiki 退房 → 京都站 → Haruka 9 → KIX T1 → 桃園 → 高鐵回嘉義（未訂）',
+    spotsSummary: '06:45 退房赴京都站（留足 40–45 分推大箱找電梯、掃 WEST QR 閘口與 7 號月台）、07:48 Haruka 9 直達關西機場（09:13 到站）、T1 4F 先海關確認免稅品再辦星宇 JX821 託運、12:20 飛桃園（14:40 到），之後預計搭高鐵回嘉義（還沒訂票）。',
     departLabel: '06:45 退房出發', ridesLabel: '2 段・¥2,920（WEST QR）', keyTime: '07:48 Haruka｜12:20 關西起飛 → 14:40 桃園',
     offlineBackups: '星宇 JX821 12:20 KIX T1 → 14:40 TPE T1｜週一 12/21 Haruka 班表：Haruka 7 07:13(30號月台)→08:51｜Haruka 9 07:48(7號月台)→09:13（推薦）｜Haruka 11 08:22(7號月台)→09:36（備選）｜Haruka 13 08:45(30號月台)→10:05（最晚安全線）。',
     overviewTokens: [
@@ -1951,7 +1958,7 @@ const DAYS = {
         navUrl: gmapsDir('Kyoto Station', 'Kansai Airport Terminal 1', 'transit'),
         officialUrl: 'https://www.westjr.co.jp/global/tc/ticket/pass/one_way/haruka/', officialLabel: 'JR 西日本 Haruka 官網' },
       { id:'k9_2', time:'09:20–14:40', latest:'★ 12:20 關西 T1 起飛 → 14:40 桃園 T1｜順序絕不可反：先海關確認免稅品 → 再託運行李！', pin:'飛', pinColor:'#6C584C', title:'【回程航班】關西 T1 海關確認＆報到 → 星宇 JX821 (12:20 起飛 → 14:40 抵桃園)', jpName:'関西国際空港 第1ターミナル 4F → STARLUX JX821 (12:20 KIX → 14:40 TPE)', lat:34.4342, lon:135.2441,
-        desc:'<strong>① 先不要託運行李！</strong>出關西機場站過空橋進 T1 4F 出發大廳，帶護照與未託運免稅品至海關機台（或連 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 密碼 <code>jcustoms</code> 用 Visit Japan Web）確認：🟢 綠燈完成／🔴 紅燈出示商品給海關核對。<br><strong>② 確認完成後</strong>，再打包進大箱赴星宇 JX821 櫃檯託運報到 → 安檢出境，12:20 起飛、14:40 抵桃園 T1！',
+        desc:'<strong>① 先不要託運行李！</strong>出關西機場站過空橋進 T1 4F 出發大廳，帶護照與未託運免稅品至海關機台（或連 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 密碼 <code>jcustoms</code> 用 Visit Japan Web）確認：🟢 綠燈完成／🔴 紅燈出示商品給海關核對。<br><strong>② 確認完成後</strong>，再打包進大箱赴星宇 JX821 櫃檯託運報到 → 安檢出境，12:20 起飛、14:40 抵桃園 T1！<br><strong>③ 回嘉義</strong>：預計從桃園機場搭高鐵回嘉義，<strong>還沒訂票</strong>，之後再決定。',
         remind:'順序絕不可反：先海關確認免稅品 → 再託運行李！',
         backup:'如果先託運了大箱才掃到紅燈，拿不出免稅品會直接取消退稅！上午出境安檢常排 30–45 分，辦完託運請儘早進安檢。',
         meta:'星宇 JX821｜A330-900neo｜14:40 抵桃園 T1',
@@ -1959,7 +1966,8 @@ const DAYS = {
         details:[
           '<strong>Wi-Fi 快速通道</strong>：SSID <code>Customs_WiFi_For_TaxRefund</code>／密碼 <code>jcustoms</code>，搭配 Visit Japan Web 辦理。',
           '<strong>紅綠燈規則</strong>：🟢 綠燈即可直接託運；🔴 紅燈帶所有免稅商品到旁邊海關櫃檯查驗後再託運。',
-          '<strong>退款入帳</strong>：機台不發現金，過關後由 J-TaxRefund / JPrefund 自動匯退至原綁定收款方式。'
+          '<strong>退款入帳</strong>：機台不發現金，過關後由 J-TaxRefund / JPrefund 自動匯退至原綁定收款方式。',
+          '<strong>回嘉義（未訂）</strong>：14:40 抵桃園 T1 後預計搭高鐵回嘉義，車次之後再決定。'
         ],
         navUrl: gmapsPlace('Kansai International Airport Terminal 1'),
         officialUrl: 'https://www.starlux-airlines.com/', officialLabel: '星宇航空網路報到',
@@ -3757,10 +3765,12 @@ const TAX_PLATFORMS = [
 ];
 const TAX_PACE = { title: '12/21 時間配速建議', tag: '抓 3 小時', lines: ['搭 07:48 Haruka 9（7 號月台）→ 09:13 到關西機場站，09:20 到 T1 4F：先花 10–20 分過海關確認 → 再去星宇託運報到 → 預留 30–45 分過早場安檢，12:20 JX821 登機最從容。'] };
 const LUGGAGE_ROUTE = [
+  { time: '12/13', title: '民雄家 → 桃園機場 T1', tag: '和運接送已訂', lines: ['02:20 和運機場接送廂型車到家門口接，兩咖大箱直接上車到桃園機場 T1。晚到會加收等候費，前一晚先把行李整理好。'] },
   { time: '12/13', title: '神戶機場 T2 → 三宮 BRENZA', tag: '輕鬆平路', lines: ['T2 國際線入境後走 6 分或搭免費接駁車 2–3 分到 T1 旁 Port Liner 神戶機場站，18 分抵三宮（¥340），出站走 4 分（300m）即到 BRENZA 寄行李。'] },
   { time: '12/16', title: '神戶 → 大阪 Hotel It Shinmachi', tag: '推薦計程車', lines: ['07:25 退房寄行李在 BRENZA；10:30 報告結束後可輕裝順遊舞子與三宮午餐，13:10 領行李搭 13:37 JR 新快速（21 分、¥420）赴 JR 大阪站（若下午留會場至閉幕則改搭 15:37 新快速）。', '從 JR 大阪推 27 吋箱到西區新町需轉兩次地鐵（梅田→心齋橋→西長堀，共走 10 分），2 人直接從 JR 大阪站搭計程車（3.6 km，約 ¥1,600–2,000）最省力。'] },
   { time: '12/18', title: '大阪新町 → 京都三條高倉', tag: 'PRiVACE +¥500', lines: ['方案 A（最舒服）：08:45 退房（多留 15 分緩衝）從 Hotel It 搭地鐵（25 分 ¥240）或計程車（10–20 分）到阪急梅田始發站，從容搭 09:50 特急第 4 節 PRiVACE（+¥500 有專屬大行李角）。', '方案 B（最少走路）：08:45 出發、搭 08:52／09:01 西長堀 → 長堀橋轉堺筋線直通淡路 → 阪急特急約 10:02–10:12 抵烏丸（¥650，全程只走 7 分）。', '京都烏丸電梯：避開 15 號樓梯出口！走西改札 20–24 號電梯，或地下轉 1 站地鐵去烏丸御池 3-2 出口搭電梯（¥220，推 5 分到 Tabist Kiki）。'] },
   { time: '12/21', title: '京都 → 關西機場（Haruka）', tag: '省 ¥690＋無超大限制', lines: ['06:45 退房赴京都站：預留 40–45 分找電梯、掃 WEST QR 閘口、確認月台並買早餐，從容搭 07:48 Haruka 9。', 'Haruka 非新幹線，27 吋行李不須預約超大行李席（每節車廂門邊均有大型行李架，提早 10 分到月台先放）。', '線上購買外國人 WEST QR HARUKA 單程票 ¥2,700（含指定席），比現場原價 ¥3,390 省 ¥690／人，手機 QR 直接過閘。', '月台必看：週一早上 07:48 Haruka 9 與 08:22 Haruka 11 停 7 號月台（不是平常的 30 號月台！），進站務必抬頭確認看板。'] },
+  { time: '12/21', title: '桃園機場 T1 → 嘉義', tag: '高鐵・還沒訂', lines: ['14:40 抵桃園後預計搭高鐵回嘉義，車次還沒訂，之後再決定。'] },
 ];
 const LUGGAGE_RIDE = [
   { title: '神戶｜Port Liner・JR 舞子・摩耶山', tag: '週日班距', lines: ['會議通勤：Port Liner 三宮⇄市民廣場（11 分、¥250），早高峰每 2–3 分一班，比波多比亞飯店接駁巴（20 分）更準時。', '舞子：週日下午 JR 普通車每 15 分一班直達（24 分、¥320）；勿搭新快速（不停舞子）。', '摩耶山：18 號公車每 30 分一班（去程 15:20/15:50；回程山下 18:32/19:02/19:31）；冬季週日纜車末班 19:50 下山，錯過無公車下山。'] },
@@ -3884,7 +3894,7 @@ function renderTaxPane() {
 // 行李: the four moves with the big suitcase are a route; riding rules and small things are field lists
 function renderLuggagePane() {
   document.getElementById('sub-luggage-sub').innerHTML = K.page({
-    main: [K.sec({ title: '27 吋大行李跨城移動攻略', note: '神戶 → 大阪 → 京都 → 關西機場', bodyHtml: K.rail({ label: '大行李跨城移動', items: LUGGAGE_ROUTE.map(s => ({
+    main: [K.sec({ title: '27 吋大行李跨城移動攻略', note: '民雄 → 神戶 → 大阪 → 京都 → 關西機場 → 嘉義', bodyHtml: K.rail({ label: '大行李跨城移動', items: LUGGAGE_ROUTE.map(s => ({
       time: s.time, title: s.title, sub: s.tag, bodyHtml: K.more({ label: '細節', bodyHtml: guideBody(s.lines) }) })) }) })],
     // every block opens with its name; a phone keeps its first sentence and folds the rest
     side: [K.sec({ title: '四城乘車實操與防搭錯細節', note: '班距陷阱、刷卡規則與關鍵月台', bodyHtml: `<div class="stack">${LUGGAGE_RIDE.map(b => guideBlock(b, '其餘')).join('')}</div>` })],
@@ -4392,12 +4402,14 @@ const HOTEL_BOOKING = {
 };
 // rides between cities and to the venue: [dayId, stopId] -> the stop's tickets (STOP_RIDES); lines = the full text
 const BOOKING_TRANSFERS = [
-  { title: '機場進出', note: '神戶 T2 ＆ 關西 T1　12/13　12/21', rides: [['d1213', 'k0_0'], ['d1221', 'k9_1']],
+  { title: '機場進出', note: '桃園 T1、神戶 T2 ＆ 關西 T1　12/13　12/21', rides: [['d1213', 'k0_0'], ['d1221', 'k9_1']],
     // only what the tickets above do not say (the line, minutes, interval, fare and platform are on them)
     // a third item = that line's day route (two days in one block: each line carries its own link)
     // a value: text (K.lines, one sentence per line) or { seq } (K.seq: steps at the arrows; times -> a small route)
-    lines: [['去程（12/13）', { seq: '神戶機場 T2 接駁 2–3 分（或走 6 分）→ Port Liner 抵三宮 → 走 4 分至 BRENZA。' }, ['12/13 行程', '#d1213']],
-      ['回程（12/21）', { seq: '06:45 退房赴京都站（留足 40 分緩衝）→ 07:48 Haruka 9 → 09:13 到關西機場站。' }, ['12/21 回程', '#d1221']]],
+    lines: [['台灣段去程（12/13）', '和運機場接送已訂好：02:20 從民雄家出發到桃園機場 T1。晚到會加收等候費。'],
+      ['去程（12/13）', { seq: '神戶機場 T2 接駁 2–3 分（或走 6 分）→ Port Liner 抵三宮 → 走 4 分至 BRENZA。' }, ['12/13 行程', '#d1213']],
+      ['回程（12/21）', { seq: '06:45 退房赴京都站（留足 40 分緩衝）→ 07:48 Haruka 9 → 09:13 到關西機場站。' }, ['12/21 回程', '#d1221']],
+      ['台灣段回程（12/21）', '14:40 抵桃園 T1 後預計搭高鐵回嘉義，還沒訂票。']],
     links: [] },
   { title: '神戶三宮 ⇄ 波多比亞會議會場', note: '12/14–12/16', rides: [['d1214', 'k1_0']],
     lines: [['Port Liner（主力）', '早高峰每 2–3 分一班。'],
@@ -4569,6 +4581,8 @@ function saveChecklist() {
 // beside it the nine-day trip log (written on the day pages) and the fixed reminders.
 const PREP_REMINDERS = [
   { k: '航班', v: '星宇 JX1834 / JX821' },
+  { k: '機場接送', v: '12/13 02:20 和運接送（民雄 → 桃園 T1）' },
+  { k: '回嘉義', v: '12/21 桃園 → 嘉義 高鐵（還沒訂）' },
   { k: '交通卡', v: 'ICOCA / Suica 建議儲 ¥9,000' },
   { k: '線上票', v: 'Haruka WEST QR ¥2,700' },
   { k: '必帶', v: '護照正本、簡報備份、厚襪、暖暖包' },
