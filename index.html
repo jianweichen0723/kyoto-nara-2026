@@ -41,6 +41,15 @@
 <link rel="stylesheet" href="./css/view-transit.css?v=46">
 <link rel="stylesheet" href="./css/view-guide.css?v=46">
 <link rel="stylesheet" href="./css/view-prep.css?v=46">
+<style>
+.prep-progress { margin-block: 0 var(--s2); }
+.prep-grid { list-style: none; padding: 0; margin: var(--s2) 0; }
+.prep-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, 44px); gap: 6px; align-items: start; padding-block: 8px; border-top: 1px solid var(--ink-2); }
+.prep-row > div { min-width: 0; overflow-wrap: anywhere; }
+.prep-row .cap { display: block; }
+.prep-person { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; font-size: var(--fs-cap); color: var(--ink); cursor: pointer; }
+.prep-person input { width: 19px; height: 19px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+</style>
 </head>
 <body class="has-bar">
 
@@ -2064,7 +2073,8 @@ const DEFAULT_CHECKS = [
   { id:'c_departure', title:'確認役男短期出境許可（如適用）', desc:'核准後才算完成；不適用可勾選略過。', done:false },
   { id:'c_vjw', title:'完成 Visit Japan Web 並備份 QR', desc:'完成入境審查與海關申報，離線也找得到備份。', done:false },
   { id:'c_roaming', title:'確認日本漫遊或旅遊 eSIM', desc:'核對 12/13–12/21 全程涵蓋，依方案設定啟用。', done:false },
-  { id:'c_documents', title:'備妥護照正本、保險及離線文件', desc:'備份機票、住宿、會議和入境資料；行動電源隨身帶。', done:false },
+  { id:'c_documents', title:'備妥護照正本及離線文件', desc:'備份機票、住宿、會議和入境資料；行動電源隨身帶。', done:false },
+  { id:'c_insurance', title:'完成旅遊險投保', desc:'兩人各自確認列為被保險人、保障涵蓋整趟 12/13–12/21 行程，核對海外醫療及緊急救援；離線存好保單與救援電話。', done:false },
   { id:'c_kyoto_desk', title:'通知京都飯店寄放行李並確認早退房', desc:'用原訂房平台聯絡，詢問 12/21 清晨還房卡方式。', done:false },
   { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
   { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
@@ -4528,14 +4538,20 @@ renderBookingView();
 
 // ===== Checklist & Real Trip Log Summary =====
 const STORAGE_KEY = 'kansai_2026_checklist_v5';
-let checklist = DEFAULT_CHECKS.map(item => ({ ...item }));
+// Migrate the original single check to A; B always starts independently.
+const prepChecks = saved => ({
+  a: saved?.checks?.a === true || (saved?.checks == null && saved?.done === true),
+  b: saved?.checks?.b === true,
+});
+let checklist = DEFAULT_CHECKS.map(item => ({ ...item, checks: prepChecks() }));
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
   if (Array.isArray(saved)) {
     const savedById = new Map(saved.filter(item => item && typeof item.id === 'string').map(item => [item.id, item]));
     const defaultIds = new Set(DEFAULT_CHECKS.map(item => item.id));
-    checklist = DEFAULT_CHECKS.map(item => ({ ...item, done: savedById.get(item.id)?.done === true }));
-    checklist.push(...Array.from(savedById.values()).filter(item => !defaultIds.has(item.id)));
+    checklist = DEFAULT_CHECKS.map(item => ({ ...item, checks: prepChecks(savedById.get(item.id)) }));
+    checklist.push(...Array.from(savedById.values()).filter(item => !defaultIds.has(item.id))
+      .map(item => ({ ...item, checks: prepChecks(item) })));
   }
 } catch (e) { /* Keep defaults when storage is unavailable or invalid. */ }
 
@@ -4576,7 +4592,7 @@ const PREP_ACTION_GROUPS = [
       links: [['道頓堀遊船預約', 'https://www.ipponmatsu.co.jp/support/reserve.html'], ['京都 teamLab 時段票', 'https://kyoto.tickets.teamlab.art/']] },
   ] },
   { title: '③ 出門前最後確認', actions: [
-    { title: '護照、保險與離線備份', desc: '帶有效護照正本，備份班機、訂房、會議和入境資料。若要保旅遊險，出發前核對保期、海外醫療與緊急救援；確認陪同旅客也有自己的文件。行動電源放隨身行李，不託運。',
+    { title: '護照與離線備份', desc: '帶有效護照正本，備份班機、訂房、會議和入境資料。兩人都要備妥自己的文件。行動電源放隨身行李，不託運。',
       links: [['星宇鋰電池規定', 'https://www.starlux-airlines.com/zh-TW/check-in-fly/baggage-information/general/restrictions-and-prohibited-items/lithium-batteries']] },
     { title: '京都飯店：先通知寄放，也問早退房', desc: '在原訂房平台聯絡飯店，告知 12/18 預計先寄放的時間，順便確認 12/21 若在 07:00 前離開怎麼歸還房卡。住址、核准文件、票券 QR 和訂位代號都不要填在本頁。', links: [] },
   ] },
@@ -4595,14 +4611,32 @@ function renderPrepActions() {
   }));
 }
 
+const PREP_PEOPLE = ['a', 'b'];
+const prepCounts = () => PREP_PEOPLE.map(p => checklist.filter(item => item.checks[p]).length);
+const prepProgress = () => prepCounts().map((done, i) =>
+  `旅客 ${PREP_PEOPLE[i].toUpperCase()}：${done} / ${checklist.length}`).join('　');
 const prepHero = () => {
-  const done = checklist.filter(x => x.done).length, left = checklist.length - done;
-  return K.hero({ figure: `${done} / ${checklist.length}`, label: '行前準備進度', name: left ? `還有 ${left} 項` : '全部完成' });
+  const done = checklist.filter(x => x.checks.a && x.checks.b).length;
+  return K.hero({ figure: `${done} / ${checklist.length}`, label: '行前準備進度', name: '兩人都已確認的項目' });
 };
 
 function renderChecklistProgress() {
   const hero = document.querySelector('#prep-body .hero');
   if (hero) hero.outerHTML = prepHero();
+  const progress = document.getElementById('prep-progress');
+  if (progress) progress.textContent = prepProgress();
+}
+
+function renderPrepRows() {
+  return `<ol class="prep-grid" aria-label="出發前確認清單">${checklist.map((item, index) =>
+    `<li class="prep-row">
+      <div><b id="prep-title-${index}">${K.esc(item.title)}</b>${item.desc ? `<span class="cap">${K.esc(item.desc)}</span>` : ''}</div>
+      ${PREP_PEOPLE.map(person => `<label class="prep-person">
+        <input type="checkbox" data-check-index="${index}" data-person="${person}"
+          aria-labelledby="prep-title-${index} prep-person-${index}-${person}"${item.checks[person] ? ' checked' : ''}>
+        <span id="prep-person-${index}-${person}">旅客 ${person.toUpperCase()}</span>
+      </label>`).join('')}
+    </li>`).join('')}</ol>`;
 }
 
 function renderChecklist() {
@@ -4612,10 +4646,12 @@ function renderChecklist() {
     layout: 'wide-main',
     main: [
       prepHero(),
-      ...renderPrepActions(),
-      K.sec({ title: '出發前確認清單', note: '自動儲存', bodyHtml:
-        K.checks({ label: '出發前確認清單', flow: true, todo: true, items: checklist.map((item, index) => ({ title: item.title, sub: item.desc, done: item.done, data: { 'check-index': index } })) }) +
+      K.sec({ title: '出發前確認清單', bodyHtml:
+        '<p class="cap">兩人各自打勾；共同事項確認後兩欄都可勾。不適用的項目可勾選略過。勾選只存於目前瀏覽器，不跨裝置同步。</p>' +
+        `<p id="prep-progress" class="cap prep-progress" aria-live="polite">${prepProgress()}</p>` +
+        renderPrepRows() +
         `<form id="add-check-form">${K.field({ id: 'add-check-input', aria: '新增待辦或攜帶物品', placeholder: '新增待辦或攜帶物品', submit: '新增' })}</form>` }),
+      ...renderPrepActions(),
     ],
     side: [
       K.sec({ title: '九日實走紀錄', link: { label: '前往今日', href: '#today' }, bodyHtml:
@@ -4629,8 +4665,10 @@ function renderChecklist() {
 }
 document.getElementById('prep-body').addEventListener('change', event => {
   const box = event.target.closest('[data-check-index]');
-  if (!box) return;
-  checklist[Number(box.dataset.checkIndex)].done = box.checked;
+  if (!box || !PREP_PEOPLE.includes(box.dataset.person)) return;
+  const item = checklist[Number(box.dataset.checkIndex)];
+  if (!item) return;
+  item.checks[box.dataset.person] = box.checked;
   saveChecklist();
   renderChecklistProgress();
 });
@@ -4639,7 +4677,7 @@ document.getElementById('prep-body').addEventListener('submit', e => {
   e.preventDefault();
   const val = document.getElementById('add-check-input').value.trim();
   if (!val) return;
-  checklist.push({ id: 'u_' + Date.now(), title: val, desc: '', done: false });
+  checklist.push({ id: 'u_' + Date.now(), title: val, desc: '', checks: prepChecks() });
   saveChecklist();
   renderChecklist();
   document.getElementById('add-check-input').focus();
