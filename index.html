@@ -441,7 +441,7 @@ const STOP_RIDES = {
   d3_2: [{ from: '稲荷', to: '奈良', via: 'JR みやこ路快速', seg: '#9C6B30', mode: 'rail', dur: '42 分', freq: '30 分', fare: '680', noriba: '2' }],
   d3_8: [{ from: '近鉄奈良', to: '京都', via: '近鐵 急行／特急', seg: '#C8102E', mode: 'rail', dur: '46/36 分', freq: '直達', fare: '760/1,280' }],
   k9_0: [{ from: '烏丸御池', to: '京都', via: '地鐵烏丸線', seg: '#1E8E3E', mode: 'rail', dur: '5 分', freq: '7–8 分', fare: '220', deguchi: { no: '3-2', elevator: true } }],
-  k9_1: [{ from: '京都', to: '関西空港', via: 'JR 特急 Haruka', seg: '#0072BC', mode: 'rail', dur: '85 分', freq: '23–35 分', fare: '2,700', fareNote: 'WEST QR', noriba: '7' }],
+  k9_1: [{ from: '京都', to: '関西空港', via: 'JR 特急 Haruka', seg: '#0072BC', mode: 'rail', dur: '98 分', freq: '23–35 分', fare: '2,700', fareNote: 'WEST QR', noriba: '30（依看板）' }],
 };
 delete STOP_RIDES.day1;
 
@@ -492,8 +492,8 @@ const TRAVEL_TIMES = {
   d3_2: { board: ['09:39', '搭 JR 快速'] },
   d3_7: { leave: ['15:30', '離開春日大社'], board: ['16:13', '搭近鐵急行'], boardAt: 'd3_8' },
   d3_8: { board: ['16:13／16:25', '搭近鐵急行／特急'] },
-  k9_0: { leave: ['06:45', '京都飯店退房'], boardAt: 'k9_1' },
-  k9_1: { board: ['07:48', '搭 Haruka 9'] },
+  k9_0: { leave: ['06:25–06:30', '京都飯店退房'], boardAt: 'k9_1' },
+  k9_1: { board: ['07:13', '搭 Haruka 7'] },
 };
 
 // Departure-board rows per day, transcribed from DAYS[].offlineBackups (the original text stays shown too).
@@ -566,8 +566,8 @@ const HASSHA = {
     { t: '16:25', kind: '近鐵 特急', seg: '#C8102E', dest: '京都', note: '17:01 着　¥1,280' },
     { t: '16:46', kind: '近鐵 急行', seg: '#C8102E', dest: '京都', note: '17:35 着　¥760' }],
   d1221: [
-    { t: '07:13', kind: 'Haruka 7', seg: '#0072BC', note: '08:51 着', noriba: '30' },
-    { t: '07:48', kind: 'Haruka 9', seg: '#0072BC', note: '09:13 着　推薦', noriba: '7' },
+    { t: '07:13', kind: 'Haruka 7', seg: '#0072BC', note: '08:51 着　行程車次', noriba: '30' },
+    { t: '07:48', kind: 'Haruka 9', seg: '#0072BC', note: '09:13 着　備選', noriba: '7' },
     { t: '08:22', kind: 'Haruka 11', seg: '#0072BC', note: '09:36 着　備選', noriba: '7' },
     { t: '08:45', kind: 'Haruka 13', seg: '#0072BC', note: '10:05 着　最晚安全線', noriba: '30' },
     { t: '12:20', kind: '星宇 JX821', dest: '桃園', note: '14:40 着　KIX T1' }],
@@ -1162,7 +1162,7 @@ const KANSAI_HUBS = [
   { name: "奈良（興福寺・東大寺・春日大社）", label: "奈良", city:"奈良", preset:"nara", labelDirection: "bottom", lat: 34.6841, lon: 135.8275, pin:'奈', color:'#9C6B30', nara: true,
     tokens: [{ type:'rail', code:'D', codeBg:'#9C6B30', label:'みやこ路快速 42分', pillBg:'#9C6B30' }] },
   { name: "關西國際機場 第 1 航廈（KIX）", label: "關西機場", city:"機場", preset:"kansai", labelDirection: "right", lat: 34.4342, lon: 135.2441, pin:'機', color:'#0072BC',
-    tokens: [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9（85分）', pillBg:'#0072BC' }] },
+    tokens: [{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:13 Haruka 7（98分）', pillBg:'#0072BC' }] },
 ];
 
 // ============================================================================
@@ -1900,7 +1900,7 @@ const DAYS = {
         extraUrl: guideSearch('奈良 春日大社 參拜'), extraLabel: '介紹文章' },
       { id:'d3_8', time:'16:13 / 16:25', latest:'15:50–16:00 抵近鐵奈良站從容進站', pin:'S', title:'近鐵奈良 → 京都站（直達免轉車・京都站晚餐）', jpName:'近鉄奈良駅 → 近鉄京都駅（直通）', lat:34.9858, lon:135.7588, foodZone:'kyoto_station_dinner',
         tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'16:13 急行 46分 ¥760', kintetsu:true }, { type:'or', label:'或' }, { type:'rail', code:'B', codeBg:'#C8102E', label:'16:25 特急 36分 ¥1,280', kintetsu:true }],
-        desc:'16:13 急行（16:59 到）、16:25 特急（17:01 到）與 16:46 急行（17:35 到）皆直達京都免轉車。晚上京都站晚餐、京都塔或 teamLab（最晚 19:30 入場）。今晚整理行李，明早 <strong>06:45 退房</strong>搭 Haruka！',
+        desc:'16:13 急行（16:59 到）、16:25 特急（17:01 到）與 16:46 急行（17:35 到）皆直達京都免轉車。晚上京都站晚餐、京都塔或 teamLab（最晚 19:30 入場）。今晚整理行李，明早 <strong>06:25–06:30 預計離開飯店</strong>搭 07:13 Haruka 7；先確認清早還房卡方式。',
         backup:'錯過 16:13 可改買 16:25 特急（+¥520）或搭 16:46 急行（17:35 到京都站）。',
         meta:'teamLab 須提前預約時段票',
         detailLabel:'急行 vs 特急買票細節',
@@ -1924,15 +1924,15 @@ const DAYS = {
     id: 'd1221', date: '12/21', shortLabel: '返台', iso: '2026-12-21', city: '京都', hotelKey: 'kyoto', noStay: true, weekday: '週一・關西機場',
     ovTitle: '京都 → Haruka → 關西機場返台', cityTag: '回程返台',
     kicker: '12/21（一）・京都退房 → JR Haruka → 關西機場 KIX T1 → 桃園（JX821）',
-    title: '搭 07:48 Haruka 9（7 號月台！）直達關西機場，從容報到退稅',
-    focalClock: '07:48', focalSub: 'Haruka 9（京都站 7 號月台！09:13 抵機場）',
-    shortRoute: 'Tabist Kiki 退房 → 京都站 → Haruka 9 → KIX T1 → 桃園 → 高鐵回嘉義（未訂）',
-    spotsSummary: '06:45 退房赴京都站（留足 40–45 分推大箱找電梯、掃 WEST QR 閘口與 7 號月台）、07:48 Haruka 9 直達關西機場（09:13 到站）、T1 4F 先海關確認免稅品再辦星宇 JX821 託運、12:20 飛桃園（14:40 到），之後預計搭高鐵回嘉義（還沒訂票）。',
-    departLabel: '06:45 退房出發', ridesLabel: '2 段・¥2,920（WEST QR）', keyTime: '07:48 Haruka｜12:20 關西起飛 → 14:40 桃園',
-    offlineBackups: '星宇 JX821 12:20 KIX T1 → 14:40 TPE T1｜週一 12/21 Haruka 班表：Haruka 7 07:13(30號月台)→08:51｜Haruka 9 07:48(7號月台)→09:13（推薦）｜Haruka 11 08:22(7號月台)→09:36（備選）｜Haruka 13 08:45(30號月台)→10:05（最晚安全線）。',
+    title: '搭 07:13 Haruka 7 直達關西機場，先確認月台',
+    focalClock: '07:13', focalSub: 'Haruka 7（通常 30 號月台，依當天看板）→ 08:51 抵機場',
+    shortRoute: 'Tabist Kiki 退房 → 京都站 → Haruka 7 → KIX T1 → 桃園 → 高鐵回嘉義（未訂）',
+    spotsSummary: '約 06:25–06:30 離開京都飯店（入住時確認早退房），07:13 Haruka 7 → 08:51 關西機場站。T1 4F 有免稅品先做海關確認再託運，星宇 JX821 12:20 飛桃園（14:40 到），之後預計搭高鐵回嘉義（尚未訂）。',
+    departLabel: '06:25–06:30 預計離開飯店', ridesLabel: '2 段・¥2,920（地鐵＋WEST QR）', keyTime: '07:13 Haruka｜12:20 關西起飛 → 14:40 桃園',
+    offlineBackups: '星宇 JX821 12:20 KIX T1 → 14:40 TPE T1｜主班 07:13 Haruka 7（通常 30 號月台）→ 08:51｜備選 07:48 Haruka 9（通常 7 號月台）→ 09:13｜月台以當天看板為準。',
     overviewTokens: [
       { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分', pillBg:'#1E8E3E' },
-      { type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9', pillBg:'#0072BC' },
+      { type:'rail', code:'JR', codeBg:'#0072BC', label:'07:13 Haruka 7', pillBg:'#0072BC' },
       { type:'rail', code:'JX', codeBg:'#6C584C', label:'12:20 飛桃園 14:40', pillBg:'#6C584C' },
     ],
     zones: [
@@ -1940,24 +1940,24 @@ const DAYS = {
       { id: 'kyoto_stn', label: '京都飯店 → 京都車站', firstIdx: 0, bounds: [[34.980, 135.750], [35.015, 135.770]] },
     ],
     items: [
-      { id:'k9_0', time:'06:45–07:05', latest:'06:45 退房（多留 15 分緩衝），在京都站留足 40 分找 WEST QR 閘口、7 號月台與買早餐', pin:'H', pinColor:'#1C1B19', title:'Tabist Kiki Hotel 退房 → 京都車站（計程車或地鐵）', jpName:'Tabist Kiki Hotel → 烏丸御池駅(3-2電梯) → 京都駅', lat:35.0094, lon:135.7625,
+      { id:'k9_0', time:'06:25–06:55', latest:'入住時先問早退房還房卡；建議 06:55 前到京都站', pin:'H', pinColor:'#1C1B19', title:'Tabist Kiki Hotel 退房 → 京都車站（計程車或地鐵）', jpName:'Tabist Kiki Hotel → 烏丸御池駅(3-2電梯) → 京都駅', lat:35.0094, lon:135.7625,
         tokens:[{ type:'walk', label:'5–7分' }, { type:'rail', code:'K', codeBg:'#1E8E3E', label:'烏丸線 5分', pillBg:'#1E8E3E' }],
-        desc:'<strong>計程車（最省力）</strong>：<strong>06:45 退房</strong>搭計程車 3.2 km、7–16 分（約 ¥1,400–1,700）直達京都站中央口，免推兩咖 27 吋箱擠週一早高峰地鐵。<br><strong>地鐵（¥220，12 分）</strong>：走 5–7 分至烏丸御池 3-2 出口搭電梯下月台，搭 06:58／07:07 班次 5 分抵京都站。',
-        backup:'07:05 左右抵京都站有 40+ 分鐘從容找電梯、掃 WEST QR 進改札、確認 7 號月台並買咖啡早餐；若搭 08:22 Haruka 11，可改 07:20 退房。',
+        desc:'<strong>約 06:25–06:30 離開飯店</strong>，還房卡方式於入住時確認。<br><strong>計程車</strong>：若要拖大箱，前一晚請櫃檯協助安排，直達京都站。<br><strong>地鐵（¥220）</strong>：走 5–7 分至烏丸御池 3-2 電梯口，能趕上就搭 06:35，備選 06:47，約 06:41／06:52 到京都站。',
+        backup:'到京都站先找 JR 的 WEST QR 閘口並看電子看板。不要把地鐵閘口當成 JR 閘口。若地鐵轉乘時間太緊，飯店出發改搭計程車。',
         navUrl: gmapsDir('Tabist Kiki Hotel Kyoto Sanjo Takakura', 'Kyoto Station', 'transit') },
-      { id:'k9_1', time:'07:48–09:13', latest:'★ 注意月台！07:48 Haruka 9 停「7 號月台」（非 30 號月台）', pin:'S', title:'【推薦車次】JR 特急 Haruka 9 京都 → 關西機場站', jpName:'JR 京都駅(7番) 特急はるか9号 → 関西空港駅', lat:34.9858, lon:135.7588,
-        tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:48 Haruka 9（85分）', pillBg:'#0072BC' }],
-        desc:'搭 <strong>07:48 Haruka 9（7 號月台、停 4 站、85 分、09:13 到關西機場站）</strong>，出站走空橋約 5–8 分即達第 1 航廈 4F 國際線出發大廳（約 09:20，距 12:20 起飛整整 3 小時）。',
-        backup:'錯過 07:48 → 改搭 <strong>08:22 Haruka 11（同樣 7 號月台、74 分、09:36 到站）</strong>仍距起飛 2.5 小時；最晚安全線為 08:45 Haruka 13（30 號月台、10:05 到站）。',
-        detailLabel:'Haruka 購票省 ¥690 與月台防呆',
+      { id:'k9_1', time:'07:13–08:51', latest:'通常 30 號月台；以當天電子看板為準', pin:'S', title:'【回程車次】JR 特急 Haruka 7 京都 → 關西機場站', jpName:'JR 京都駅 特急はるか7号 → 関西空港駅', lat:34.9858, lon:135.7588,
+        tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'07:13 Haruka 7（98分）', pillBg:'#0072BC' }],
+        desc:'搭 <strong>07:13 Haruka 7（通常 30 號月台，依看板），08:51 抵關西機場站，車程 1 小時 38 分</strong>。走空橋約 5–8 分到 T1 4F；從車站到 12:20 起飛有 3 小時 29 分。',
+        backup:'若錯過 07:13，先看 07:48 Haruka 9 → 09:13。原指定席失效，依 WEST QR 規則可搭當天自由席；月台看電子看板。',
+        detailLabel:'WEST QR 上車與行李提醒',
         details:[
-          '<strong>WEST QR 省錢密技</strong>：外國旅客線上購買 <strong>WEST QR HARUKA One-way Ticket（¥2,700 含指定席）</strong>，比現場票價 ¥3,390 每人省 ¥690，手機 QR 直接掃描專用改札口免排隊。',
-          '<strong>週一早高峰月台提醒</strong>：<strong>Haruka 9（07:48）與 Haruka 11（08:22）皆在 7 號月台發車</strong>，而 Haruka 7（07:13）與 Haruka 13（08:45）在 30 號月台，進站請務必確認電子看板。',
+          '<strong>WEST QR</strong>：搭車當天才啟用，進出站顯示即時 QR。兩張在同手機時，先刷同行者讓他通過，再刷自己。',
+          '<strong>月台</strong>：Haruka 7 通常在京都站 30 號月台；備選 Haruka 9 通常在 7 號月台，到站先看電子看板。',
           '<strong>27 吋行李</strong>：Haruka 非新幹線，不須預約超大行李座位，每節車廂出入口旁均有免費行李架（提早 10 分鐘上月台放最穩）。'
         ],
         navUrl: gmapsDir('Kyoto Station', 'Kansai Airport Terminal 1', 'transit'),
         officialUrl: 'https://www.westjr.co.jp/global/tc/ticket/pass/one_way/haruka/', officialLabel: 'JR 西日本 Haruka 官網' },
-      { id:'k9_2', time:'09:20–14:40', latest:'★ 12:20 關西 T1 起飛 → 14:40 桃園 T1｜順序絕不可反：先海關確認免稅品 → 再託運行李！', pin:'飛', pinColor:'#6C584C', title:'【回程航班】關西 T1 海關確認＆報到 → 星宇 JX821 (12:20 起飛 → 14:40 抵桃園)', jpName:'関西国際空港 第1ターミナル 4F → STARLUX JX821 (12:20 KIX → 14:40 TPE)', lat:34.4342, lon:135.2441,
+      { id:'k9_2', time:'約 09:00–14:40', latest:'★ 12:20 關西 T1 起飛 → 14:40 桃園 T1｜順序絕不可反：先海關確認免稅品 → 再託運行李！', pin:'飛', pinColor:'#6C584C', title:'【回程航班】關西 T1 海關確認＆報到 → 星宇 JX821 (12:20 起飛 → 14:40 抵桃園)', jpName:'関西国際空港 第1ターミナル 4F → STARLUX JX821 (12:20 KIX → 14:40 TPE)', lat:34.4342, lon:135.2441,
         desc:'<strong>① 先不要託運行李！</strong>出關西機場站過空橋進 T1 4F 出發大廳，帶護照與未託運免稅品至海關機台（或連 Wi-Fi <code>Customs_WiFi_For_TaxRefund</code> 密碼 <code>jcustoms</code> 用 Visit Japan Web）確認：🟢 綠燈完成／🔴 紅燈出示商品給海關核對。<br><strong>② 確認完成後</strong>，再打包進大箱赴星宇 JX821 櫃檯託運報到 → 安檢出境，12:20 起飛、14:40 抵桃園 T1！<br><strong>③ 回嘉義</strong>：預計從桃園機場搭高鐵回嘉義，<strong>還沒訂票</strong>，之後再決定。',
         remind:'順序絕不可反：先海關確認免稅品 → 再託運行李！',
         backup:'如果先託運了大箱才掃到紅燈，拿不出免稅品會直接取消退稅！上午出境安檢常排 30–45 分，辦完託運請儘早進安檢。',
@@ -1974,8 +1974,8 @@ const DAYS = {
         extraUrl: '#tax-guide', extraLabel: '2026 退稅指南' },
     ],
     notes: [
-      '06:45 退房在京都站留足 40–45 分找 WEST QR 專用改札口與確認月台：07:48 Haruka 9（7 號月台→09:13 到）、備選 08:22 Haruka 11（7 號月台→09:36 到）。',
-      '行前線上買 WEST QR HARUKA 單程票 ¥2,700（含指定席），每人省 ¥690 且免現場排隊換票。',
+      '約 06:25–06:30 離開飯店，建議 06:55 前到京都站。07:13 Haruka 7 → 08:51，通常 30 號月台；以電子看板為準。',
+      'WEST QR 搭乘當天才按「開始使用」；上車後大型行李放共用行李區。',
       '抵達關西機場 T1 4F 務必先完成免稅海關確認，確認後再去星宇櫃檯託運行李。'
     ]
   }
@@ -2017,16 +2017,16 @@ const TRANSIT_LEGS = [
   { group:'kyoto', day:'12/20', seg:'稻荷 → JR 奈良 (09:39)', tokens:[{ type:'rail', code:'D', codeBg:'#9C6B30', label:'JR みやこ路快速', pillBg:'#9C6B30' }], dur:'42 分', freq:'30 分', fare:'680', orig:'Inari Station, Kyoto', dest:'JR Nara Station' },
   { group:'kyoto', day:'12/20', seg:'近鐵奈良 → 京都 (16:13/16:25)', tokens:[{ type:'rail', code:'B', codeBg:'#C8102E', label:'近鐵 急行 / 特急', kintetsu:true }], dur:'46/36 分', freq:'直達', fare:'760/1,280', orig:'Kintetsu-Nara Station', dest:'Kyoto Station' },
   { group:'kix', day:'12/21', seg:'烏丸御池 → 京都站 (06:58/07:07)', tokens:[{ type:'rail', code:'K', codeBg:'#1E8E3E', label:'地鐵烏丸線', pillBg:'#1E8E3E' }], dur:'5 分', freq:'7–8 分', fare:'220', orig:'Karasuma Oike Station', dest:'Kyoto Station' },
-  { group:'kix', day:'12/21', seg:'京都 → 關西機場 (07:48 Haruka 9)', tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'JR 特急 Haruka（7號月台）', pillBg:'#0072BC' }], dur:'85 分', freq:'23–35 分', fare:'2,700 (QR)', orig:'Kyoto Station', dest:'Kansai Airport Terminal 1' },
+  { group:'kix', day:'12/21', seg:'京都 → 關西機場 (07:13 Haruka 7)', tokens:[{ type:'rail', code:'JR', codeBg:'#0072BC', label:'JR 特急 Haruka（通常 30 號月台）', pillBg:'#0072BC' }], dur:'98 分', freq:'23–35 分', fare:'2,700 (QR)', orig:'Kyoto Station', dest:'Kansai Airport Terminal 1' },
 ];
 
 // ============================================================================
 // PRE-TRIP DECISIONS (Expanded to Full 9-Day Kansai Trip)
 // ============================================================================
 const DECISIONS = [
-  { id:'dec_haruka', num:'DECISION 01｜12/21 回程機場', q:'京都 → 關西機場，先買 WEST QR Haruka 還是現場購票？',
-    opts:['線上預購 WEST QR HARUKA 單程票（¥2,700 含指定席，每人省 ¥690、手機直過閘）', '搭 07:48 Haruka 9（7 號月台→09:13 到）vs 08:22 Haruka 11（7 號月台→09:36 到）'],
-    note:'2026/11 新制須在 KIX T1 4F 先完成海關確認再託運行李；06:45 退房搭 07:48 Haruka 9（距起飛 3 小時）最從容。' },
+  { id:'dec_haruka', num:'DECISION 01｜12/21 回程機場', q:'回程 Haruka 7：搭車前確認什麼？',
+    opts:['主班 07:13 Haruka 7 → 08:51，通常 30 號月台，以看板為準', '若錯過，查 07:48 Haruka 9 → 09:13，自由席不保證座位'],
+    note:'12/21 當天才啟用 WEST QR；到 KIX T1 4F 後，有免稅品先完成海關確認再託運。' },
   { id:'dec_osaka_pass', num:'DECISION 02｜12/17 大阪全日票券', q:'12/17 要買「大阪周遊卡 1 日券 ¥3,500」還是分開刷 ICOCA 買票？',
     opts:['買大阪周遊卡 1 日券 ¥3,500（QR 電子票：地鐵＋大阪城＋歷史館＋道頓堀遊船單買 ¥4,950，現省 ¥1,450+！）', '若兩人皆持有效大學生證且略過摩天輪／通天閣，分開買學生票＋ICOCA（合計 ¥3,150 省 ¥350）'],
     note:'海遊館不含在周遊卡內，須另外於官網預購 15 分鐘指定時段電子票（12 月平日大人 ¥2,700–2,800）。' },
@@ -2088,7 +2088,7 @@ const DEFAULT_CHECKS = [
   { id:'c_documents', title:'備妥護照正本及離線文件', desc:'備份機票、住宿、會議和入境資料；行動電源隨身帶。', done:false },
   { id:'c_insurance', title:'完成旅遊險投保', desc:'兩人各自確認列為被保險人、保障涵蓋整趟 12/13–12/21 行程，核對海外醫療及緊急救援；離線存好保單與救援電話。', done:false },
   { id:'c_kyoto_desk', title:'通知京都飯店寄放行李並確認早退房', desc:'用原訂房平台聯絡，詢問 12/21 清晨還房卡方式。', done:false },
-  { id:'c_haruka', title:'線上預購 12/21 京都→關西機場 WEST QR HARUKA 單程票（¥2,700）', desc:'比現場 ¥3,390 每人省 ¥690 且含指定席；週一 07:48 Haruka 9 停京都站 7 號月台。', done:false },
+  { id:'c_haruka', title:'12/21 Haruka 7｜京都 07:13 → 關西機場 08:51', desc:'乘車當天啟用 WEST QR，京都站通常是 30 號月台，以當天看板為準。', done:false },
   { id:'c_kintetsu', title:'決定 12/20 近鐵要不要訂位', done:false },
   { id:'c_tombori', title:'決定是否預訂道頓堀遊船', done:false },
   { id:'c_maya', title:'12/13 當天出發前確認摩耶纜車官網運行狀態（留意強風）', desc:'冬季週日末班 19:50 下山；山頂標高 700m 必備毛帽圍巾手套與暖暖包。', done:false },
@@ -3763,13 +3763,13 @@ const TAX_PLATFORMS = [
   { title: '平台 B｜JPrefund（Smart Detax）', tag: '櫃檯畫面拍序號', lines: ['打開 jprefund.com → Email 註冊驗證 → 設密碼 → 填護照資料與英文地址。', '合作店家多在櫃檯／自助機螢幕顯示 Transaction ID 序號與 QR Code；買完進「免稅購買記錄」查看「待處理」項目。'],
     links: [{ label: '前往 jprefund.com', href: 'https://jprefund.com', ext: true }] },
 ];
-const TAX_PACE = { title: '12/21 時間配速建議', tag: '抓 3 小時', lines: ['搭 07:48 Haruka 9（7 號月台）→ 09:13 到關西機場站，09:20 到 T1 4F：先花 10–20 分過海關確認 → 再去星宇託運報到 → 預留 30–45 分過早場安檢，12:20 JX821 登機最從容。'] };
+const TAX_PACE = { title: '12/21 時間配速建議', tag: '距起飛約 3.5 小時', lines: ['07:13 Haruka 7 → 08:51 到關西機場站，約 09:00 到 T1 4F。有免稅品先做海關確認，再去星宇託運、過安檢；JX821 12:20 起飛。'] };
 const LUGGAGE_ROUTE = [
   { time: '12/13', title: '民雄家 → 桃園機場 T1', tag: '和運接送已訂', lines: ['02:20 和運機場接送廂型車到家門口接，兩咖大箱直接上車到桃園機場 T1。晚到會加收等候費，前一晚先把行李整理好。'] },
   { time: '12/13', title: '神戶機場 T2 → 三宮 BRENZA', tag: '輕鬆平路', lines: ['T2 國際線入境後走 6 分或搭免費接駁車 2–3 分到 T1 旁 Port Liner 神戶機場站，18 分抵三宮（¥340），出站走 4 分（300m）即到 BRENZA 寄行李。'] },
   { time: '12/16', title: '神戶 → 大阪 Hotel It Shinmachi', tag: '推薦計程車', lines: ['07:25 退房寄行李在 BRENZA；10:30 報告結束後可輕裝順遊舞子與三宮午餐，13:10 領行李搭 13:37 JR 新快速（21 分、¥420）赴 JR 大阪站（若下午留會場至閉幕則改搭 15:37 新快速）。', '從 JR 大阪推 27 吋箱到西區新町需轉兩次地鐵（梅田→心齋橋→西長堀，共走 10 分），2 人直接從 JR 大阪站搭計程車（3.6 km，約 ¥1,600–2,000）最省力。'] },
   { time: '12/18', title: '大阪新町 → 京都三條高倉', tag: 'PRiVACE +¥500', lines: ['方案 A（最舒服）：08:45 退房（多留 15 分緩衝）從 Hotel It 搭地鐵（25 分 ¥240）或計程車（10–20 分）到阪急梅田始發站，從容搭 09:50 特急第 4 節 PRiVACE（+¥500 有專屬大行李角）。', '方案 B（最少走路）：08:45 出發、搭 08:52／09:01 西長堀 → 長堀橋轉堺筋線直通淡路 → 阪急特急約 10:02–10:12 抵烏丸（¥650，全程只走 7 分）。', '京都烏丸電梯：避開 15 號樓梯出口！走西改札 20–24 號電梯，或地下轉 1 站地鐵去烏丸御池 3-2 出口搭電梯（¥220，推 5 分到 Tabist Kiki）。'] },
-  { time: '12/21', title: '京都 → 關西機場（Haruka）', tag: '省 ¥690＋無超大限制', lines: ['06:45 退房赴京都站：預留 40–45 分找電梯、掃 WEST QR 閘口、確認月台並買早餐，從容搭 07:48 Haruka 9。', 'Haruka 非新幹線，27 吋行李不須預約超大行李席（每節車廂門邊均有大型行李架，提早 10 分到月台先放）。', '線上購買外國人 WEST QR HARUKA 單程票 ¥2,700（含指定席），比現場原價 ¥3,390 省 ¥690／人，手機 QR 直接過閘。', '月台必看：週一早上 07:48 Haruka 9 與 08:22 Haruka 11 停 7 號月台（不是平常的 30 號月台！），進站務必抬頭確認看板。'] },
+  { time: '12/21', title: '京都 → 關西機場（Haruka）', tag: '07:13 出發', lines: ['約 06:25–06:30 離開飯店，建議 06:55 前到京都站，搭 07:13 Haruka 7 → 08:51。', '大件行李區共用，不隨座位保留。', 'WEST QR 當天啟用；京都站通常 30 號月台，依電子看板。'] },
   { time: '12/21', title: '桃園機場 T1 → 嘉義', tag: '高鐵・還沒訂', lines: ['14:40 抵桃園後預計搭高鐵回嘉義，車次還沒訂，之後再決定。'] },
 ];
 const LUGGAGE_RIDE = [
@@ -4408,7 +4408,7 @@ const BOOKING_TRANSFERS = [
     // a value: text (K.lines, one sentence per line) or { seq } (K.seq: steps at the arrows; times -> a small route)
     lines: [['台灣段去程（12/13）', '和運機場接送已訂好：02:20 從民雄家出發到桃園機場 T1。晚到會加收等候費。'],
       ['去程（12/13）', { seq: '神戶機場 T2 接駁 2–3 分（或走 6 分）→ Port Liner 抵三宮 → 走 4 分至 BRENZA。' }, ['12/13 行程', '#d1213']],
-      ['回程（12/21）', { seq: '06:45 退房赴京都站（留足 40 分緩衝）→ 07:48 Haruka 9 → 09:13 到關西機場站。' }, ['12/21 回程', '#d1221']],
+      ['回程（12/21）', { seq: '約 06:25–06:30 離開飯店 → 07:13 Haruka 7（通常 30 號月台，依看板）→ 08:51 關西機場站。' }, ['12/21 回程', '#d1221']],
       ['台灣段回程（12/21）', '14:40 抵桃園 T1 後預計搭高鐵回嘉義，還沒訂票。']],
     links: [] },
   { title: '神戶三宮 ⇄ 波多比亞會議會場', note: '12/14–12/16', rides: [['d1214', 'k1_0']],
@@ -4599,8 +4599,8 @@ const PREP_ACTION_GROUPS = [
       links: [['星宇網路報到', 'https://www.starlux-airlines.com/zh-TW/check-in']] },
   ] },
   { title: '② 訂票、指定席與車程（日本時間）', actions: [
-    { id: 'c_haruka', title: '優先｜12/21 Haruka 9 京都 → 關西機場', desc: '07:48 京都 → 09:13 關西機場，車程 1 小時 25 分。這段要趕飛機，先買兩張 WEST QR，再登錄憑證、選 12/21 Haruka 9 並劃相鄰兩席。車上行李區共用，不用買大箱票，也不隨座位保留；建議 07:28–07:33 到月台。不要提早按「使用車票」。',
-      links: [['前往購票（KKday）', 'https://www.kkday.com/zh-tw/product/18940-kansai-airport-haruka-ticket-japan'], ['JR 西日本：資格、票價及劃位', 'https://www.westjr.co.jp/global/en/ticket/westqr/haruka/']] },
+    { id: 'c_haruka', title: '12/21 Haruka 7｜京都 → 關西機場', desc: '07:13 京都 → 08:51 關西機場，車程 1 小時 38 分。通常 30 號月台，當天確認電子看板。WEST QR 請在 12/21 當天啟用；車上行李區共用。',
+      links: [['JR 西日本 WEST QR 搭車指南', 'https://www.westjr.co.jp/global/tc/ticket/westqr/userguide/']] },
     { id: 'c_osaka17', title: '優先｜12/17 海遊館', desc: '先查 12/17 開館時間，再選最早合適的時段，核對日期、入場時間和人數。大阪周遊卡不含海遊館，其他景點的周遊卡另外決定。',
       links: [['選海遊館時段票', 'https://webket.jp/pc/ticket/index?fc=00290&ac=0000'], ['海遊館購票說明', 'https://www.kaiyukan.com/info/ticket/kaiyukan/']] },
     { id: 'c0', title: '建議劃位｜12/18 阪急 PRiVACE 大阪梅田 → 烏丸', desc: '09:50 大阪梅田 → 10:31 烏丸，車程 41 分。查該班是否有 PRiVACE，若有就另付 ¥500／人劃兩席，基本車資照刷 ICOCA。行李區共用；普通車廂可帶符合尺寸的行李，不用訂位。',
